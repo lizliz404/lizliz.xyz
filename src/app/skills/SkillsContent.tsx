@@ -275,8 +275,9 @@ export default function SkillsContent() {
                     />
                   </button>
                   <a
-                    href={skill.zipUrl}
-                    download
+                    href={SKILLS_REPO}
+                    target="_blank"
+                    rel="noreferrer"
                     className="skill-download-cta"
                     aria-label={`${t["skills.download"]} — ${skill.name}`}
                   >

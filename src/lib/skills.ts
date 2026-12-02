@@ -16,7 +16,6 @@ export type SkillMeta = {
   /** Chinese feature bullets — shown when the site lang is zh. */
   featuresZh: SkillFeature[];
   iconUrl: string;
-  zipUrl: string;
 };
 
 /** Public GitHub mirror of the downloadable skill packs. */
@@ -47,7 +46,6 @@ export const SKILLS: SkillMeta[] = [
       },
     ],
     iconUrl: "/assets/icons/skills/doubao-tts.svg?v=2",
-    zipUrl: "/doubao-tts-skill.zip",
   },
   {
     slug: "geo-job-hunt",
@@ -76,7 +74,6 @@ export const SKILLS: SkillMeta[] = [
       },
     ],
     iconUrl: "/assets/icons/skills/geo-job-hunt.svg?v=2",
-    zipUrl: "/geo-job-hunt.zip",
   },
   {
     slug: "landing-page-replication-v5",
@@ -120,7 +117,6 @@ export const SKILLS: SkillMeta[] = [
       },
     ],
     iconUrl: "/assets/icons/skills/landing-page-replication-v5.svg?v=2",
-    zipUrl: "/landing-page-replication-v5.zip",
   },
   {
     slug: "video-script-conversion",
@@ -174,7 +170,6 @@ export const SKILLS: SkillMeta[] = [
       },
     ],
     iconUrl: "/assets/icons/skills/video-script-conversion.svg?v=2",
-    zipUrl: "/video-script-conversion-skill.zip",
   },
   {
     slug: "design-md-visual-system",
@@ -236,7 +231,6 @@ export const SKILLS: SkillMeta[] = [
       },
     ],
     iconUrl: "/assets/icons/skills/design-md-visual-system.svg?v=2",
-    zipUrl: "/design-md-visual-system-skill.zip",
   },
   {
     slug: "webgl-threejs-background-animation",
@@ -306,7 +300,6 @@ export const SKILLS: SkillMeta[] = [
       },
     ],
     iconUrl: "/assets/icons/skills/webgl-threejs-background-animation.svg?v=2",
-    zipUrl: "/webgl-threejs-background-animation-skill.zip",
   },
   {
     slug: "interactive-projects-stream",
@@ -330,7 +323,6 @@ export const SKILLS: SkillMeta[] = [
       { text: "Projects 双行与 Skills 安静单行 profile；测量推导重复份数；性能预算；可证伪验收" },
     ],
     iconUrl: "/assets/icons/skills/interactive-projects-stream.svg?v=2",
-    zipUrl: "/interactive-projects-stream-skill.zip?v=4",
   },
   {
     slug: "seo-master",
@@ -390,7 +382,6 @@ export const SKILLS: SkillMeta[] = [
       },
     ],
     iconUrl: "/assets/icons/skills/seo-master.svg?v=2",
-    zipUrl: "/seo-master-skill.zip",
   },
   {
     slug: "github-telegram-feedback-pipeline",
@@ -442,6 +433,5 @@ export const SKILLS: SkillMeta[] = [
       },
     ],
     iconUrl: "/assets/icons/skills/github-telegram-feedback-pipeline.svg?v=1",
-    zipUrl: "/github-telegram-feedback-pipeline-skill.zip",
   },
 ];

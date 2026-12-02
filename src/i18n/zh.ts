@@ -81,8 +81,8 @@ const zh: Translations = {
   "a11y.switch_lang_en": "切换到英文",
 
   "skills.back_home": "← 首页",
-  "skills.download": "下载 zip",
-  "skills.download_short": "zip",
+  "skills.download": "克隆仓库",
+  "skills.download_short": "Git",
   "skills.github": "GitHub ↗",
   "skills.see_templates": "设计模板在隔壁 →",
   "skills.empty_hash": "没有这个 skill。清掉筛选看全部。",
@@ -93,8 +93,8 @@ const zh: Translations = {
 
   "templates.back_home": "← 首页",
   "templates.see_skills": "技能包在隔壁 →",
-  "templates.download": "下载 zip",
-  "templates.download_short": "zip",
+  "templates.download": "克隆仓库",
+  "templates.download_short": "Git",
   "templates.github": "GitHub ↗",
   "templates.whats_inside": "包里有什么",
   "templates.how_to_use": "怎么用",

@@ -1,15 +1,12 @@
 const AUDIO_CACHE = 'public, max-age=31536000, immutable';
-const ZIP_CACHE = 'public, max-age=300';
-
 function mediaKey(pathname) {
   const key = decodeURIComponent(pathname).replace(/^\/+/, '');
   if (key.startsWith('audio/') && key.endsWith('.mp3')) return key;
-  if (!key.includes('/') && key.endsWith('.zip')) return key;
   return null;
 }
 
-function cacheFor(key) {
-  return key.endsWith('.zip') ? ZIP_CACHE : AUDIO_CACHE;
+function cacheFor() {
+  return AUDIO_CACHE;
 }
 
 export default {
@@ -31,7 +28,7 @@ export default {
     const headers = new Headers();
     object.writeHttpMetadata(headers);
     headers.set('etag', object.httpEtag);
-    headers.set('cache-control', cacheFor(key));
+    headers.set('cache-control', cacheFor());
     headers.set('x-content-type-options', 'nosniff');
     headers.set('accept-ranges', 'bytes');
 

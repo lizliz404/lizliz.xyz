@@ -27,7 +27,6 @@ export const TEMPLATES_PACK = {
   taglineZh:
     "从已上线项目沉淀的设计资产工作库——页面系统、UI 微模式、Agent 氛围件、deck/图示配方与工艺清单。templates/README.md 主路由按任务选最小够用的一件。",
   iconUrl: "/assets/icons/templates.svg",
-  zipUrl: "/templates-pack.zip",
   howto: [
     "Clone the GitHub repo and copy what you need; git pull keeps it in sync on any machine. templates/README.md is the single task router.",
     "Write down a selection record, read the smallest matching asset, then verify against a real screenshot — every item is self-contained with its own DESIGN.md or README.",

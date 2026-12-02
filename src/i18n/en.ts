@@ -79,8 +79,8 @@ const en = {
   "a11y.switch_lang_en": "Switch to English",
 
   "skills.back_home": "← Home",
-  "skills.download": "Download zip",
-  "skills.download_short": "Zip",
+  "skills.download": "Clone repo",
+  "skills.download_short": "Git",
   "skills.github": "GitHub ↗",
   "skills.see_templates": "Design templates live next door →",
   "skills.empty_hash": "No skill with that name. Clear the filter to see the list.",
@@ -91,8 +91,8 @@ const en = {
 
   "templates.back_home": "← Home",
   "templates.see_skills": "Agent skill packs live next door →",
-  "templates.download": "Download zip",
-  "templates.download_short": "Zip",
+  "templates.download": "Clone repo",
+  "templates.download_short": "Git",
   "templates.github": "GitHub ↗",
   "templates.whats_inside": "What's inside",
   "templates.how_to_use": "How to use",

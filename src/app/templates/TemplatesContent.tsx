@@ -61,7 +61,7 @@ export default function TemplatesContent() {
         </header>
 
         <div className="flex justify-start">
-          <a href={TEMPLATES_PACK.zipUrl} download className="skill-download-cta">
+          <a href={TEMPLATES_REPO} target="_blank" rel="noreferrer" className="skill-download-cta">
             <Download className={ICON} aria-hidden="true" />
             <span className="skill-download-cta-full">
               {t["templates.download"]} — {zh ? TEMPLATES_PACK.nameZh : TEMPLATES_PACK.name}
@@ -124,7 +124,7 @@ export default function TemplatesContent() {
         </section>
 
         <div className="flex justify-start">
-          <a href={TEMPLATES_PACK.zipUrl} download className="skill-download-cta">
+          <a href={TEMPLATES_REPO} target="_blank" rel="noreferrer" className="skill-download-cta">
             <Download className={ICON} aria-hidden="true" />
             <span className="skill-download-cta-full">
               {t["templates.download"]} — {zh ? TEMPLATES_PACK.nameZh : TEMPLATES_PACK.name}

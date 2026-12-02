@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { absoluteUrl } from "@/lib/articles";
-import { TEMPLATES_PACK } from "@/lib/templates";
+import { TEMPLATES_PACK, TEMPLATES_REPO } from "@/lib/templates";
 import TemplatesContent from "./TemplatesContent";
 
 const TEMPLATES_TITLE = "Templates";
@@ -50,7 +50,7 @@ export default function TemplatesPage() {
     applicationCategory: "DeveloperApplication",
     author: { "@type": "Person", name: "Liz" },
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    downloadUrl: absoluteUrl(TEMPLATES_PACK.zipUrl),
+    sameAs: TEMPLATES_REPO,
     url: absoluteUrl("/templates/"),
   };
 

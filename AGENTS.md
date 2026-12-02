@@ -48,11 +48,11 @@ This site is served by the Cloudflare Worker `lizliz-xyz` through Workers Builds
 
 ## Media and download artifacts
 
-Large distribution media do not belong in git or in the static deployment bundle. Article/podcast MP3s live in the `lizliz-site-media` R2 bucket under their existing `audio/...` keys; root-level zip download artifacts live under their existing filenames. The Worker in `worker/index.js` serves those objects at the stable public URLs `/audio/...` and `/<name>.zip`, including byte-range responses for audio seeking.
+Large distribution media do not belong in git or in the static deployment bundle. Article/podcast MP3s live in the `lizliz-site-media` R2 bucket under their existing `audio/...` keys. The Worker in `worker/index.js` serves those objects at the stable public URLs `/audio/...`, including byte-range responses for audio seeking. Skill/template packs are distributed from their GitHub source repos, not as zip files hosted by this site.
 
-When adding a new MP3 or zip artifact:
+When adding a new MP3:
 
-1. Upload it to `lizliz-site-media` with the same key as its public path (`audio/articles/.../file.mp3` or `file.zip`).
+1. Upload it to `lizliz-site-media` with the same key as its public path (`audio/articles/.../file.mp3`).
 2. Do not commit the binary back into `public/`.
 3. Keep content links on the stable same-site URL; do not expose bucket-specific URLs in Markdown.
 4. For corrected immutable audio, prefer a new versioned key over overwriting a cached object.
