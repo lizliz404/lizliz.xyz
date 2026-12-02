@@ -3,13 +3,31 @@
   "name": "lizliz-xyz",
   "compatibility_date": "2026-11-24",
   "assets": {
-    "directory": "./out"
+    "directory": "./out",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/audio/*",
+      "/*.zip"
+    ]
   },
   "routes": [
-    { "pattern": "lizliz.xyz/*", "zone_name": "lizliz.xyz" },
-    { "pattern": "www.lizliz.xyz/*", "zone_name": "lizliz.xyz" }
+    {
+      "pattern": "lizliz.xyz/*",
+      "zone_name": "lizliz.xyz"
+    },
+    {
+      "pattern": "www.lizliz.xyz/*",
+      "zone_name": "lizliz.xyz"
+    }
   ],
   "observability": {
     "enabled": true
-  }
+  },
+  "main": "worker/index.js",
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "lizliz-site-media"
+    }
+  ]
 }

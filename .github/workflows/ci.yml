@@ -36,3 +36,11 @@ jobs:
 
       - name: Build
         run: pnpm run build
+
+      - name: Install frontier dependencies
+        working-directory: frontier
+        run: npm ci
+
+      - name: Check frontier Solid edition
+        working-directory: frontier
+        run: npm run check
