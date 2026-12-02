@@ -20,8 +20,9 @@ await mkdir(output, { recursive: true });
 // Only generated directories in THIS app; never write the root site's public files.
 await rm(path.join(output, 'content'), { recursive: true, force: true });
 await mkdir(path.join(output, 'content'), { recursive: true });
-for (const file of ['favicon.svg', 'resume.pdf', 'assets', 'images', 'textures', 'articles']) {
-  await cp(path.join(root, 'public', file), path.join(output, file), { recursive: true, force: true });
+for (const entry of await readdir(path.join(root, 'public'))) {
+  if (entry === 'audio' || entry.endsWith('.zip')) continue;
+  await cp(path.join(root, 'public', entry), path.join(output, entry), { recursive: true, force: true });
 }
 // Packs are linked to their GitHub repos; no zip downloads ship with the site.
 await cp('assets/fonts', path.join(output, 'fonts'), { recursive: true });
@@ -131,6 +132,4 @@ for (const file of ['_redirects', '_headers', 'agents.md']) {
   const source = path.join(root, 'public', file);
   if (existsSync(source)) await cp(source, path.join(output, file));
 }
-// Frozen one-off pages are archived static artifacts; frontier owns the core surfaces.
-await cp('legacy', output, { recursive: true });
 console.info(JSON.stringify({ event: 'content-built', articles: catalog.articles.length, projects: catalog.projects.filter(p => p.kind === 'site').length, skills: catalog.skills.length, searchDocuments: searchDocuments.length }));
