@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "prebuild": "node scripts/generate-resume-pdf.cjs && node scripts/fetch-project-previews.cjs && node scripts/optimize-images.cjs && node scripts/generate-rss.cjs",
-    "build": "node scripts/fetch-github-activity.cjs && next build",
+    "build": "node scripts/fetch-github-activity.cjs && npm --prefix frontier ci && npm --prefix frontier run build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

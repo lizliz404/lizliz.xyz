@@ -3,7 +3,7 @@
   "name": "lizliz-xyz",
   "compatibility_date": "2026-11-24",
   "assets": {
-    "directory": "./out",
+    "directory": "./frontier/dist",
     "binding": "ASSETS",
     "run_worker_first": [
       "/audio/*"

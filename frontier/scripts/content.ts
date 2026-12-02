@@ -131,13 +131,6 @@ for (const file of ['_redirects', '_headers', 'agents.md']) {
   const source = path.join(root, 'public', file);
   if (existsSync(source)) await cp(source, path.join(output, file));
 }
-// Frozen one-off pages ride along untouched from the Next export — frontier owns the core surfaces.
-const exportDir = existsSync(path.join(root, 'out')) ? path.join(root, 'out') : path.resolve(root, '..', 'lizliz.xyz', 'out');
-for (const dir of ['adventurex-2026', 'ai-concept-atlas', 'podcast', 'share', 'skill-feishu-lieflat-charts-lecture', '_next']) {
-  const source = path.join(exportDir, dir);
-  if (existsSync(source)) await cp(source, path.join(output, dir), { recursive: true });
-}
-for (const dir of (await readdir(exportDir, { withFileTypes: true })).filter(entry => entry.isDirectory() && entry.name.startsWith('qiancheng'))) {
-  await cp(path.join(exportDir, dir.name), path.join(output, dir.name), { recursive: true });
-}
+// Frozen one-off pages are archived static artifacts; frontier owns the core surfaces.
+await cp('legacy', output, { recursive: true });
 console.info(JSON.stringify({ event: 'content-built', articles: catalog.articles.length, projects: catalog.projects.filter(p => p.kind === 'site').length, skills: catalog.skills.length, searchDocuments: searchDocuments.length }));

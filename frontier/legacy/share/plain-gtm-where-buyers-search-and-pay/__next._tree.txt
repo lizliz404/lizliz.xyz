@@ -1,0 +1,9 @@
+:HL["/_next/static/chunks/0t812saqisbsv.css","style"]
+:HL["/_next/static/media/instrument_serif_latin_400_normal-s.p.09k5tkjn86omi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/lora_latin_400_normal-s.p.13og5-iht-.55.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/lora_latin_500_normal-s.p.0b-jm1zogz.mu.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/poppins_latin_400_normal-s.p.0pbq3rk3ylv9r.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/poppins_latin_500_normal-s.p.00lxjttrdcq00.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/poppins_latin_600_normal-s.p.0d448n.fvmed0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/chunks/0pw~kn9l2hrmm.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"share","param":null,"prefetchHints":0,"slots":{"children":{"name":"plain-gtm-where-buyers-search-and-pay","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"0-8XnSzKSVQgOVoCELj9_"}

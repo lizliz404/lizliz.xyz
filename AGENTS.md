@@ -1,6 +1,6 @@
 # AGENTS.md — lizliz.xyz
 
-This repository is the Next.js personal site for lizliz.xyz. Follow the global agent rules, plus these site-specific rules.
+This repository is the Solid/Vite personal site for lizliz.xyz. The root Next.js tree is legacy source/input during migration; the deployed artifact is `frontier/dist`. Follow the global agent rules, plus these site-specific rules.
 
 ## Article Image Publishing
 
