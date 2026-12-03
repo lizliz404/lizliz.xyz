@@ -1,29 +1,11 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
+import tseslint from 'typescript-eslint';
+import stylex from '@stylexjs/eslint-plugin';
 
-const eslintConfig = defineConfig([
-  ...nextVitals,
-  ...nextTs,
-  // Override default ignores of eslint-config-next.
-  globalIgnores([
-    "frontier/**",
-    // Default ignores of eslint-config-next:
-    ".next/**",
-    ".cache/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
-    "scripts/**/*.cjs",
-  ]),
-  {
-    rules: {
-      // This small static site intentionally reads localStorage once after hydration
-      // for theme/lang preferences. The synchronous state set avoids shipping extra
-      // cookie/server plumbing for a non-critical preference toggle.
-      "react-hooks/set-state-in-effect": "off",
-    },
-  },
-]);
-
-export default eslintConfig;
+export default tseslint.config(
+  { ignores: ['node_modules/**', 'dist/**', '.ssr/**', '.site-public/**', 'public/**', 'src/generated/**', 'scripts/*.cjs', 'worker/**'] },
+  ...tseslint.configs.recommended,
+  { files: ['**/*.{ts,tsx}'], plugins: { '@stylexjs': stylex }, rules: {
+    '@stylexjs/valid-styles': 'error', '@stylexjs/no-unused': 'error',
+    '@typescript-eslint/no-explicit-any': 'error',
+  } },
+);

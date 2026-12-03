@@ -1,13 +1,13 @@
 # Liz / lizliz.xyz
 
-> Hangzhou. Liz writes, and ships things that are interesting and useful. Personal site for essays, small products, and downloadable skill / template packs.
+> Hangzhou. Writing, projects, and GitHub links to agent skills and design templates.
 
 ## Primary pages
 
-- [Home](https://lizliz.xyz/): who Liz is + shipped projects
+- [Home](https://lizliz.xyz/): identity + shipped projects
 - [Articles](https://lizliz.xyz/articles/): essays and notes
-- [Skills](https://lizliz.xyz/skills/): downloadable agent skill packs
-- [Templates](https://lizliz.xyz/templates/): design template pack
+- [Skills](https://lizliz.xyz/skills/): agent skills index (links to GitHub)
+- [Templates](https://lizliz.xyz/templates/): design templates index (links to GitHub)
 - [Agent brief](https://lizliz.xyz/agents.md): short site map for agents (not a coding rulebook)
 - [AdventureX 2026](https://lizliz.xyz/adventurex-2026/): volunteer-channel data portrait
 - [RSS](https://lizliz.xyz/rss.xml)

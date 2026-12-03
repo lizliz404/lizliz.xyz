@@ -1,0 +1,57 @@
+{
+  "metric": "Static homepage declared bootstrap assets; gzip per emitted file, Node zlib defaults.",
+  "node": "v26.13.0",
+  "site": {
+    "html": {
+      "bytes": 17910,
+      "gzipBytes": 4525
+    },
+    "declaredJs": {
+      "bytes": 385421,
+      "gzipBytes": 135231
+    },
+    "declaredCss": {
+      "bytes": 27398,
+      "gzipBytes": 7087
+    },
+    "jsFiles": [
+      {
+        "file": "/assets/index-D79xAMSC.js",
+        "bytes": 385421,
+        "gzipBytes": 135231
+      }
+    ],
+    "cssFiles": [
+      {
+        "file": "/assets/index-B2QQQJHL.css",
+        "bytes": 27398,
+        "gzipBytes": 7087
+      }
+    ]
+  },
+  "allJs": [
+    {
+      "file": "announce-Bgi2X_K2.js",
+      "bytes": 724,
+      "gzipBytes": 453
+    },
+    {
+      "file": "index-D79xAMSC.js",
+      "bytes": 385421,
+      "gzipBytes": 135231
+    },
+    {
+      "file": "sheet-presentation-BoUbEpn8.js",
+      "bytes": 37249,
+      "gzipBytes": 13354
+    }
+  ],
+  "retainedPreviousBuildJs": [],
+  "excluded": [
+    "Fonts",
+    "Images",
+    "On-demand full-text index",
+    "User-triggered dynamic chunks",
+    "JS runtime/paint/interaction latency"
+  ]
+}

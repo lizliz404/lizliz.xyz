@@ -1,19 +1,20 @@
 # lizliz.xyz
 
-Liz's personal site — content hub, portfolio, and canonical home on the web.
+Liz's personal site.
 
-**Stack**: Next.js 16 + TypeScript + Tailwind CSS
-**Deploy**: Cloudflare Pages
+**Stack**: Solid 2 + Vite + StyleX
+**Deploy**: Cloudflare Workers Builds Git (`wrangler.jsonc`)
 
-## Getting started
+## Development
 
 ```bash
-npm install
+npm ci
+npm run content
 npm run dev
 ```
 
-## Build
+## Verify & Build
 
 ```bash
-npm run build
+npm run check
 ```

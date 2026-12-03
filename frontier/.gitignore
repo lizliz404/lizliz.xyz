@@ -1,7 +1,0 @@
-node_modules/
-dist/
-.ssr/
-.cache/
-src/generated/
-public/
-coverage/
