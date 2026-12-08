@@ -10,10 +10,10 @@
  * House voice: direct, plain, useful, beginner-friendly. No hype, no fluff.
  */
 const COPY = {
-  "https://holopinch.lizliz.xyz/": {
+  "https://brainrush.run/holopinch/": {
     title: "HoloPinch — Hold a hologram between your hands",
     description:
-      "Browser AR: pinch, and a holographic mesh lives between your hands. MediaPipe + WebGL. No install.",
+      "Browser AR: sculpt a living hologram with mouse, touch, keyboard, or camera hand-tracking. MediaPipe + WebGL. No install.",
   },
   "https://acriva.lizliz.xyz/": {
     title: "融销通 — 借得到 · 卖得出 · 问得着",
@@ -40,25 +40,30 @@ const COPY = {
     description:
       "零售空间规划：从空房到可执行采购清单。报价引擎，不是 3D 渲染玩具。",
   },
-  "https://flappybird.lizliz.xyz/": {
+  "https://brainrush.run/flappy/": {
     title: "Flappy FPV — First-Person Flappy Bird",
     description:
       "Flappy Bird in first person. Fly through the pipes from inside the bird. Three.js, no install.",
   },
   "https://brainrush.run/": {
-    title: "Brain Rush｜60 秒口算与英语单词小游戏",
+    title: "BrainRush Arcade · Five browser games by Liz",
     description:
-      "免费儿童口算与单词训练：60 秒速算、中英互译、错题本、本地成绩。",
+      "Five free browser games by Liz: Afterbell, Rewire City, Brain Rush, Flappy FPV, and HoloPinch — puzzle, arcade, study, and browser AR.",
   },
-  "https://pep-words.brainrush.run/": {
+  "https://brainrush.run/afterbell/": {
+    title: "Afterbell · 下课铃后 — 用日常科学耍鬼脱身",
+    description:
+      "晚自习停电了！用手电折光、铜铃引怪、金属搭电路、浇水催藤，把日常科学变成脱身绝招。",
+  },
+  "https://brainrush.run/rewire/": {
+    title: "Rewire City · 重连之城",
+    description:
+      "Restore a flooded subway grid with real physics: bridge live water with steel, block surges with wood, and break rusted doors with the 07:15 train.",
+  },
+  "https://pep-words.lizliz.xyz/": {
     title: "PEP 英语词汇｜小学初中单词检索、卡片与测试",
     description:
       "人教版 PEP 单词工具：检索释义、收藏导出、卡片复习、快速测试。免费。",
-  },
-  "https://carver.lizliz.xyz/": {
-    title: "Carver — Damage Becomes Infrastructure",
-    description:
-      "Browser puzzle: carve dirt into ice, turn void scars into braces, path to the goal. Free, no install.",
   },
   "https://vibe-gba.lizliz.xyz/": {
     title: "vibe-gba — Scratch-built Rust GBA emulator",

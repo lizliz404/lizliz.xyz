@@ -1,11 +1,11 @@
 [
   {
     "kind": "site",
-    "url": "https://holopinch.lizliz.xyz/",
+    "url": "https://brainrush.run/holopinch/",
     "title": "HoloPinch — Hold a hologram between your hands",
-    "description": "Browser AR: pinch, and a holographic mesh lives between your hands. MediaPipe + WebGL. No install.",
-    "iconUrl": "https://holopinch.lizliz.xyz/favicon.svg?v=20260801b",
-    "ogImage": "https://holopinch.lizliz.xyz/og.png?v=20260801b"
+    "description": "Browser AR: sculpt a living hologram with mouse, touch, keyboard, or camera hand-tracking. MediaPipe + WebGL. No install.",
+    "iconUrl": "https://brainrush.run/holopinch/favicon.svg?v=20260801b",
+    "ogImage": "https://brainrush.run/holopinch/og.png?v=20260801b"
   },
   {
     "kind": "site",
@@ -49,35 +49,43 @@
   },
   {
     "kind": "site",
-    "url": "https://flappybird.lizliz.xyz/",
+    "url": "https://brainrush.run/flappy/",
     "title": "Flappy FPV — First-Person Flappy Bird",
     "description": "Flappy Bird in first person. Fly through the pipes from inside the bird. Three.js, no install.",
-    "iconUrl": "https://flappybird.lizliz.xyz/favicon.png",
-    "ogImage": "https://flappybird.lizliz.xyz/og.png?v=20260805a"
+    "iconUrl": "https://brainrush.run/flappy/favicon.png",
+    "ogImage": "https://brainrush.run/flappy/og.png?v=20261208a"
   },
   {
     "kind": "site",
     "url": "https://brainrush.run/",
-    "title": "Brain Rush｜60 秒口算与英语单词小游戏",
-    "description": "免费儿童口算与单词训练：60 秒速算、中英互译、错题本、本地成绩。",
-    "iconUrl": "https://brainrush.run/brand-assets/brain-rush-icon-v3.svg",
-    "ogImage": "https://brainrush.run/brain-rush-social.png?v=20260522"
+    "title": "BrainRush Arcade · Five browser games by Liz",
+    "description": "Five free browser games by Liz: Afterbell, Rewire City, Brain Rush, Flappy FPV, and HoloPinch — puzzle, arcade, study, and browser AR.",
+    "iconUrl": "https://brainrush.run/brain-rush-icon.svg",
+    "ogImage": "https://brainrush.run/brain-rush-social.png"
   },
   {
     "kind": "site",
-    "url": "https://pep-words.brainrush.run/",
+    "url": "https://brainrush.run/afterbell/",
+    "title": "Afterbell · 下课铃后 — 用日常科学耍鬼脱身",
+    "description": "晚自习停电了！用手电折光、铜铃引怪、金属搭电路、浇水催藤，把日常科学变成脱身绝招。",
+    "iconUrl": "https://brainrush.run/afterbell/favicon.svg",
+    "ogImage": "https://brainrush.run/afterbell/og-image.png"
+  },
+  {
+    "kind": "site",
+    "url": "https://brainrush.run/rewire/",
+    "title": "Rewire City · 重连之城",
+    "description": "Restore a flooded subway grid with real physics: bridge live water with steel, block surges with wood, and break rusted doors with the 07:15 train.",
+    "iconUrl": "https://brainrush.run/rewire/favicon.svg",
+    "ogImage": "https://brainrush.run/rewire/og-image.png"
+  },
+  {
+    "kind": "site",
+    "url": "https://pep-words.lizliz.xyz/",
     "title": "PEP 英语词汇｜小学初中单词检索、卡片与测试",
     "description": "人教版 PEP 单词工具：检索释义、收藏导出、卡片复习、快速测试。免费。",
-    "iconUrl": "https://pep-words.brainrush.run/pep-words-logo.svg",
-    "ogImage": "https://pep-words.brainrush.run/pep-words-screenshot.png"
-  },
-  {
-    "kind": "site",
-    "url": "https://carver.lizliz.xyz/",
-    "title": "Carver — Damage Becomes Infrastructure",
-    "description": "Browser puzzle: carve dirt into ice, turn void scars into braces, path to the goal. Free, no install.",
-    "iconUrl": "https://carver.lizliz.xyz/favicon.ico",
-    "ogImage": "https://carver.lizliz.xyz/og-image.png"
+    "iconUrl": "https://pep-words.lizliz.xyz/pep-words-logo.svg",
+    "ogImage": "https://pep-words.lizliz.xyz/pep-words-screenshot.png"
   },
   {
     "kind": "site",
