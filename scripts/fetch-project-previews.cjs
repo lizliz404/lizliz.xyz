@@ -10,16 +10,17 @@ const { COPY } = require("./showcase-copy-registry.cjs");
 
 /** Live product / demo sites — order = showcase order. */
 const PROJECT_URLS = [
-  "https://holopinch.lizliz.xyz/",
+  "https://brainrush.run/holopinch/",
   "https://acriva.lizliz.xyz/",
   "https://reddit-viral.lizliz.xyz/",
   "https://agent-crm.lizliz.xyz/",
   "https://cutting-die.lizliz.xyz/",
   "https://shelfplan.lizliz.xyz/",
-  "https://flappybird.lizliz.xyz/",
+  "https://brainrush.run/flappy/",
   "https://brainrush.run/",
-  "https://pep-words.brainrush.run/",
-  "https://carver.lizliz.xyz/",
+  "https://brainrush.run/afterbell/",
+  "https://brainrush.run/rewire/",
+  "https://pep-words.lizliz.xyz/",
   "https://vibe-gba.lizliz.xyz/",
   "https://bitcoin-whitepaper.lizliz.xyz/",
   "https://pausey.lizliz.xyz/",
@@ -27,12 +28,12 @@ const PROJECT_URLS = [
 ];
 
 const FALLBACKS = {
-  "https://holopinch.lizliz.xyz/": {
+  "https://brainrush.run/holopinch/": {
     title: "HoloPinch — Hold a hologram between your hands",
     description:
-      "Browser AR toy: pinch with your hands and a living holographic mesh appears between them. MediaPipe + WebGL. No app install.",
-    iconUrl: "https://holopinch.lizliz.xyz/favicon.svg",
-    ogImage: "https://holopinch.lizliz.xyz/og.png?v=20260801b",
+      "Browser AR: sculpt a living hologram with mouse, touch, keyboard, or camera hand-tracking. MediaPipe + WebGL. No install.",
+    iconUrl: "https://brainrush.run/holopinch/favicon.svg?v=20260801b",
+    ogImage: "https://brainrush.run/holopinch/og.png?v=20260801b",
   },
   "https://acriva.lizliz.xyz/": {
     title: "融销通 — 借得到 · 卖得出 · 问得着",
@@ -69,35 +70,42 @@ const FALLBACKS = {
     iconUrl: "https://shelfplan.lizliz.xyz/favicon.svg",
     ogImage: "https://shelfplan.lizliz.xyz/og-image.png",
   },
-  "https://flappybird.lizliz.xyz/": {
+  "https://brainrush.run/flappy/": {
     title: "Flappy FPV — First-Person Flappy Bird",
     description:
-      "Flappy Bird remade in first person. Fly through the pipes — from inside the bird. Three.js, no install.",
+      "Flappy Bird in first person. Fly through the pipes from inside the bird. Three.js, no install.",
     // Liz 2026-08-07: PNG only — favicon.svg was dropped from the repo (73fd4a2);
     // the old SVG still lingered on the CDN edge and rendered as the ugly stale icon.
-    iconUrl: "https://flappybird.lizliz.xyz/favicon.png",
-    ogImage: "https://flappybird.lizliz.xyz/og.png?v=20260805a",
+    iconUrl: "https://brainrush.run/flappy/favicon.png",
+    ogImage: "https://brainrush.run/flappy/og.png?v=20261208a",
   },
   "https://brainrush.run/": {
-    title: "Brain Rush｜60 秒口算训练与英语单词小游戏",
+    title: "BrainRush Arcade · Five browser games by Liz",
     description:
-      "免费的儿童口算训练与英语单词小游戏：60 秒速算、单词中英互译、错题本和本地成绩。",
-    iconUrl: "https://brainrush.run/brand-assets/brain-rush-icon-v3.svg",
-    ogImage: "https://brainrush.run/brain-rush-social.png?v=20260522",
+      "Five free browser games by Liz: Afterbell, Rewire City, Brain Rush, Flappy FPV, and HoloPinch — puzzle, arcade, study, and browser AR.",
+    iconUrl: "https://brainrush.run/brain-rush-icon.svg",
+    ogImage: "https://brainrush.run/brain-rush-social.png",
   },
-  "https://pep-words.brainrush.run/": {
-    title: "PEP 英语词汇学习｜小学初中单词检索、卡片与测试",
+  "https://brainrush.run/afterbell/": {
+    title: "Afterbell · 下课铃后 — 用日常科学耍鬼脱身",
     description:
-      "免费的人教版 PEP 英语词汇学习工具：检索小学/初中单词、看中文释义、收藏导出、卡片复习和快速测试。",
-    iconUrl: "https://pep-words.brainrush.run/pep-words-logo.svg",
-    ogImage: "https://pep-words.brainrush.run/pep-words-screenshot.png",
+      "晚自习停电了！用手电折光、铜铃引怪、金属搭电路、浇水催藤，把日常科学变成脱身绝招。",
+    iconUrl: "https://brainrush.run/afterbell/favicon.svg",
+    ogImage: "https://brainrush.run/afterbell/og-image.png",
   },
-  "https://carver.lizliz.xyz/": {
-    title: "Carver — Damage Becomes Infrastructure",
+  "https://brainrush.run/rewire/": {
+    title: "Rewire City · 重连之城",
     description:
-      "Play Carver, a free browser puzzle game about irreversible damage becoming infrastructure: carve dirt into ice, use void scars as braces, and find a path to the goal.",
-    iconUrl: "https://carver.lizliz.xyz/favicon.ico",
-    ogImage: "https://carver.pages.dev/og-image.png",
+      "Restore a flooded subway grid with real physics: bridge live water with steel, block surges with wood, and break rusted doors with the 07:15 train.",
+    iconUrl: "https://brainrush.run/rewire/favicon.svg",
+    ogImage: "https://brainrush.run/rewire/og-image.png",
+  },
+  "https://pep-words.lizliz.xyz/": {
+    title: "PEP 英语词汇｜小学初中单词检索、卡片与测试",
+    description:
+      "人教版 PEP 单词工具：检索释义、收藏导出、卡片复习、快速测试。免费。",
+    iconUrl: "https://pep-words.lizliz.xyz/pep-words-logo.svg",
+    ogImage: "https://pep-words.lizliz.xyz/pep-words-screenshot.png",
   },
   "https://vibe-gba.lizliz.xyz/": {
     title: "vibe-gba — Scratch-built Rust GBA emulator",
@@ -314,17 +322,33 @@ async function main() {
   }
   // Curated final word for icon/og after scrape + fallbacks.
   const CURATED = {
-    "https://holopinch.lizliz.xyz/": {
-      iconUrl: "https://holopinch.lizliz.xyz/favicon.svg?v=20260801b",
-      ogImage: "https://holopinch.lizliz.xyz/og.png?v=20260801b",
+    "https://brainrush.run/holopinch/": {
+      iconUrl: "https://brainrush.run/holopinch/favicon.svg?v=20260801b",
+      ogImage: "https://brainrush.run/holopinch/og.png?v=20260801b",
     },
     "https://reddit-viral.lizliz.xyz/": {
       iconUrl: "https://reddit-viral.lizliz.xyz/favicon.svg?v=20260801b",
       ogImage: "https://reddit-viral.lizliz.xyz/og.png?v=20260801b",
     },
-    "https://flappybird.lizliz.xyz/": {
-      iconUrl: "https://flappybird.lizliz.xyz/favicon.png",
-      ogImage: "https://flappybird.lizliz.xyz/og.png?v=20260805a",
+    "https://brainrush.run/flappy/": {
+      iconUrl: "https://brainrush.run/flappy/favicon.png",
+      ogImage: "https://brainrush.run/flappy/og.png?v=20261208a",
+    },
+    "https://brainrush.run/": {
+      iconUrl: "https://brainrush.run/brain-rush-icon.svg",
+      ogImage: "https://brainrush.run/brain-rush-social.png",
+    },
+    "https://brainrush.run/afterbell/": {
+      iconUrl: "https://brainrush.run/afterbell/favicon.svg",
+      ogImage: "https://brainrush.run/afterbell/og-image.png",
+    },
+    "https://brainrush.run/rewire/": {
+      iconUrl: "https://brainrush.run/rewire/favicon.svg",
+      ogImage: "https://brainrush.run/rewire/og-image.png",
+    },
+    "https://pep-words.lizliz.xyz/": {
+      iconUrl: "https://pep-words.lizliz.xyz/pep-words-logo.svg",
+      ogImage: "https://pep-words.lizliz.xyz/pep-words-screenshot.png",
     },
     "https://pausey.lizliz.xyz/": {
       iconUrl: "https://pausey.lizliz.xyz/favicon.png",
