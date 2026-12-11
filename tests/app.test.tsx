@@ -25,7 +25,6 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(root.querySelectorAll('.projects-marquee-lane').length).toBe(2);
     expect(root.querySelectorAll('.projects-marquee-tile:not([aria-hidden])').length).toBe(15);
     expect(root.querySelector('a[href="https://brainrush.run/holopinch/"]')).not.toBeNull();
-    expect(root.querySelector('.paper-fiber')).not.toBeNull();
     expect(root.textContent).toContain('写东西，做点小工具。');
     expect(root.textContent).toContain('在杭州。');
     expect(root.querySelector('header nav a[href="/#projects"]')).toBeNull();
@@ -62,12 +61,12 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(new URLSearchParams(window.location.search).get('q')).toBe('Loop');
     expect(new URLSearchParams(window.location.search).has('c')).toBe(false);
   });
-  it('switches language and theme with persisted preferences', async () => {
+  it('switches language with a persisted preference and keeps a single dark theme', async () => {
     const root = await mount('/');
     clickNamed(root, 'Switch to English'); await settle(); expect(document.documentElement.lang).toBe('en');
     expect(root.textContent).toContain('Writing and small tools.');
-    clickNamed(root, 'Switch to dark theme'); await settle();
-    expect(document.documentElement.dataset.theme).toBe('dark'); expect(localStorage.getItem('liz-frontier-language')).toBe('en');
+    expect(localStorage.getItem('liz-frontier-language')).toBe('en');
+    expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
   });
   it('links skills and templates rows directly to GitHub without accordions or tutorials', async () => {
     const skillsRoot = await mount('/skills/');

@@ -13,14 +13,8 @@
     --font-ui:Poppins,MainUiFallback,var(--cjk-sans);
     --font-display:"Instrument Serif",MainDisplayFallback,var(--cjk-sans);
     --font-reader-title:var(--font-ui);
-    --paper:#faf9f5;--ink:#141413;--secondary:#716d64;--border:#ddd7ca;--surface:#fffdf8;--hover:#f1eee6;--accent:#ad4b23;--header:#faf9f5ed;color-scheme:light;scroll-padding-top:140px
+    --paper:#1c1a16;--ink:#e8e4dd;--secondary:#b2a99b;--border:#3a3530;--hover:#302b23;--accent:#efa478;color-scheme:dark;scroll-padding-top:140px
   }
-  :root[data-theme=dark]{--paper:#1c1a16;--ink:#e8e4dd;--secondary:#b2a99b;--border:#3a3530;--surface:#24211c;--hover:#302b23;--accent:#efa478;--header:#1c1a16ed;color-scheme:dark}
-  @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#1c1a16;--ink:#e8e4dd;--secondary:#b2a99b;--border:#3a3530;--surface:#24211c;--hover:#302b23;--accent:#efa478;--header:#1c1a16ed;color-scheme:dark}
-    :root:not([data-theme=light]) .paper-shader{opacity:.42}
-    :root:not([data-theme=light]) .paper-fiber,:root:not([data-theme=light]) .paper-veil{mix-blend-mode:soft-light}
-    :root:not([data-theme=light]) .paper-fiber{opacity:.18}
-    :root:not([data-theme=light]) .paper-veil{opacity:.10}}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word;overflow-x:clip}
@@ -36,7 +30,7 @@
   .reading-progress{position:fixed;top:4px;left:0;right:0;height:2px;z-index:55;pointer-events:none}
   .reading-progress-bar{height:100%;width:100%;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,color-mix(in oklab,var(--accent) 88%,var(--ink)),color-mix(in oklab,var(--accent) 48%,var(--paper)));transition:transform 80ms linear}
   @media(prefers-reduced-motion:reduce){.reading-progress{display:none}html{scroll-behavior:auto}}
-  ::selection{background:#b14e2233}
+  ::selection{background:#efa47833}
   img{max-width:100%;height:auto}
   .iconoir{display:inline-flex;width:16px;height:16px;flex-shrink:0;vertical-align:-.125em;line-height:0}
   .iconoir[data-size=sm]{width:14px;height:14px}.iconoir[data-size=lg]{width:20px;height:20px}
@@ -62,28 +56,12 @@
   .prose pre{overflow:auto;background:var(--hover);padding:20px;border:1px solid var(--border);border-radius:8px}.prose pre code{padding:0}
   .prose table{display:block;overflow:auto;max-width:100%;border-collapse:collapse;font-size:14px}.prose :is(th,td){border:1px solid var(--border);padding:10px 14px;min-width:90px}
   .prose hr{border:0;border-top:1px solid var(--border);margin:2em 0}
-  .prose mark{background:#ad4b2325;color:inherit}
-  /* Paper layers — WebGL MeshGradient canvas + fiber/veil textures. */
-  .paper-shell{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-  .paper-shader{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:.52}
-  .paper-fiber,.paper-veil{position:absolute;mix-blend-mode:multiply;pointer-events:none;will-change:auto}
-  .paper-fiber{inset:-2%;background-image:url('/textures/cream-lily.webp');background-size:cover;background-repeat:no-repeat;background-position:center;opacity:.14;animation:tex-fiber-drift 90s linear infinite alternate}
-  .paper-veil{inset:-3%;background-image:url('/textures/cream-perlin.webp');background-size:960px 720px;opacity:.08;animation:tex-drift 90s linear infinite alternate}
-  @keyframes tex-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-26px,14px,0)}}
-  @keyframes tex-fiber-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-10px,6px,0)}}
-  :root[data-theme=dark] .paper-shader{opacity:.42}
-  :root[data-theme=dark] .paper-fiber,:root[data-theme=dark] .paper-veil{mix-blend-mode:soft-light}
-  :root[data-theme=dark] .paper-fiber{opacity:.18}
-  :root[data-theme=dark] .paper-veil{opacity:.10}
-  @media(prefers-reduced-motion:reduce){.paper-fiber,.paper-veil{animation:none}}
-  [data-page-hidden] .paper-fiber,[data-page-hidden] .paper-veil{animation-play-state:paused}
+  .prose mark{background:#efa47826;color:inherit}
+  /* The one texture we keep: a fibre sheet over the flat page, nothing else. */
+  .paper-grain{position:fixed;inset:-4%;z-index:-1;pointer-events:none;background-image:url('/textures/cream-fiber.webp');background-size:cover;background-position:center;background-repeat:no-repeat;opacity:.04;mix-blend-mode:soft-light}
 
   /* Projects marquee — dual-row drifting band with pointer physics (ProjectsMarquee.tsx). */
   .projects-marquee{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:clamp(9.5rem,19vw,12rem);overflow:hidden;mask-image:linear-gradient(to right,transparent 0%,#000 3%,#000 97%,transparent 100%);-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 3%,#000 97%,transparent 100%)}
-  .projects-marquee::before{content:'';position:absolute;inset:.35rem 0;z-index:0;pointer-events:none;background:radial-gradient(120% 100% at 50% -20%,color-mix(in oklab,var(--accent) 10%,transparent),transparent 60%),repeating-linear-gradient(90deg,transparent 0 17px,color-mix(in oklab,var(--ink) 3.8%,transparent) 17px 18px),linear-gradient(180deg,color-mix(in oklab,var(--paper) 97%,var(--ink) 1.5%),color-mix(in oklab,var(--paper) 90%,var(--accent) 7%));backdrop-filter:blur(3.5px) saturate(1.06);-webkit-backdrop-filter:blur(3.5px) saturate(1.06);box-shadow:inset 0 1px 0 color-mix(in oklab,var(--ink) 8%,transparent),inset 0 -14px 22px -18px color-mix(in oklab,var(--ink) 16%,transparent);animation:projects-water-ripple 14s linear infinite}
-  .projects-marquee::after{content:'';position:absolute;inset:.35rem 0;z-index:0;pointer-events:none;background:linear-gradient(100deg,transparent 38%,color-mix(in oklab,#fff 8.5%,transparent) 50%,transparent 62%);background-size:300% 100%;animation:projects-water-drift 9s linear infinite;opacity:.85}
-  @keyframes projects-water-ripple{from{background-position:0 0,0 0,0 0}to{background-position:0 0,34px 0,0 0}}
-  @keyframes projects-water-drift{from{background-position:130% 0}to{background-position:-170% 0}}
   .projects-marquee-stage{position:relative;z-index:1;display:flex;box-sizing:border-box;width:100%;height:100%;flex-direction:column;gap:var(--stream-row-gap,0);padding-block:var(--stream-band-pad-y,0)}
   .projects-marquee-lane{display:flex;min-height:0;flex:1 1 0;align-items:center}
   .projects-marquee-track,.projects-marquee-cycle{display:flex;width:max-content;flex:0 0 auto;align-items:center}
@@ -114,7 +92,7 @@
   .projects-marquee-popup-body{display:flex;flex-direction:column;gap:.35rem;padding:.7rem .8rem .85rem}
   .projects-marquee-popup-title{font-size:.88rem;font-weight:600;line-height:1.3;color:var(--ink)}
   .projects-marquee-popup-desc{font-size:.76rem;line-height:1.4;color:var(--secondary);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
-  @media(prefers-reduced-motion:reduce){.projects-marquee{height:auto;mask-image:none;-webkit-mask-image:none;overflow:visible}.projects-marquee::before,.projects-marquee::after{animation:none;background-image:none;backdrop-filter:none;-webkit-backdrop-filter:none}.projects-marquee-stage{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.75rem;padding:0 1rem;height:auto}.projects-marquee-lane,.projects-marquee-track,.projects-marquee-cycle{display:contents}.projects-marquee-cycle[data-copy]:not([data-copy="0"]){display:none}}
+  @media(prefers-reduced-motion:reduce){.projects-marquee{height:auto;mask-image:none;-webkit-mask-image:none;overflow:visible}.projects-marquee-stage{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.75rem;padding:0 1rem;height:auto}.projects-marquee-lane,.projects-marquee-track,.projects-marquee-cycle{display:contents}.projects-marquee-cycle[data-copy]:not([data-copy="0"]){display:none}}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
   @media(max-width:600px){.prose{font-size:16px}.prose h2{font-size:1.25em}}
 }

@@ -26,8 +26,6 @@ const en = {
 
   "a11y.skip_to_content": "Skip to content",
   "nav.primary": "Primary",
-  "a11y.switch_theme_dark": "Switch to dark theme",
-  "a11y.switch_theme_light": "Switch to light theme",
 
   "skills.github": "GitHub ↗",
   "templates.github": "GitHub ↗",

@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 
 export const s = stylex.create({
   shell: { maxWidth: 1120, marginInline: 'auto', paddingInline: { default: 36, '@media (max-width: 600px)': 22 } },
-  header: { position: 'sticky', top: 0, zIndex: 20, backgroundColor: 'var(--header)', backdropFilter: 'blur(16px)', borderBottomWidth: 1, borderBottomStyle: 'solid', borderBottomColor: 'var(--border)' },
+  header: { position: 'sticky', top: 0, zIndex: 20, backgroundColor: 'var(--paper)', borderBottomWidth: 1, borderBottomStyle: 'solid', borderBottomColor: 'var(--border)' },
   headerInner: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 22, minHeight: 72, flexWrap: { default: 'nowrap', '@media (max-width: 700px)': 'wrap' }, paddingBlock: 12 },
   brand: { fontFamily: 'var(--font-display)', fontSize: 26, letterSpacing: '-0.02em', textDecoration: 'none' },
   nav: { display: 'flex', alignItems: 'center', gap: { default: 24, '@media (max-width: 700px)': 18 }, fontFamily: 'var(--font-ui)', fontSize: 13, order: { default: 0, '@media (max-width: 700px)': 3 }, width: { default: 'auto', '@media (max-width: 700px)': '100%' } },
@@ -16,7 +16,10 @@ export const s = stylex.create({
   quiet: { backgroundColor: { default: 'transparent', ':hover': 'var(--hover)' }, borderColor: 'transparent', paddingInline: 10 },
   iconButton: { paddingInline: 10, minWidth: 40, borderRadius: '50%' },
   main: { minHeight: '78vh', paddingTop: { default: 72, '@media (max-width: 600px)': 44 }, paddingBottom: { default: 96, '@media (max-width: 600px)': 64 } },
-  hero: { paddingBottom: { default: 44, '@media (max-width: 600px)': 32 } },
+  hero: { display: 'grid', gridTemplateColumns: { default: 'minmax(0,1fr) clamp(210px,32vw,340px)', '@media (max-width: 760px)': 'minmax(0,1fr)' }, alignItems: 'end', gap: { default: 40, '@media (max-width: 760px)': 6 }, paddingBottom: { default: 44, '@media (max-width: 600px)': 32 } },
+  heroCopy: { minWidth: 0 },
+  pond: { position: 'relative', width: '100%', aspectRatio: { default: '1.6', '@media (max-width: 760px)': 2.5 }, alignSelf: 'end', pointerEvents: 'none' },
+  pondCanvas: { position: 'absolute', inset: 0, display: 'block', width: '100%', height: '100%' },
   title: { fontFamily: 'var(--font-display)', fontSize: { default: 76, '@media (max-width: 600px)': 56 }, fontWeight: 400, fontSynthesis: 'none', lineHeight: 1, letterSpacing: '-0.025em', margin: 0 },
   pageTitle: { fontFamily: 'var(--font-ui)', fontSize: { default: 34, '@media (max-width: 600px)': 28 }, fontWeight: 600, lineHeight: 1.25, letterSpacing: '-0.01em', margin: 0 },
   lede: { fontSize: { default: 18, '@media (max-width: 600px)': 16 }, color: 'var(--secondary)', lineHeight: 1.75, marginTop: 14, marginBottom: 0, maxWidth: 610 },

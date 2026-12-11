@@ -9,7 +9,6 @@ import zh from './i18n/zh';
 import { catalogSchema, filterArticles, parseRoute, search, searchIndexSchema, type Article, type ArticleMeta, type Language, type SearchDocument } from './model';
 import { s } from './styles';
 import { Icon } from './Icon';
-import { PaperMesh } from './PaperMesh';
 import { ProjectsMarquee } from './ProjectsMarquee';
 import { installDialogTrace, traceDialogChange } from './dialog-trace';
 
@@ -30,7 +29,6 @@ const catalog = catalogSchema.parse(catalogData);
 export function App(props: AppProps) {
   const route = parseRoute(props.path);
   const [language, setLanguage] = createSignal<Language>('zh');
-  const [theme, setTheme] = createSignal<'light' | 'dark'>('light');
   const [query, setQuery] = createSignal('');
   const [category, setCategory] = createSignal('');
   const [searchQuery, setSearchQuery] = createSignal('');
@@ -53,7 +51,6 @@ export function App(props: AppProps) {
     try {
       const storedLanguage = localStorage.getItem('liz-frontier-language');
       if (storedLanguage === 'en' || storedLanguage === 'zh') setLanguage(storedLanguage);
-      setTheme(document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
     } catch { /* Preferences are optional. */ }
     const stopTrace = installDialogTrace();
     const sync = () => { const params = new URLSearchParams(window.location.search); setQuery(params.get('q') ?? ''); const legacy = params.get('c'); setCategory(params.get('category') ?? (legacy === null ? '' : ({ psychology: '心理', tech: '技术', society: '社会', business: '商业' })[legacy] ?? legacy)); };
@@ -86,17 +83,12 @@ export function App(props: AppProps) {
     const next = isZh() ? 'en' : 'zh'; setLanguage(next);
     try { localStorage.setItem('liz-frontier-language', next); } catch { /* Preference is optional. */ }
   }
-  function changeTheme() {
-    const next = theme() === 'light' ? 'dark' : 'light'; setTheme(next); document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('liz-frontier-theme', next); } catch { /* Preference is optional. */ }
-  }
   const ArticleRows = (p: { articles: ArticleMeta[] }) => <ul {...stylex.attrs(s.list)}><For each={p.articles}>{article => <li {...stylex.attrs(s.articleRow)}><time {...stylex.attrs(s.date)} datetime={article.publishedDate}>{article.publishedDate}</time><div><a href={`/articles/${article.slug}/`} {...stylex.attrs(s.articleTitle)}>{article.title}</a><p {...stylex.attrs(s.description)}>{article.description}</p><time {...stylex.attrs(s.dateMobile)} datetime={article.publishedDate}>{article.publishedDate} · {article.minutes} {say('分钟', 'min')}</time></div></li>}</For></ul>;
   const PageHeading = (p: { title: string; description?: string }) => <header><h1 {...stylex.attrs(s.pageTitle)}>{p.title}</h1><Show when={p.description}><p {...stylex.attrs(s.lede)}>{p.description}</p></Show></header>;
   const CategoryPills = () => <nav aria-label={say('分类', 'Categories')} {...stylex.attrs(s.pills)}><a href="/articles/" {...stylex.attrs(s.pill, !category() && s.pillActive)} aria-current={!category() ? 'page' : undefined} onClick={event => { event.preventDefault(); setFilter(query(), ''); }}>{say('全部', 'All')}<span {...stylex.attrs(s.pillCount)}>{catalog.articles.length}</span></a><For each={categories}>{item => <a href={`/articles/?category=${encodeURIComponent(item)}`} {...stylex.attrs(s.pill, category() === item && s.pillActive)} aria-current={category() === item ? 'page' : undefined} onClick={event => { event.preventDefault(); setFilter(query(), item); }}>{item}<span {...stylex.attrs(s.pillCount)}>{categoryCount(item)}</span></a>}</For></nav>;
   const Filters = () => <div {...stylex.attrs(s.filterBar)}><label {...stylex.attrs(s.inputWrap)}><span class="sr-only">{say('筛选文章', 'Filter articles')}</span><input ref={filterInput} {...stylex.attrs(s.input)} type="search" placeholder={say('搜索标题、摘要、标签…  /', 'Filter titles, summaries, tags…  /')} value={query()} onInput={event => { if (!event.isComposing) setFilter(event.currentTarget.value); }} onCompositionEnd={event => setFilter(event.currentTarget.value)} aria-keyshortcuts="/"/></label></div>;
 
   return <>
-    <Show when={route.kind === 'page' && route.view === 'home'}><div class="paper-shell" aria-hidden="true"><PaperMesh/><div class="paper-fiber" /><div class="paper-veil" /></div></Show>
     <a class="skip" href="#main">{t()['a11y.skip_to_content']}</a>
     <header {...stylex.attrs(s.header)}><div {...stylex.attrs(s.shell, s.headerInner)}>
       <a href="/" {...stylex.attrs(s.brand)} aria-label="LizLiz — Home">LizLiz</a>
@@ -117,12 +109,12 @@ export function App(props: AppProps) {
           </DialogContent>
         </Dialog>
         <Button {...stylex.attrs(s.button, s.quiet, s.iconButton)} onClick={changeLanguage} aria-label={isZh() ? 'Switch to English' : '切换中文'}><Icon name="Translate" size="lg"/></Button>
-        <Button {...stylex.attrs(s.button, s.quiet, s.iconButton)} onClick={changeTheme} aria-label={theme() === 'light' ? t()['a11y.switch_theme_dark'] : t()['a11y.switch_theme_light']}><Icon name={theme() === 'light' ? 'HalfMoon' : 'SunLight'} size="lg"/></Button>
       </div>
     </div></header>
     <main id="main" tabindex="-1" {...stylex.attrs(s.shell, s.main)}>
       <Show when={route.kind === 'page' && route.view === 'home'}>
-        <header {...stylex.attrs(s.hero)}><h1 {...stylex.attrs(s.title)}>LizLiz</h1><p {...stylex.attrs(s.lede)}>{t()['site.tagline']}</p><p {...stylex.attrs(s.now)}><span {...stylex.attrs(s.dot)}/><span {...stylex.attrs(s.nowLabel)}>{t()['section.now']}</span><span>{t()['now.text']}</span></p></header>
+        <div class="paper-grain" aria-hidden="true"/>
+        <header {...stylex.attrs(s.hero)}><div {...stylex.attrs(s.heroCopy)}><h1 {...stylex.attrs(s.title)}>LizLiz</h1><p {...stylex.attrs(s.lede)}>{t()['site.tagline']}</p><p {...stylex.attrs(s.now)}><span {...stylex.attrs(s.dot)}/><span {...stylex.attrs(s.nowLabel)}>{t()['section.now']}</span><span>{t()['now.text']}</span></p></div></header>
         <section id="projects" aria-label={t()['section.projects']} {...stylex.attrs(s.streamSection)}>
           <ProjectsMarquee projects={siteProjects} label={t()['section.projects']}/>
         </section>

@@ -28,8 +28,6 @@ const zh: Translations = {
 
   "a11y.skip_to_content": "跳到正文",
   "nav.primary": "主导航",
-  "a11y.switch_theme_dark": "切换到深色模式",
-  "a11y.switch_theme_light": "切换到浅色模式",
 
   "skills.github": "GitHub ↗",
   "templates.github": "GitHub ↗",

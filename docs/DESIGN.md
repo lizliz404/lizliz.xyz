@@ -8,16 +8,14 @@ source:
   - https://maximeheckel.com/
 scanDate: "2026-06-23"
 colors:
-  background: "#f7f5ef"
-  surface: "#fffdf8"
-  surface-2: "#f1ede5"
-  foreground: "#181716"
-  muted: "#6f6a61"
-  border: "#ddd6c8"
-  primary: "#c76f3a"
-  accent: "#006bff"
-  success: "#5a8f6b"
-  selection: "rgba(199, 111, 58, 0.16)"
+  theme: "dark-only (no light variant, no OS preference switch)"
+  background: "#1c1a16"
+  foreground: "#e8e4dd"
+  muted: "#b2a99b"
+  border: "#3a3530"
+  hover: "#302b23"
+  accent: "#efa478"
+  selection: "rgba(239, 164, 120, 0.2)"
 typography:
   h1:
     fontFamily: "Instrument Serif, Georgia, serif"

@@ -9,3 +9,6 @@ if (!Element.prototype.getAnimations) Element.prototype.getAnimations = () => []
 if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};
 
 }
+
+// Canvas painting is browser-only; keep jsdom from logging an unsupported 2D context.
+if (typeof HTMLCanvasElement !== 'undefined') HTMLCanvasElement.prototype.getContext = (() => null) as typeof HTMLCanvasElement.prototype.getContext;
