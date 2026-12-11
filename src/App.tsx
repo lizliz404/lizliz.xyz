@@ -44,6 +44,8 @@ export function App(props: AppProps) {
   const categories = [...new Set(catalog.articles.flatMap(article => article.categories))].sort();
   const categoryCount = (name: string) => catalog.articles.filter(article => article.categories.includes(name)).length;
   const siteProjects = catalog.projects.filter(project => project.kind === 'site');
+  const arcade = siteProjects.find(project => project.url === 'https://brainrush.run/');
+  const bandProjects = siteProjects.filter(project => project !== arcade);
 
   const hits = createMemo(() => { const value = index(); return value.kind === 'ready' ? search(value.documents, searchQuery()) : []; });
 
@@ -116,7 +118,11 @@ export function App(props: AppProps) {
         <div class="paper-grain" aria-hidden="true"/>
         <header {...stylex.attrs(s.hero)}><div {...stylex.attrs(s.heroCopy)}><h1 {...stylex.attrs(s.title)}>LizLiz</h1><p {...stylex.attrs(s.lede)}>{t()['site.tagline']}</p><p {...stylex.attrs(s.now)}><span {...stylex.attrs(s.dot)}/><span {...stylex.attrs(s.nowLabel)}>{t()['section.now']}</span><span>{t()['now.text']}</span></p></div></header>
         <section id="projects" aria-label={t()['section.projects']} {...stylex.attrs(s.streamSection)}>
-          <ProjectsMarquee projects={siteProjects} label={t()['section.projects']}/>
+          <Show when={arcade}>{featured => <a href={featured().url} {...stylex.attrs(s.featureCard)}>
+            <span {...stylex.attrs(s.grow)}><span {...stylex.attrs(s.featureTitle)}>{featured().title}</span><span {...stylex.attrs(s.featureDesc)}>{featured().description}</span></span>
+            <Icon name="ArrowRight" {...stylex.attrs(s.featureArrow)}/>
+          </a>}</Show>
+          <ProjectsMarquee projects={bandProjects} label={t()['section.projects']}/>
         </section>
       </Show>
       <Show when={route.kind === 'page' && route.view === 'articles'}>

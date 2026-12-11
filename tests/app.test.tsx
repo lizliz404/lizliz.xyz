@@ -23,8 +23,9 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     const root = await mount('/');
     expect(root.querySelector('h1')?.textContent).toBe('LizLiz');
     expect(root.querySelectorAll('.projects-marquee-lane').length).toBe(2);
-    expect(root.querySelectorAll('.projects-marquee-tile:not([aria-hidden])').length).toBe(15);
-    expect(root.querySelector('a[href="https://brainrush.run/holopinch/"]')).not.toBeNull();
+    expect(root.querySelectorAll('.projects-marquee-tile:not([aria-hidden])').length).toBe(7);
+    expect(root.querySelector('section a[href="https://brainrush.run/"]')).not.toBeNull();
+    expect(root.querySelector('a[href="https://brainrush.run/holopinch/"]')).toBeNull();
     expect(root.textContent).toContain('写东西，做点小工具。');
     expect(root.textContent).toContain('在杭州。');
     expect(root.querySelector('header nav a[href="/#projects"]')).toBeNull();

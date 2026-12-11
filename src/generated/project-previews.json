@@ -1,11 +1,11 @@
 [
   {
     "kind": "site",
-    "url": "https://brainrush.run/holopinch/",
-    "title": "HoloPinch — Hold a hologram between your hands",
-    "description": "Browser AR: sculpt a living hologram with mouse, touch, keyboard, or camera hand-tracking. MediaPipe + WebGL. No install.",
-    "iconUrl": "https://brainrush.run/holopinch/favicon.svg?v=20260801b",
-    "ogImage": "https://brainrush.run/holopinch/og.png?v=20260801b"
+    "url": "https://brainrush.run/",
+    "title": "BrainRush Arcade · Five browser games by Liz",
+    "description": "Five free browser games by Liz: Afterbell, Rewire City, Brain Rush, Flappy FPV, and HoloPinch — puzzle, arcade, study, and browser AR.",
+    "iconUrl": "https://brainrush.run/brain-rush-icon.svg",
+    "ogImage": "https://brainrush.run/brain-rush-social.png"
   },
   {
     "kind": "site",
@@ -49,38 +49,6 @@
   },
   {
     "kind": "site",
-    "url": "https://brainrush.run/flappy/",
-    "title": "Flappy FPV — First-Person Flappy Bird",
-    "description": "Flappy Bird in first person. Fly through the pipes from inside the bird. Three.js, no install.",
-    "iconUrl": "https://brainrush.run/flappy/favicon.png",
-    "ogImage": "https://brainrush.run/flappy/og.png?v=20261208a"
-  },
-  {
-    "kind": "site",
-    "url": "https://brainrush.run/",
-    "title": "BrainRush Arcade · Five browser games by Liz",
-    "description": "Five free browser games by Liz: Afterbell, Rewire City, Brain Rush, Flappy FPV, and HoloPinch — puzzle, arcade, study, and browser AR.",
-    "iconUrl": "https://brainrush.run/brain-rush-icon.svg",
-    "ogImage": "https://brainrush.run/brain-rush-social.png"
-  },
-  {
-    "kind": "site",
-    "url": "https://brainrush.run/afterbell/",
-    "title": "Afterbell · 下课铃后 — 用日常科学耍鬼脱身",
-    "description": "晚自习停电了！用手电折光、铜铃引怪、金属搭电路、浇水催藤，把日常科学变成脱身绝招。",
-    "iconUrl": "https://brainrush.run/afterbell/favicon.svg",
-    "ogImage": "https://brainrush.run/afterbell/og-image.png"
-  },
-  {
-    "kind": "site",
-    "url": "https://brainrush.run/rewire/",
-    "title": "Rewire City · 重连之城",
-    "description": "Restore a flooded subway grid with real physics: bridge live water with steel, block surges with wood, and break rusted doors with the 07:15 train.",
-    "iconUrl": "https://brainrush.run/rewire/favicon.svg",
-    "ogImage": "https://brainrush.run/rewire/og-image.png"
-  },
-  {
-    "kind": "site",
     "url": "https://pep-words.lizliz.xyz/",
     "title": "PEP 英语词汇｜小学初中单词检索、卡片与测试",
     "description": "人教版 PEP 单词工具：检索释义、收藏导出、卡片复习、快速测试。免费。",
@@ -89,35 +57,11 @@
   },
   {
     "kind": "site",
-    "url": "https://vibe-gba.lizliz.xyz/",
-    "title": "vibe-gba — Scratch-built Rust GBA emulator",
-    "description": "Rust Game Boy Advance emulator with Emerald education mode. Bring your own legal ROM — none included.",
-    "iconUrl": "https://vibe-gba.lizliz.xyz/favicon.svg",
-    "ogImage": "https://vibe-gba.lizliz.xyz/og-image.png"
-  },
-  {
-    "kind": "site",
     "url": "https://bitcoin-whitepaper.lizliz.xyz/",
     "title": "比特币白皮书中文翻译 2025",
     "description": "《Bitcoin: A Peer-to-Peer Electronic Cash System》中文译本：结构、图示、公式、参考文献完整保留。",
     "iconUrl": "https://bitcoin-whitepaper.lizliz.xyz/assets/favicon.svg",
     "ogImage": "https://bitcoin-whitepaper.lizliz.xyz/assets/og-image.png"
-  },
-  {
-    "kind": "site",
-    "url": "https://pausey.lizliz.xyz/",
-    "title": "Pausey — Pause and breathe",
-    "description": "A tiny pause-and-breathe tool for when you need thirty quiet seconds.",
-    "iconUrl": "https://pausey.lizliz.xyz/favicon.png",
-    "ogImage": "https://pausey.lizliz.xyz/og-image.png"
-  },
-  {
-    "kind": "site",
-    "url": "https://lizliz.xyz/adventurex-2026/",
-    "title": "AdventureX 2026 志愿者频道 — 数据侧写",
-    "description": "106 位志愿者、4779 条消息、23 天：一个群聊如何临时撑起整场活动。中英双语数据叙事。",
-    "iconUrl": "https://lizliz.xyz/favicon.svg",
-    "ogImage": "https://lizliz.xyz/adventurex-2026/og.png"
   },
   {
     "kind": "skill",

@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
 
 export const s = stylex.create({
-  shell: { maxWidth: 1120, marginInline: 'auto', paddingInline: { default: 36, '@media (max-width: 600px)': 22 } },
+  shell: { maxWidth: 760, marginInline: 'auto', paddingInline: { default: 24, '@media (max-width: 600px)': 20 } },
   header: { position: 'sticky', top: 0, zIndex: 20, backgroundColor: 'var(--paper)', borderBottomWidth: 1, borderBottomStyle: 'solid', borderBottomColor: 'var(--border)' },
   headerInner: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 22, minHeight: 72, flexWrap: { default: 'nowrap', '@media (max-width: 700px)': 'wrap' }, paddingBlock: 12 },
   brand: { fontFamily: 'var(--font-display)', fontSize: 26, letterSpacing: '-0.02em', textDecoration: 'none' },
@@ -27,6 +27,10 @@ export const s = stylex.create({
   dot: { width: 7, height: 7, backgroundColor: 'var(--accent)', borderRadius: '50%', flexShrink: 0, alignSelf: 'center' },
   nowLabel: { fontFamily: 'var(--font-ui)', fontSize: 12, fontWeight: 600, color: 'var(--ink)', flexShrink: 0 },
   streamSection: { marginTop: { default: 8, '@media (max-width: 600px)': 4 } },
+  featureCard: { display: 'flex', alignItems: 'center', gap: 16, borderWidth: 1, borderStyle: 'solid', borderColor: 'var(--border)', borderRadius: 14, paddingBlock: 18, paddingInline: 20, marginBottom: 18, color: 'var(--ink)', textDecoration: 'none', backgroundColor: { default: 'transparent', ':hover': 'var(--hover)' }, transition: 'background-color 160ms, border-color 160ms' },
+  featureTitle: { display: 'block', fontFamily: 'var(--font-ui)', fontSize: 17, fontWeight: 600, lineHeight: 1.4 },
+  featureDesc: { display: 'block', marginTop: 6, fontSize: 14, lineHeight: 1.6, color: 'var(--secondary)' },
+  featureArrow: { marginLeft: 'auto', flexShrink: 0, color: 'var(--accent)' },
   heading: { fontFamily: 'var(--font-ui)', fontSize: { default: 20, '@media (max-width: 600px)': 18 }, color: 'var(--ink)', fontWeight: 600, lineHeight: 1.4, margin: 0 },
   small: { fontSize: 13, color: 'var(--secondary)', lineHeight: 1.7 },
   description: { fontSize: 14, color: 'var(--secondary)', lineHeight: 1.75, marginTop: 8, marginBottom: 0, maxWidth: 570 },

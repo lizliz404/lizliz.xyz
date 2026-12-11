@@ -10,31 +10,17 @@ const { COPY } = require("./showcase-copy-registry.cjs");
 
 /** Live product / demo sites — order = showcase order. */
 const PROJECT_URLS = [
-  "https://brainrush.run/holopinch/",
+  "https://brainrush.run/",
   "https://acriva.lizliz.xyz/",
   "https://reddit-viral.lizliz.xyz/",
   "https://agent-crm.lizliz.xyz/",
   "https://cutting-die.lizliz.xyz/",
   "https://shelfplan.lizliz.xyz/",
-  "https://brainrush.run/flappy/",
-  "https://brainrush.run/",
-  "https://brainrush.run/afterbell/",
-  "https://brainrush.run/rewire/",
   "https://pep-words.lizliz.xyz/",
-  "https://vibe-gba.lizliz.xyz/",
   "https://bitcoin-whitepaper.lizliz.xyz/",
-  "https://pausey.lizliz.xyz/",
-  "https://lizliz.xyz/adventurex-2026/",
 ];
 
 const FALLBACKS = {
-  "https://brainrush.run/holopinch/": {
-    title: "HoloPinch — Hold a hologram between your hands",
-    description:
-      "Browser AR: sculpt a living hologram with mouse, touch, keyboard, or camera hand-tracking. MediaPipe + WebGL. No install.",
-    iconUrl: "https://brainrush.run/holopinch/favicon.svg?v=20260801b",
-    ogImage: "https://brainrush.run/holopinch/og.png?v=20260801b",
-  },
   "https://acriva.lizliz.xyz/": {
     title: "融销通 — 借得到 · 卖得出 · 问得着",
     description:
@@ -70,35 +56,12 @@ const FALLBACKS = {
     iconUrl: "https://shelfplan.lizliz.xyz/favicon.svg",
     ogImage: "https://shelfplan.lizliz.xyz/og-image.png",
   },
-  "https://brainrush.run/flappy/": {
-    title: "Flappy FPV — First-Person Flappy Bird",
-    description:
-      "Flappy Bird in first person. Fly through the pipes from inside the bird. Three.js, no install.",
-    // Liz 2026-08-07: PNG only — favicon.svg was dropped from the repo (73fd4a2);
-    // the old SVG still lingered on the CDN edge and rendered as the ugly stale icon.
-    iconUrl: "https://brainrush.run/flappy/favicon.png",
-    ogImage: "https://brainrush.run/flappy/og.png?v=20261208a",
-  },
   "https://brainrush.run/": {
     title: "BrainRush Arcade · Five browser games by Liz",
     description:
       "Five free browser games by Liz: Afterbell, Rewire City, Brain Rush, Flappy FPV, and HoloPinch — puzzle, arcade, study, and browser AR.",
     iconUrl: "https://brainrush.run/brain-rush-icon.svg",
     ogImage: "https://brainrush.run/brain-rush-social.png",
-  },
-  "https://brainrush.run/afterbell/": {
-    title: "Afterbell · 下课铃后 — 用日常科学耍鬼脱身",
-    description:
-      "晚自习停电了！用手电折光、铜铃引怪、金属搭电路、浇水催藤，把日常科学变成脱身绝招。",
-    iconUrl: "https://brainrush.run/afterbell/favicon.svg",
-    ogImage: "https://brainrush.run/afterbell/og-image.png",
-  },
-  "https://brainrush.run/rewire/": {
-    title: "Rewire City · 重连之城",
-    description:
-      "Restore a flooded subway grid with real physics: bridge live water with steel, block surges with wood, and break rusted doors with the 07:15 train.",
-    iconUrl: "https://brainrush.run/rewire/favicon.svg",
-    ogImage: "https://brainrush.run/rewire/og-image.png",
   },
   "https://pep-words.lizliz.xyz/": {
     title: "PEP 英语词汇｜小学初中单词检索、卡片与测试",
@@ -107,34 +70,12 @@ const FALLBACKS = {
     iconUrl: "https://pep-words.lizliz.xyz/pep-words-logo.svg",
     ogImage: "https://pep-words.lizliz.xyz/pep-words-screenshot.png",
   },
-  "https://vibe-gba.lizliz.xyz/": {
-    title: "vibe-gba — Scratch-built Rust GBA emulator",
-    description:
-      "A Rust Game Boy Advance emulator prototype with Emerald education objective mode. Bring your own legal ROM — no ROMs included.",
-    iconUrl: "https://vibe-gba.lizliz.xyz/favicon.svg",
-    ogImage: "https://vibe-gba.lizliz.xyz/og-image.png",
-  },
   "https://bitcoin-whitepaper.lizliz.xyz/": {
     title: "比特币白皮书中文翻译 2025 | Liz",
     description:
       "《Bitcoin: A Peer-to-Peer Electronic Cash System》中文翻译 2025 版，保留白皮书结构、图示、公式与参考文献。",
     iconUrl: "https://bitcoin-whitepaper.lizliz.xyz/assets/favicon.svg",
     ogImage: "https://bitcoin-whitepaper.lizliz.xyz/assets/og-image.png",
-  },
-  "https://pausey.lizliz.xyz/": {
-    title: "Pausey — Minimal pause & breathing",
-    description: "A minimal pause and breathing tool.",
-    // Prefer existing svg (~3KB) over pausey-icon-512.png (~331KB) — tile icons are 28px.
-    iconUrl: "https://pausey.lizliz.xyz/favicon.png",
-    // Interim host until pausey.lizliz.xyz ships /og-image.png (asset also in pausey repo).
-    ogImage: "https://pausey.lizliz.xyz/og-image.png",
-  },
-  "https://lizliz.xyz/adventurex-2026/": {
-    title: "AdventureX 2026 志愿者频道 — 数据侧写",
-    description:
-      "106 位志愿者、4779 条消息、23 天：一个群聊如何临时承担了一场活动的全部运转。中英双语数据叙事。",
-    iconUrl: "https://lizliz.xyz/favicon.svg",
-    ogImage: "https://lizliz.xyz/adventurex-2026/og.png",
   },
 };
 
