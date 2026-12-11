@@ -22,12 +22,13 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
   it('renders clean home identity, drifting stream, and puts RSS inside Connect menu', async () => {
     const root = await mount('/');
     expect(root.querySelector('h1')?.textContent).toBe('LizLiz');
-    expect(root.querySelectorAll('.projects-marquee-lane').length).toBe(2);
-    expect(root.querySelectorAll('.projects-marquee-tile:not([aria-hidden])').length).toBe(7);
-    expect(root.querySelector('section a[href="https://brainrush.run/"]')).not.toBeNull();
-    expect(root.querySelector('a[href="https://brainrush.run/holopinch/"]')).toBeNull();
-    expect(root.textContent).toContain('写东西，做点小工具。');
-    expect(root.textContent).toContain('在杭州。');
+    expect(root.querySelectorAll('.projects-marquee-lane').length).toBe(1);
+    expect(root.querySelectorAll('.projects-marquee-tile:not([aria-hidden])').length).toBe(4);
+    expect(root.querySelector('header nav a[href="https://brainrush.run/"]')).not.toBeNull();
+    expect(root.querySelector('main a[href="https://brainrush.run/"]')).toBeNull();
+    expect(root.textContent).not.toContain('写东西，做点小工具');
+    expect(root.textContent).not.toContain('在杭州');
+    expect(root.textContent).not.toContain('HoloPinch');
     expect(root.querySelector('header nav a[href="/#projects"]')).toBeNull();
     expect(root.querySelector('#projects-heading')).toBeNull();
     expect(root.querySelector('footer a[href*="rss.xml"]')).toBeNull();
@@ -65,19 +66,20 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
   it('switches language with a persisted preference and keeps a single dark theme', async () => {
     const root = await mount('/');
     clickNamed(root, 'Switch to English'); await settle(); expect(document.documentElement.lang).toBe('en');
-    expect(root.textContent).toContain('Writing and small tools.');
     expect(localStorage.getItem('liz-frontier-language')).toBe('en');
     expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
   });
-  it('links skills and templates rows directly to GitHub without accordions or tutorials', async () => {
+  it('lists skills and templates on one page as names that open GitHub', async () => {
     const skillsRoot = await mount('/skills/');
     expect(skillsRoot.querySelector('[data-slot=accordion-trigger]')).toBeNull();
     expect(skillsRoot.querySelector('a[href="https://github.com/lizliz404/agent-skills/tree/main/skills/doubao-tts"]')).not.toBeNull();
-    expect(skillsRoot.querySelectorAll('main ul > li > a').length).toBe(9);
+    expect(skillsRoot.querySelector('a[href="https://github.com/lizliz404/design-templates/tree/main/templates/design"]')).not.toBeNull();
+    expect(skillsRoot.querySelectorAll('main ul > li > a').length).toBe(17);
+    expect(skillsRoot.textContent).not.toContain('怎么用');
+    expect(skillsRoot.textContent).not.toContain('把文章变成语音');
     dispose?.(); document.body.replaceChildren();
     const templatesRoot = await mount('/templates/');
-    expect(templatesRoot.querySelector('a[href="https://github.com/lizliz404/design-templates/tree/main/templates/design"]')).not.toBeNull();
-    expect(templatesRoot.textContent).not.toContain('怎么用');
+    expect(templatesRoot.querySelectorAll('main ul > li > a').length).toBe(17);
   });
   it('renders full article and real TOC', async () => {
     const article = articleSchema.parse(JSON.parse(await readFile('.site-public/content/agent-loop.json', 'utf8')));
@@ -88,11 +90,8 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(root.querySelectorAll('section a[href^="/articles/"]').length).toBeGreaterThan(0);
   });
   it('opens UI SDK search and retrieves real indexed body text', async () => {
-    const documents: unknown = JSON.parse(await readFile('.site-public/search-index.json', 'utf8'));
-    const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify(documents), { headers: { 'Content-Type': 'application/json' } }));
     const root = await mount('/');
     clickNamed(root, '搜索全站'); await settle();
-    expect(request).toHaveBeenCalledWith('/search-index.json');
     const dialog = document.querySelector('[role=dialog],dialog'); expect(dialog).not.toBeNull();
     const input = dialog?.querySelector<HTMLInputElement>('input[type=search]'); expect(input).not.toBeNull();
     if (!input) return; input.value = '制度'; input.dispatchEvent(new Event('input', { bubbles: true })); await settle();
@@ -101,8 +100,6 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     clickNamed(document, '关闭搜索'); await settle();
   });
   it('lets the SDK dismiss an outside pointer press, but not an inside-to-outside drag', async () => {
-    const documents: unknown = JSON.parse(await readFile('.site-public/search-index.json', 'utf8'));
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify(documents)));
     const root = await mount('/');
     clickNamed(root, '搜索全站'); await settle();
     const backdrop = document.querySelector('[data-slot="dialog-backdrop"]');

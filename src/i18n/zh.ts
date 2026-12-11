@@ -2,19 +2,17 @@ import type { Translations } from "./en";
 
 const zh: Translations = {
   "site.title": "LizLiz",
-  "site.tagline": "写东西，做点小工具。",
 
   "nav.home": "首页",
   "nav.writing": "写作",
   "nav.skills": "Skills",
+  "nav.games": "游戏",
   "nav.connect": "联系",
 
-  "section.now": "现在",
   "section.projects": "项目",
   "section.writing": "写作",
   "section.templates": "设计模板",
 
-  "now.text": "在杭州。",
 
   "articles.back": "← 文章",
   "articles.min_read": "分钟阅读",

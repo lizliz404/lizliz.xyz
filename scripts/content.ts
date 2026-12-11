@@ -35,6 +35,7 @@ const articles = [];
 const sourceDigests: Record<string, string> = {};
 const escapeAttribute = (text: string) => text.replaceAll('&', '&amp;').replaceAll('\"', '&quot;').replaceAll('<', '&lt;');
 const searchDocuments = [];
+const quickDocuments = [];
 for (const filename of (await readdir(path.join(root, 'content/articles'))).filter(file => file.endsWith('.md')).sort()) {
   const raw = await readFile(path.join(root, 'content/articles', filename), 'utf8');
   sourceDigests[filename] = createHash('sha256').update(raw).digest('hex');
@@ -76,8 +77,12 @@ for (const filename of (await readdir(path.join(root, 'content/articles'))).filt
   const { html: body, headings: _headings, ...index } = article;
   void _headings;
   articles.push(index);
+  const plainBody = sanitizeHtml(body, { allowedTags: [], allowedAttributes: {} });
   searchDocuments.push({ id: `article:${article.slug}`, kind: 'article', title: article.title, description: article.description,
-    href: `/articles/${article.slug}/`, tags: [...article.tags, ...article.categories], text: sanitizeHtml(body, { allowedTags: [], allowedAttributes: {} }),
+    href: `/articles/${article.slug}/`, tags: [...article.tags, ...article.categories], text: plainBody,
+  });
+  quickDocuments.push({ id: `article:${article.slug}`, kind: 'article', title: article.title, description: article.description,
+    href: `/articles/${article.slug}/`, tags: [...article.tags, ...article.categories], text: headings.map(heading => heading.text).join(' '),
   });
 }
 articles.sort((a, b) => b.publishedDate.localeCompare(a.publishedDate) || a.slug.localeCompare(b.slug));
@@ -88,11 +93,17 @@ const catalog = catalogSchema.parse({
   templates: { ...TEMPLATES_PACK, repoUrl: TEMPLATES_REPO },
 });
 for (const [i, project] of catalog.projects.filter(project => project.kind === 'site').entries()) {
-  searchDocuments.push({ id: `project:${i}`, kind: 'project', title: project.title, description: project.description, href: project.url, tags: [], text: project.description });
+  const document = { id: `project:${i}`, kind: 'project', title: project.title, description: project.description, href: project.url, tags: [], text: project.description };
+  searchDocuments.push(document); quickDocuments.push(document);
 }
-for (const skill of catalog.skills) searchDocuments.push({ id: `skill:${skill.slug}`, kind: 'skill', title: skill.name, description: skill.taglineZh, href: skill.repoUrl, tags: [], text: `${skill.tagline} ${skill.features.map(f => f.text).join(' ')} ${skill.featuresZh.map(f => f.text).join(' ')}` });
-searchDocuments.push({ id: 'template:design', kind: 'template', title: catalog.templates.name, description: catalog.templates.taglineZh, href: '/templates/', tags: [], text: JSON.stringify(catalog.templates) });
+for (const skill of catalog.skills) {
+  const document = { id: `skill:${skill.slug}`, kind: 'skill', title: skill.name, description: skill.taglineZh, href: skill.repoUrl, tags: [], text: `${skill.tagline} ${skill.features.map(f => f.text).join(' ')} ${skill.featuresZh.map(f => f.text).join(' ')}` };
+  searchDocuments.push(document); quickDocuments.push(document);
+}
+const templateDocument = { id: 'template:design', kind: 'template', title: catalog.templates.name, description: catalog.templates.taglineZh, href: '/skills/', tags: [], text: JSON.stringify(catalog.templates) };
+searchDocuments.push(templateDocument); quickDocuments.push(templateDocument);
 await writeFile('src/generated/catalog.json', JSON.stringify(catalog));
+await writeFile('src/generated/search-index.json', JSON.stringify(searchIndexSchema.parse(quickDocuments)));
 await writeFile(path.join(output, 'search-index.json'), JSON.stringify(searchIndexSchema.parse(searchDocuments)));
 await writeFile(path.join(output, 'catalog.json'), JSON.stringify(catalog));
 await mkdir(path.join(output, 'schemas'), { recursive: true });
@@ -116,7 +127,6 @@ const sitemapUrls: { url: string; lastModified?: string; changeFrequency: string
   { url: '/articles/', changeFrequency: 'weekly', priority: '0.8' },
   { url: '/adventurex-2026/', changeFrequency: 'yearly', priority: '0.4' },
   { url: '/skills/', changeFrequency: 'monthly', priority: '0.6' },
-  { url: '/templates/', changeFrequency: 'monthly', priority: '0.6' },
   ...catalog.articles.map(article => ({ url: `/articles/${article.slug}/`, lastModified: article.updatedDate, changeFrequency: 'monthly', priority: '0.7' })),
   ...podcasts.map(podcast => ({ url: `/podcast/${podcast.slug}/`, lastModified: podcast.publishedDate, changeFrequency: 'monthly', priority: '0.7' })),
 ];

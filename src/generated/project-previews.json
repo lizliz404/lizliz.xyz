@@ -9,30 +9,6 @@
   },
   {
     "kind": "site",
-    "url": "https://acriva.lizliz.xyz/",
-    "title": "融销通 — 借得到 · 卖得出 · 问得着",
-    "description": "给土老板和合作社的经营台：农贷申请、货盘上架、专家问答——钱、货、技术同台办。",
-    "iconUrl": "https://acriva.lizliz.xyz/icon.svg",
-    "ogImage": "https://acriva.lizliz.xyz/og-image.png"
-  },
-  {
-    "kind": "site",
-    "url": "https://reddit-viral.lizliz.xyz/",
-    "title": "Reddit Viral — Market on Reddit without getting suspended",
-    "description": "Reddit marketing for founders: high-karma accounts, AI posts, safe pacing — without agency prices.",
-    "iconUrl": "https://reddit-viral.lizliz.xyz/favicon.svg?v=20260801b",
-    "ogImage": "https://reddit-viral.lizliz.xyz/og.png?v=20260801b"
-  },
-  {
-    "kind": "site",
-    "url": "https://agent-crm.lizliz.xyz/",
-    "title": "Agent CRM — CRM that runs deals while you sleep",
-    "description": "Agents build pipeline, move deals, and grow accounts around the clock.",
-    "iconUrl": "https://agent-crm.lizliz.xyz/favicon.ico",
-    "ogImage": "https://agent-crm.lizliz.xyz/og-image.png"
-  },
-  {
-    "kind": "site",
     "url": "https://cutting-die.lizliz.xyz/",
     "title": "Foldy — Packaging dielines in 30 seconds",
     "description": "Pick a box style, enter dimensions, get cut and fold lines. Export SVG/DXF/PDF — factory verifies before die-making.",

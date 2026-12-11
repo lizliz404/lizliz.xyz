@@ -6,8 +6,8 @@ type Project = Catalog['projects'][number];
 type LaneItem = { project: Project; gapAfter: number; yOffset: number };
 
 const TUNING = {
-  rows: 2,
-  directions: [-1, -1],
+  rows: 1,
+  directions: [-1],
   phaseRatios: [0.08, 0.43],
   laneSpeeds: [36, 36],
   maxDt: 0.05,

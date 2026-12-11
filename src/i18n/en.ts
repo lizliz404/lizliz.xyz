@@ -1,18 +1,16 @@
 const en = {
   "site.title": "LizLiz",
-  "site.tagline": "Writing and small tools.",
 
   "nav.home": "Home",
   "nav.writing": "Writing",
   "nav.skills": "Skills",
+  "nav.games": "Games",
   "nav.connect": "Connect",
 
-  "section.now": "Now",
   "section.projects": "Projects",
   "section.writing": "Writing",
   "section.templates": "Templates",
 
-  "now.text": "Hangzhou.",
 
   "articles.back": "← Articles",
   "articles.min_read": "min read",

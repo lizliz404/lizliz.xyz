@@ -13,7 +13,7 @@ for (const route of routes) {
   const article: Article | undefined = slug ? articleSchema.parse(JSON.parse(await readFile(`.site-public/content/${slug}.json`, 'utf8'))) : undefined;
   const initial = { path: route, ...(article ? { article } : {}) };
   const { html, hydration } = renderPage(initial);
-  const title = article ? `${article.title} — LizLiz` : route === '/' ? 'LizLiz' : `${({ '/articles/': '写作', '/skills/': 'Skills', '/templates/': '设计模板' })[route] ?? '404'} — LizLiz`;
+  const title = article ? `${article.title} — LizLiz` : route === '/' ? 'LizLiz' : `${({ '/articles/': '写作', '/skills/': 'Skills', '/templates/': 'Skills' })[route] ?? '404'} — LizLiz`;
   const state = `<script type="application/json" id="initial-state">${JSON.stringify(initial).replaceAll('<', '\\u003c')}</script>`;
   let result = template.replace('<!--app-->', html).replace('<!--state-->', state).replace('</head>', `${hydration}</head>`).replace('<title>LizLiz</title>', `<title>${escape(title)}</title>`);
   if (route === '/404/') {

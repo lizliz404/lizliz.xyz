@@ -11,9 +11,6 @@ const { COPY } = require("./showcase-copy-registry.cjs");
 /** Live product / demo sites — order = showcase order. */
 const PROJECT_URLS = [
   "https://brainrush.run/",
-  "https://acriva.lizliz.xyz/",
-  "https://reddit-viral.lizliz.xyz/",
-  "https://agent-crm.lizliz.xyz/",
   "https://cutting-die.lizliz.xyz/",
   "https://shelfplan.lizliz.xyz/",
   "https://pep-words.lizliz.xyz/",
@@ -21,27 +18,6 @@ const PROJECT_URLS = [
 ];
 
 const FALLBACKS = {
-  "https://acriva.lizliz.xyz/": {
-    title: "融销通 — 借得到 · 卖得出 · 问得着",
-    description:
-      "融销通（Acriva）是给土老板和合作社的一张经营台：农贷能申请、货盘能上架、专家能问到——钱、货、技术同台办成。",
-    iconUrl: "https://acriva.lizliz.xyz/icon.svg",
-    ogImage: "https://acriva.lizliz.xyz/og-image.png",
-  },
-  "https://reddit-viral.lizliz.xyz/": {
-    title: "Reddit Viral — Market on Reddit without getting suspended",
-    description:
-      "Reddit marketing automation for founders and SaaS teams: high-karma accounts, AI-written posts, safe pacing — without agency prices.",
-    iconUrl: "https://reddit-viral.lizliz.xyz/favicon.svg",
-    ogImage: "https://reddit-viral.lizliz.xyz/og.png?v=20260801b",
-  },
-  "https://agent-crm.lizliz.xyz/": {
-    title: "Agent CRM — The CRM for agentic revenue",
-    description:
-      "The agentic CRM that builds pipeline, advances deals, and grows accounts around the clock.",
-    iconUrl: "https://agent-crm.lizliz.xyz/icon.svg",
-    ogImage: "https://agent-crm.lizliz.xyz/og-image.png",
-  },
   "https://cutting-die.lizliz.xyz/": {
     title: "Foldy — Packaging Dielines, Drafted in 30 Seconds",
     description:
