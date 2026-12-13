@@ -1,24 +1,21 @@
 import { createEffect, createSignal } from 'solid-js';
 import * as stylex from '@stylexjs/stylex';
 
-const NODES = 20;
+const NODES = 22;
 const TAU = Math.PI * 2;
 const MAX_DPR = 2;
-const GLYPHS = 't%SX8@#';
+const GLYPHS = ".'`:;!otS%X8#@";
 const SUBSAMPLES = [0.25, 0.25, 0.75, 0.25, 0.25, 0.75, 0.75, 0.75];
 const INTERACTIVE = 'a, button, input, textarea, select, label, summary, [role="button"], [data-stream-tile], .projects-marquee-popup';
-const DIM_UNDER_CONTENT = 0.24;
-const DIM_UNDER_CONTENT_MOBILE = 0.34;
+const DIM_UNDER_CONTENT = 0.4;
+const DIM_UNDER_CONTENT_MOBILE = 0.48;
 
 type Rgb = [number, number, number];
 type Box = { left: number; top: number; right: number; bottom: number };
-type Variety = 'kohaku' | 'sanke' | 'tancho';
-type Patch = { s: number; v: number; rs: number; rv: number };
-type Markings = { red: Patch[]; black: Patch[] };
+type Patch = { s: number; v: number; rs: number; rv: number; tone: 'crimson' | 'amber' | 'pearl' };
 type Ripple = { x: number; y: number; born: number; strength: number };
 type KoiState = {
   id: number;
-  variety: Variety;
   length: number;
   nodes: Float32Array;
   heading: number;
@@ -31,7 +28,6 @@ type KoiState = {
   depthTarget: number;
   depthMax: number;
   nextDive: number;
-  nextWake: number;
   beat: number;
   burstUntil: number;
   nextBurst: number;
@@ -41,22 +37,23 @@ type KoiState = {
   fleeY: number;
 };
 
-// Strictly derived from docs/DESIGN.md palette: #1c1a16, #e8e4dd, #b2a99b, #3a3530, #efa478.
+// Base tones combine DESIGN.md (#1c1a16, #e8e4dd, #efa478) with 023's crimson-scarlet jewel accents.
 const PALETTE = {
   bg: [28, 26, 22] as Rgb,
-  white: [232, 228, 221] as Rgb,
-  accent: [239, 164, 120] as Rgb,
-  muted: [178, 169, 155] as Rgb,
-  border: [58, 53, 48] as Rgb,
-  eye: [28, 26, 22] as Rgb,
-  shadow: [18, 16, 13] as Rgb,
-  hi: [
-    [102, 74, 56],
-    [144, 102, 76],
-    [193, 134, 98],
-    [239, 164, 120],
-    [237, 186, 155],
-    [234, 206, 186],
+  pearl: [232, 228, 221] as Rgb,
+  glowText: [255, 240, 224] as Rgb,
+  darkInk: [44, 24, 20] as Rgb,
+  crimson: [
+    [118, 26, 26],
+    [168, 36, 30],
+    [206, 52, 36],
+    [228, 78, 48],
+  ] as Rgb[],
+  amber: [
+    [172, 76, 42],
+    [214, 114, 62],
+    [239, 152, 98],
+    [244, 178, 130],
   ] as Rgb[],
 };
 
@@ -98,7 +95,6 @@ const mix = (a: Rgb, b: Rgb, k: number): Rgb => [
   (a[1] + (b[1] - a[1]) * k) | 0,
   (a[2] + (b[2] - a[2]) * k) | 0,
 ];
-const shade = (c: Rgb, k: number): Rgb => [Math.min(255, c[0] * k) | 0, Math.min(255, c[1] * k) | 0, Math.min(255, c[2] * k) | 0];
 const packRgb = (c: Rgb) => (c[0] << 16) | (c[1] << 8) | c[2];
 function ramp(stops: Rgb[], t: number): Rgb {
   const x = clamp(t, 0, 1) * (stops.length - 1);
@@ -106,10 +102,11 @@ function ramp(stops: Rgb[], t: number): Rgb {
   return mix(stops[i], stops[i + 1], x - i);
 }
 
+// Sleek, sinuous koi silhouette modeled after 023's slender top-down koi (no chubby belly, no cartoon eyes).
 function bodyHalfWidth(s: number) {
-  if (s < 0.12) return 0.11 * Math.pow(Math.sin(((s / 0.12) * Math.PI) / 2), 0.55);
-  if (s < 0.3) return 0.11 + 0.025 * smoothstep(0.12, 0.3, s);
-  return 0.033 + 0.102 * (1 - smoothstep(0.3, 0.74, s));
+  if (s < 0.1) return 0.092 * Math.pow(Math.sin(((s / 0.1) * Math.PI) / 2), 0.6);
+  if (s < 0.28) return 0.092 + 0.01 * smoothstep(0.1, 0.28, s);
+  return 0.026 + 0.076 * (1 - smoothstep(0.28, 0.78, s));
 }
 function inFin(s: number, a: number, rootS: number, angle: number, reach: number, width: number) {
   const rootA = bodyHalfWidth(rootS) * 0.85;
@@ -121,51 +118,38 @@ function inFin(s: number, a: number, rootS: number, angle: number, reach: number
   const perp = -du * sa + da * ca;
   return (along / reach) ** 2 + (perp / width) ** 2 <= 1;
 }
-function classifyPoint(s: number, a: number, past: number, flare: number, ahead: number, lateral: number): { flag: number; across: number } {
-  if (ahead > 0) {
-    if (ahead < 0.048 && Math.abs(lateral - (0.045 + ahead * 0.7)) < 0.016) return { flag: 5, across: 1 };
-    return { flag: 0, across: 1 };
+function classifyPoint(s: number, a: number, past: number, flare: number): { flag: number; across: number } {
+  if (s <= 0.78) {
+    const w = bodyHalfWidth(s);
+    if (a <= w) return { flag: 1, across: a / w };
   }
-  const w = bodyHalfWidth(s);
-  if (s <= 0.74 && a <= w) {
-    const across = a / w;
-    if (s > 0.055 && s < 0.1 && across > 0.5 && across < 0.85) return { flag: 3, across };
-    if (s > 0.28 && s < 0.6 && across < 0.14) return { flag: 4, across };
-    return { flag: 1, across };
+  if (s > 0.72 && past <= 0) {
+    const tw = (0.022 + 0.115 * Math.pow(smoothstep(0.74, 1, s), 0.85)) * flare;
+    if (a <= tw && s <= 0.88 + 0.12 * (a / tw)) return { flag: 2, across: 1 };
   }
-  if (s > 0.68 && past <= 0) {
-    const tw = (0.03 + 0.15 * Math.pow(smoothstep(0.7, 1, s), 0.8)) * flare;
-    if (a <= tw && s <= 0.86 + 0.14 * (a / tw)) return { flag: 2, across: 1 };
-  }
-  if (inFin(s, a, 0.19, 0.85 + 0.5 * (flare - 1), 0.066 * flare, 0.04) || inFin(s, a, 0.47, 0.75, 0.036, 0.018)) {
-    return { flag: 2, across: 1 };
-  }
+  if (inFin(s, a, 0.22, 0.92 + 0.45 * (flare - 1), 0.058 * flare, 0.032)) return { flag: 2, across: 1 };
   return { flag: 0, across: 1 };
 }
 
-function makeMarkings(id: number, variety: Variety): Markings {
-  const r = (j: number) => hash3(id, j, 41);
-  if (variety === 'tancho') return { red: [{ s: 0.11, v: 0, rs: 0.05, rv: 0.055 }], black: [] };
-  const red: Patch[] = [];
-  if (r(0) < 0.75) red.push({ s: 0.1, v: (r(1) - 0.5) * 0.03, rs: 0.055 + r(2) * 0.03, rv: 0.11 });
-  const saddles = 2 + Math.floor(r(3) * 2);
-  for (let j = 0; j < saddles; j++) {
-    const span = 0.42 / saddles;
-    red.push({
-      s: 0.25 + span * (j + 0.5) + (r(10 + j) - 0.5) * span * 0.3,
-      v: (r(20 + j) - 0.5) * 0.05,
-      rs: span * (0.32 + r(30 + j) * 0.12),
-      rv: 0.09 + r(40 + j) * 0.05,
-    });
-  }
-  const black: Patch[] = [];
-  if (variety === 'sanke') {
-    const spots = 4 + Math.floor(r(50) * 3);
-    for (let j = 0; j < spots; j++) {
-      black.push({ s: 0.24 + r(60 + j) * 0.44, v: (r(70 + j) - 0.5) * 0.16, rs: 0.022, rv: 0.026 });
-    }
-  }
-  return { red, black };
+function makePatches(id: number): Patch[] {
+  const r = (j: number) => hash3(id, j, 73);
+  return [
+    { s: 0.11, v: (r(1) - 0.5) * 0.02, rs: 0.095, rv: 0.075, tone: 'crimson' },
+    { s: 0.3, v: 0.02, rs: 0.1, rv: 0.068, tone: 'pearl' },
+    { s: 0.48, v: (r(2) - 0.5) * 0.03, rs: 0.12, rv: 0.07, tone: 'amber' },
+    { s: 0.66, v: (r(3) - 0.5) * 0.025, rs: 0.1, rv: 0.055, tone: 'crimson' },
+  ];
+}
+
+function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  const rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad);
+  ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad);
+  ctx.arcTo(x, y, x + w, y, rad);
+  ctx.closePath();
 }
 
 function lineGlyph(dx: number, dy: number) {
@@ -225,7 +209,7 @@ export function Koi() {
     let height = window.innerHeight || 800;
     let dpr = 1;
     let cw = 10;
-    let ch = 12;
+    let ch = 13;
     let cols = 0;
     let rows = 0;
     let raf = 0;
@@ -243,13 +227,14 @@ export function Koi() {
     let cellColor = new Uint32Array(0);
     let cellAlpha = new Float32Array(0);
     let cellTile = new Uint32Array(0);
+    let cellRim = new Uint32Array(0);
     let cellTileAlpha = new Float32Array(0);
-    let cellAura = new Float32Array(0);
+    let cellBloom = new Uint8Array(0);
     const spine = new Float32Array(NODES * 2);
     const arc = new Float32Array(NODES);
     let arcTotal = 1;
     const styleCache = new Map<number, string>();
-    const markingCache = new Map<number, Markings>();
+    const patchCache = new Map<number, Patch[]>();
     const pointer = { x: 0, y: 0, speed: 0, active: false };
     let avoidBoxes: Box[] = [];
     const ripples: Ripple[] = [];
@@ -263,14 +248,18 @@ export function Koi() {
 
     function seedKoi() {
       const minSide = Math.min(width, height);
-      const baseLen = clamp(minSide * 0.44, 170, 320);
-      const count = width < 640 ? 2 : 3;
-      const varieties: Variety[] = ['kohaku', 'sanke', 'tancho'];
+      const baseLen = clamp(minSide * 0.44, 200, 330);
+      const count = width < 640 ? 1 : 2;
+      const spawns: [number, number, number][] = [
+        [0.16, 0.36, 0.42],
+        [0.84, 0.62, 2.58],
+      ];
       kois = Array.from({ length: count }, (_, i) => {
-        const length = baseLen * (i === count - 1 && count > 2 ? 0.68 : rand(0.84, 1.05));
-        const heading = rand(0, TAU);
-        const x = rand(width * 0.14, width * 0.86);
-        const y = rand(height * 0.16, height * 0.84);
+        const length = baseLen * (i === 1 ? 0.86 : 1.0);
+        const [sx, sy, sh] = spawns[i % spawns.length];
+        const heading = sh + rand(-0.3, 0.3);
+        const x = width * sx;
+        const y = height * sy;
         const nodes = new Float32Array(NODES * 2);
         const seg = length / (NODES - 1);
         for (let n = 0; n < NODES; n++) {
@@ -279,7 +268,6 @@ export function Koi() {
         }
         return {
           id: i + 1,
-          variety: varieties[i % varieties.length],
           length,
           nodes,
           heading,
@@ -288,11 +276,10 @@ export function Koi() {
           turn: 0,
           wander: 0,
           curiosity: rand(0.35, 0.9),
-          depth: i === count - 1 ? 0.68 : rand(0.75, 1),
-          depthTarget: rand(0.62, 1),
-          depthMax: i === count - 1 ? 0.8 : 1,
+          depth: i === count - 1 ? 0.72 : rand(0.8, 1),
+          depthTarget: rand(0.68, 1),
+          depthMax: i === count - 1 ? 0.84 : 1,
           nextDive: rand(6, 16),
-          nextWake: rand(0, 2),
           beat: 0.5,
           burstUntil: 0,
           nextBurst: rand(0, 2.5),
@@ -375,9 +362,9 @@ export function Koi() {
           const ox = hx - other.nodes[n * 2];
           const oy = hy - other.nodes[n * 2 + 1];
           const d = Math.hypot(ox, oy);
-          const range = (L + other.length) * 0.28;
+          const range = (L + other.length) * 0.25;
           if (d < range && d > 1e-3) {
-            const w = (1 - d / range) * 2.2;
+            const w = (1 - d / range) * 2.1;
             dx += (ox / d) * w;
             dy += (oy / d) * w;
           }
@@ -388,9 +375,9 @@ export function Koi() {
         const ox = hx - clamp(hx, b.left, b.right);
         const oy = hy - clamp(hy, b.top, b.bottom);
         const d = Math.hypot(ox, oy);
-        const margin = L * 0.32;
+        const margin = L * 0.3;
         if (d < margin && d > 1e-3) {
-          const w = (1 - d / margin) * 1.1;
+          const w = (1 - d / margin) * 1.0;
           dx += (ox / d) * w;
           dy += (oy / d) * w;
         }
@@ -419,11 +406,6 @@ export function Koi() {
       }
       const bursting = fleeing || time < k.burstUntil;
       k.beat += ((bursting ? 1 : 0) - k.beat) * Math.min(1, dt * 3);
-      if (k.beat > 0.6 && k.depth > 0.72 && time > k.nextWake) {
-        const tail = (NODES - 2) * 2;
-        ripples.push({ x: nodes[tail], y: nodes[tail + 1], born: time, strength: 0.2 + 0.12 * k.depth });
-        k.nextWake = time + rand(1.3, 2.4) / k.beat;
-      }
 
       const cruise = 13 + L * 0.05;
       const targetSpeed = fleeing ? cruise * 2.8 : bursting ? cruise * 1.35 : cruise * 0.48;
@@ -431,7 +413,7 @@ export function Koi() {
       k.phase += dt * (0.65 + k.beat * (2.2 + k.speed / 11));
       k.finPhase += dt * 2.3;
 
-      if (time > k.nextDive) { k.depthTarget = rand(0.55, k.depthMax); k.nextDive = time + rand(8, 18); }
+      if (time > k.nextDive) { k.depthTarget = rand(0.62, k.depthMax); k.nextDive = time + rand(8, 18); }
       k.depth += (k.depthTarget - k.depth) * Math.min(1, dt * 0.18);
 
       nodes[0] += Math.cos(k.heading) * k.speed * dt;
@@ -442,7 +424,7 @@ export function Koi() {
         const px = nodes[(n - 1) * 2];
         const py = nodes[(n - 1) * 2 + 1];
         let angle = Math.atan2(nodes[n * 2 + 1] - py, nodes[n * 2] - px);
-        angle = prevAngle + clamp(angleDiff(prevAngle, angle), -0.16, 0.16);
+        angle = prevAngle + clamp(angleDiff(prevAngle, angle), -0.15, 0.15);
         nodes[n * 2] = px + Math.cos(angle) * seg;
         nodes[n * 2 + 1] = py + Math.sin(angle) * seg;
         prevAngle = angle;
@@ -454,7 +436,7 @@ export function Koi() {
       pointer.speed *= Math.exp(-dt * 8);
       for (const k of kois) stepKoi(k, dt);
       for (let i = ripples.length - 1; i >= 0; i--) {
-        if (time - ripples[i].born >= 1.4 + ripples[i].strength * 1.1) ripples.splice(i, 1);
+        if (time - ripples[i].born >= 1.3 + ripples[i].strength * 1.0) ripples.splice(i, 1);
       }
     }
 
@@ -463,8 +445,6 @@ export function Koi() {
       let bestS = 0;
       let bestSign = 1;
       let past = 0;
-      let ahead = 0;
-      let lateral = 0;
       let hitTx = 1;
       let hitTy = 0;
       let hitSeg = 0;
@@ -483,26 +463,24 @@ export function Koi() {
           bestS = (arc[n] + u * len) / arcTotal;
           bestSign = sx * (py - ay) - sy * (px - ax) >= 0 ? 1 : -1;
           past = n === NODES - 2 ? Math.max(0, raw - 1) * len : 0;
-          ahead = n === 0 ? Math.max(0, -raw) * len : 0;
-          lateral = Math.abs(sx * (py - ay) - sy * (px - ax)) / len;
           hitTx = sx / len;
           hitTy = sy / len;
           hitSeg = n;
         }
       }
       const dist = Math.sqrt(best);
-      const hit = classifyPoint(bestS, dist / L, past / L, bestSign > 0 ? flareL : flareR, ahead / L, lateral / L);
+      const hit = classifyPoint(bestS, dist / L, past / L, bestSign > 0 ? flareL : flareR);
       return { ...hit, s: bestS, v: dist * bestSign, dist, tx: hitTx, ty: hitTy, seg: hitSeg };
     }
 
     function markCell(idx: number) {
-      if (cellGlyph[idx] === 0 && cellTileAlpha[idx] === 0 && cellAura[idx] === 0) touched.push(idx);
+      if (cellGlyph[idx] === 0 && cellTileAlpha[idx] === 0) touched.push(idx);
     }
 
     function rasterizeKoi(k: KoiState) {
       const L = k.length;
       const nodes = k.nodes;
-      const swim = 0.2 + 1.05 * k.beat;
+      const swim = 0.25 + 1.0 * k.beat;
       for (let n = 0; n < NODES; n++) {
         const s = n / (NODES - 1);
         const a = Math.max(0, n - 1);
@@ -511,7 +489,7 @@ export function Koi() {
         let ty = nodes[a * 2 + 1] - nodes[b * 2 + 1];
         const tl = Math.hypot(tx, ty) || 1;
         tx /= tl; ty /= tl;
-        const amp = L * 0.04 * (0.05 + 0.95 * Math.pow(s, 2.2)) * swim;
+        const amp = L * 0.042 * (0.04 + 0.96 * Math.pow(s, 2.1)) * swim;
         const off = amp * Math.sin(k.phase - s * 4.6);
         spine[n * 2] = nodes[n * 2] - ty * off;
         spine[n * 2 + 1] = nodes[n * 2 + 1] + tx * off;
@@ -521,9 +499,9 @@ export function Koi() {
         arc[n] = arc[n - 1] + Math.hypot(spine[n * 2] - spine[(n - 1) * 2], spine[n * 2 + 1] - spine[(n - 1) * 2 + 1]);
       }
       arcTotal = arc[NODES - 1] || 1;
-      const spread = 1 - 0.25 * k.beat;
-      const scull = 0.18 * (1 - k.beat) * Math.sin(k.finPhase);
-      const bank = clamp(k.turn * 0.6, -0.35, 0.35);
+      const spread = 1 - 0.22 * k.beat;
+      const scull = 0.16 * (1 - k.beat) * Math.sin(k.finPhase);
+      const bank = clamp(k.turn * 0.55, -0.32, 0.32);
       const flareL = spread + scull - bank;
       const flareR = spread - scull + bank;
 
@@ -532,19 +510,18 @@ export function Koi() {
         minX = Math.min(minX, spine[n * 2]); maxX = Math.max(maxX, spine[n * 2]);
         minY = Math.min(minY, spine[n * 2 + 1]); maxY = Math.max(maxY, spine[n * 2 + 1]);
       }
-      // Strictly bounded local neighborhood around each fish (no full-screen grid).
-      const auraReach = cw * 4.5;
-      const reach = L * 0.25 + auraReach;
+      const scatterPad = cw * 2.5;
+      const reach = L * 0.2 + scatterPad;
       const c0 = Math.max(0, Math.floor((minX - reach) / cw));
       const c1 = Math.min(cols - 1, Math.floor((maxX + reach) / cw));
       const r0 = Math.max(0, Math.floor((minY - reach) / ch));
       const r1 = Math.min(rows - 1, Math.floor((maxY + reach) / ch));
       if (c0 > c1 || r0 > r1) return;
 
-      let markings = markingCache.get(k.id);
-      if (!markings) { markings = makeMarkings(k.id, k.variety); markingCache.set(k.id, markings); }
+      let patches = patchCache.get(k.id);
+      if (!patches) { patches = makePatches(k.id); patchCache.set(k.id, patches); }
       const diag = Math.hypot(cw, ch);
-      const dim = 0.84 * (0.45 + 0.55 * k.depth) * opacity;
+      const dim = 0.96 * (0.52 + 0.48 * k.depth) * opacity;
 
       for (let r = r0; r <= r1; r++) {
         for (let c = c0; c <= c1; c++) {
@@ -553,17 +530,19 @@ export function Koi() {
           const center = sampleSpine(x + cw / 2, y + ch / 2, L, flareL, flareR);
           const idx = r * cols + c;
 
-          if (!center.flag && center.dist > L * 0.25 + diag) {
-            // Subtle local tile-grid aura only right around the fish silhouette.
-            const haloDist = center.dist - (L * 0.2 + diag * 0.5);
-            if (haloDist > 0 && haloDist < auraReach) {
-              const haloKey = hash3(c, r, Math.floor(time * 2.5) + k.id * 13);
-              if (haloKey < 0.22 * (1 - haloDist / auraReach)) {
+          if (!center.flag && center.dist > L * 0.18 + diag) {
+            const scatterDist = center.dist - (L * 0.14 + diag * 0.5);
+            if (scatterDist > 0 && scatterDist < scatterPad) {
+              const sk = hash3(c, r, Math.floor(time * 2.2) + k.id * 17);
+              if (sk < 0.16 * (1 - scatterDist / scatterPad)) {
                 markCell(idx);
-                cellAura[idx] = Math.max(cellAura[idx], (1 - haloDist / auraReach) * 0.28 * dim);
+                cellTileAlpha[idx] = 0;
+                cellGlyph[idx] = (sk < 0.05 ? ':' : sk < 0.1 ? ';' : '.').charCodeAt(0);
+                cellColor[idx] = packRgb(PALETTE.crimson[1]);
+                cellAlpha[idx] = dim * 0.55 * (1 - scatterDist / scatterPad);
               }
-            } else if (center.dist > L * 0.26 + auraReach + diag) {
-              c += Math.max(0, Math.floor((center.dist - L * 0.26 - auraReach - diag) / cw));
+            } else if (center.dist > L * 0.2 + scatterPad + diag) {
+              c += Math.max(0, Math.floor((center.dist - L * 0.2 - scatterPad - diag) / cw));
             }
             continue;
           }
@@ -572,90 +551,88 @@ export function Koi() {
           const to = Math.min(NODES - 2, center.seg + 2);
           let { flag, across, s, v, tx, ty } = center;
           let hits = flag ? 1 : 0;
-          let gx = 0;
-          let gy = 0;
-          const deep = flag === 1 && s > 0.04 && s < 0.72 && bodyHalfWidth(s) * L - center.dist > diag * 0.35;
+          const deep = flag === 1 && s > 0.04 && s < 0.74 && bodyHalfWidth(s) * L - center.dist > diag * 0.35;
           if (deep) hits = 5;
           for (let q = 0; !deep && q < SUBSAMPLES.length; q += 2) {
             const sub = sampleSpine(x + SUBSAMPLES[q] * cw, y + SUBSAMPLES[q + 1] * ch, L, flareL, flareR, from, to);
             if (!sub.flag) continue;
-            gx += (SUBSAMPLES[q] - 0.5) * cw;
-            gy += (SUBSAMPLES[q + 1] - 0.5) * ch;
             if (hits === 0) ({ flag, across, s, v, tx, ty } = sub);
             hits++;
           }
-          if (hits === 0) {
-            const haloDist = Math.max(0, center.dist - L * 0.16);
-            if (haloDist < auraReach && hash3(c, r, Math.floor(time * 2.5) + k.id * 13) < 0.24 * (1 - haloDist / auraReach)) {
-              markCell(idx);
-              cellAura[idx] = Math.max(cellAura[idx], (1 - haloDist / auraReach) * 0.28 * dim);
-            }
-            continue;
-          }
+          if (hits === 0) continue;
 
           const coverage = hits / 5;
           const side = v >= 0 ? 1 : -1;
-          const key = (hash3(Math.round(s * 90), Math.round(v / (cw * 0.8)), k.id) * 4294967295) >>> 0;
-          const solid = center.flag > 0 && coverage >= 0.6;
-          let glyph = ' ';
-          let rgb: Rgb = PALETTE.muted;
-          let alpha = dim;
-          let tile: Rgb | null = null;
-          let tileAlpha = 0;
+          const key = (hash3(Math.round(s * 95), Math.round(v / (cw * 0.8)), k.id) * 4294967295) >>> 0;
+          const vn = v / L;
 
-          if (flag === 5) {
-            glyph = lineGlyph(-tx - side * ty * 0.7, -ty + side * tx * 0.7);
-            rgb = shade(mix(PALETTE.bg, PALETTE.muted, 0.9), 0.72);
-          } else if (flag === 3 && solid) {
-            tile = mix(PALETTE.bg, PALETTE.eye, 0.9);
-            tileAlpha = dim;
-            glyph = 'o';
-            rgb = mix(PALETTE.bg, PALETTE.white, 0.88);
-          } else if (flag === 2) {
-            tile = mix(PALETTE.bg, PALETTE.muted, 0.48);
-            tileAlpha = dim * 0.42 * coverage;
-            if (key % 2 === 0) { glyph = '.'; alpha *= 0.52 * coverage; }
+          // Edge cells: 023-style sparse glowing scatter glyphs without heavy boxes.
+          if (hits <= 2 && flag !== 2) {
+            markCell(idx);
+            cellTileAlpha[idx] = 0;
+            cellGlyph[idx] = GLYPHS[1 + (key % 5)].charCodeAt(0);
+            cellColor[idx] = packRgb(PALETTE.crimson[2]);
+            cellAlpha[idx] = dim * 0.65 * coverage;
+            continue;
+          }
+
+          let tile: Rgb;
+          let rim: Rgb;
+          let glyphRgb: Rgb;
+          let tileAlpha = dim;
+          let glyphAlpha = dim;
+          let lum = 0.5;
+
+          if (flag === 2) {
+            // Luminous pearl/white translucent keycap fins (matching 023's bright white side fin).
+            lum = 0.78 - 0.18 * (s > 0.72 ? (s - 0.72) / 0.28 : 0.4);
+            tile = mix(PALETTE.bg, PALETTE.pearl, 0.52 + 0.34 * lum);
+            rim = mix(tile, PALETTE.glowText, 0.35);
+            tileAlpha = dim * (0.48 + 0.32 * coverage);
+            glyphRgb = lum > 0.7 ? PALETTE.darkInk : mix(tile, PALETTE.glowText, 0.55);
+            glyphAlpha = dim * 0.72;
           } else {
-            const vn = v / L;
-            let skin = PALETTE.white;
-            if (across <= 0.9 && s <= 0.74) {
-              const wobble = (valueNoise(s * 14 + k.id, vn * 30, k.id + 3) - 0.5) * 0.6;
-              if (markings.black.some(m => ((s - m.s) / m.rs) ** 2 + ((vn - m.v) / m.rv) ** 2 < 1 + wobble)) skin = PALETTE.border;
-              else if (markings.red.some(m => ((s - m.s) / m.rs) ** 2 + ((vn - m.v) / m.rv) ** 2 < 1 + wobble)) skin = PALETTE.accent;
-            }
-            const facing = side * (0.6 * ty - 0.8 * tx) * across;
-            const lum = clamp(0.24 + 0.48 * Math.sqrt(Math.max(0, 1 - across * across)) + 0.18 * facing, 0, 1);
-            if (skin === PALETTE.accent) {
-              const lean = (hash3(k.id, 5, 17) - 0.5) * 0.22;
-              const grain = (valueNoise(s * 9 + k.id, vn * 18, k.id + 21) - 0.5) * 0.2;
-              const sheen = Math.max(0, Math.sin(s * 11 - time * 1.7 + k.id) - 0.7) / 0.3;
-              tile = ramp(PALETTE.hi, 0.18 + 0.76 * lum + lean + grain + sheen * 0.3);
-            } else {
-              tile = mix(PALETTE.bg, skin, 0.64 + 0.32 * lum);
-            }
-            if (hits === 5) {
-              tileAlpha = dim;
-              const jitter = (key >>> 4) % 3;
-              glyph = GLYPHS[clamp(Math.round((1 - lum) * 4) + jitter, 0, GLYPHS.length - 1)];
-              rgb = shade(tile, 0.42);
-              if (skin === PALETTE.white) alpha *= 0.58;
-              const tick = Math.floor(time * 1.4 + (key % 997) / 97);
-              if (hash3(key, tick, 7) < 0.03) tile = mix(tile, PALETTE.bg, 0.42);
-            } else {
-              tileAlpha = dim * coverage * 0.52;
-              if (Math.hypot(gx, gy) > cw * 0.2 && key % 3 === 0) {
-                glyph = '.';
-                rgb = shade(tile, 0.42);
+            const wobble = (valueNoise(s * 12 + k.id, vn * 28, k.id + 5) - 0.5) * 0.45;
+            const facing = side * (0.55 * ty - 0.8 * tx) * across;
+            const ridge = Math.sqrt(Math.max(0, 1 - across * across));
+            const sheen = Math.max(0, Math.sin(s * 10 - time * 1.6 + k.id) - 0.68) / 0.32;
+            lum = clamp(0.26 + 0.52 * ridge + 0.18 * facing + sheen * 0.2, 0, 1);
+
+            // Half crimson-scarlet, half warm DESIGN.md amber, plus luminous pearl crest highlights.
+            let tone: 'crimson' | 'amber' | 'pearl' = s < 0.26 || s > 0.6 ? 'crimson' : 'amber';
+            for (const p of patches) {
+              if (((s - p.s) / p.rs) ** 2 + ((vn - p.v) / p.rv) ** 2 < 1 + wobble) {
+                tone = p.tone;
+                break;
               }
             }
+
+            if (tone === 'pearl' && lum > 0.55) {
+              tile = mix(PALETTE.amber[3], PALETTE.pearl, clamp((lum - 0.45) * 1.4, 0.35, 0.95));
+              rim = mix(tile, PALETTE.glowText, 0.45);
+              // 023 Inverted Keys: brightest pearl tiles carry a dark warm glyph inside.
+              glyphRgb = PALETTE.darkInk;
+              glyphAlpha = dim * 0.86;
+            } else {
+              const baseStops = tone === 'crimson' ? PALETTE.crimson : PALETTE.amber;
+              tile = ramp(baseStops, lum);
+              rim = mix(tile, PALETTE.glowText, 0.28);
+              // 023 Backlit Keycap: glyph inside colored tile is brighter than the keycap itself.
+              glyphRgb = mix(tile, PALETTE.glowText, 0.56 + 0.16 * lum);
+              glyphAlpha = dim * 0.85;
+            }
+            tileAlpha = dim * (0.76 + 0.22 * coverage);
           }
-          if (glyph === ' ' && tileAlpha === 0) continue;
+
+          const gIdx = clamp(Math.floor(lum * (GLYPHS.length - 1)) + ((key >>> 3) % 3) - 1, 2, GLYPHS.length - 1);
           markCell(idx);
-          cellTile[idx] = tile ? packRgb(tile) : 0;
+          cellTile[idx] = packRgb(tile);
+          cellRim[idx] = packRgb(rim);
           cellTileAlpha[idx] = tileAlpha;
-          cellGlyph[idx] = glyph.charCodeAt(0);
-          cellColor[idx] = packRgb(rgb);
-          cellAlpha[idx] = alpha;
+          cellBloom[idx] = flag === 1 && lum > 0.6 ? 1 : 0;
+          cellGlyph[idx] = GLYPHS.charCodeAt(gIdx);
+          cellColor[idx] = packRgb(glyphRgb);
+          cellAlpha[idx] = glyphAlpha;
         }
       }
     }
@@ -665,7 +642,7 @@ export function Koi() {
       for (const idx of touched) {
         cellGlyph[idx] = 0;
         cellTileAlpha[idx] = 0;
-        cellAura[idx] = 0;
+        cellBloom[idx] = 0;
       }
       touched.length = 0;
 
@@ -676,49 +653,54 @@ export function Koi() {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.font = `600 ${Math.round(ch * 0.72)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      ctx.font = `600 ${Math.round(cw * 0.72)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
-      const drawGlyph = (i: number, chStr: string, rgb: number, alpha: number) => {
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = rgbStyle(rgb);
-        ctx.fillText(chStr, (i % cols) * cw + cw / 2, ((i / cols) | 0) * ch + ch / 2);
-      };
-
-      const borderRgb = packRgb(PALETTE.border);
-      const waterRgb = packRgb(PALETTE.white);
+      const gap = Math.max(1.4, cw * 0.16);
+      const radius = Math.max(1.8, cw * 0.24);
 
       for (const idx of touched) {
-        const x = (idx % cols) * cw;
-        const y = ((idx / cols) | 0) * ch;
+        const x = (idx % cols) * cw + gap / 2;
+        const y = ((idx / cols) | 0) * ch + gap / 2;
+        const w = cw - gap;
+        const h = ch - gap;
         const dimVal = cellDim[idx];
-        const code = cellGlyph[idx];
-        if (!code && cellAura[idx] > 0) {
-          ctx.globalAlpha = cellAura[idx] * dimVal;
-          ctx.fillStyle = rgbStyle(borderRgb);
-          ctx.fillRect(x + 1, y + 1, cw - 1, ch - 1);
-          continue;
-        }
-        if (cellTileAlpha[idx] > 0) {
-          ctx.globalAlpha = cellTileAlpha[idx] * dimVal;
+        const tAlpha = cellTileAlpha[idx];
+        if (tAlpha > 0) {
+          ctx.globalAlpha = tAlpha * dimVal;
           ctx.fillStyle = rgbStyle(cellTile[idx]);
-          ctx.fillRect(x + 1, y + 1, cw - 1, ch - 1);
+          if (cellBloom[idx]) {
+            ctx.shadowColor = rgbStyle(cellTile[idx]);
+            ctx.shadowBlur = cw * 0.95;
+          }
+          roundRect(ctx, x, y, w, h, radius);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.lineWidth = 0.85;
+          ctx.strokeStyle = rgbStyle(cellRim[idx]);
+          ctx.stroke();
         }
-        if (code && code !== 32) drawGlyph(idx, String.fromCharCode(code), cellColor[idx], cellAlpha[idx] * dimVal);
+        const code = cellGlyph[idx];
+        if (code && code !== 32) {
+          ctx.globalAlpha = cellAlpha[idx] * dimVal;
+          ctx.fillStyle = rgbStyle(cellColor[idx]);
+          ctx.fillText(String.fromCharCode(code), x + w / 2, y + h / 2 + 0.5);
+        }
       }
 
-      // Localized subtle ASCII ripples only at click/wake spots.
+      // Localized subtle click ripples only.
+      const rippleRgb = packRgb(PALETTE.pearl);
       for (const rp of ripples) {
         const age = time - rp.born;
-        const life = 1.4 + rp.strength * 1.1;
+        const life = 1.3 + rp.strength * 1.0;
         const fade = Math.pow(Math.max(0, 1 - age / life), 1.5) * rp.strength;
-        const radius = age * 46 * (0.7 + 0.4 * rp.strength);
-        if (radius < 2 || radius > 68) continue;
-        const c0 = Math.max(0, Math.floor((rp.x - radius - cw) / cw));
-        const c1 = Math.min(cols - 1, Math.floor((rp.x + radius + cw) / cw));
-        const r0 = Math.max(0, Math.floor((rp.y - radius - ch) / ch));
-        const r1 = Math.min(rows - 1, Math.floor((rp.y + radius + ch) / ch));
+        const radiusPx = age * 46 * (0.7 + 0.4 * rp.strength);
+        if (radiusPx < 2 || radiusPx > 66) continue;
+        const c0 = Math.max(0, Math.floor((rp.x - radiusPx - cw) / cw));
+        const c1 = Math.min(cols - 1, Math.floor((rp.x + radiusPx + cw) / cw));
+        const r0 = Math.max(0, Math.floor((rp.y - radiusPx - ch) / ch));
+        const r1 = Math.min(rows - 1, Math.floor((rp.y + radiusPx + ch) / ch));
         const a = fade * 0.42;
         for (let r = r0; r <= r1; r++) {
           for (let c = c0; c <= c1; c++) {
@@ -726,8 +708,10 @@ export function Koi() {
             if (cellGlyph[idx]) continue;
             const dx = c * cw + cw / 2 - rp.x;
             const dy = r * ch + ch / 2 - rp.y;
-            if (Math.abs(Math.hypot(dx, dy) - radius) > cw * 0.55) continue;
-            drawGlyph(idx, lineGlyph(-dy, dx), waterRgb, a * cellDim[idx]);
+            if (Math.abs(Math.hypot(dx, dy) - radiusPx) > cw * 0.55) continue;
+            ctx.globalAlpha = a * cellDim[idx];
+            ctx.fillStyle = rgbStyle(rippleRgb);
+            ctx.fillText(lineGlyph(-dy, dx), c * cw + cw / 2, r * ch + ch / 2);
           }
         }
       }
@@ -782,8 +766,8 @@ export function Koi() {
       dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
       width = rect.width;
       height = rect.height;
-      cw = clamp(Math.round(width / 128), 8, 12);
-      ch = cw + 2;
+      cw = clamp(Math.round(width / 132), 8, 11);
+      ch = Math.round(cw * 1.32);
       cols = Math.ceil(width / cw);
       rows = Math.ceil(height / ch);
       canvas.width = Math.round(width * dpr);
@@ -794,8 +778,9 @@ export function Koi() {
       cellColor = new Uint32Array(n);
       cellAlpha = new Float32Array(n);
       cellTile = new Uint32Array(n);
+      cellRim = new Uint32Array(n);
       cellTileAlpha = new Float32Array(n);
-      cellAura = new Float32Array(n);
+      cellBloom = new Uint8Array(n);
       cellDim = new Float32Array(n).fill(1);
       if (kois.length === 0) seedKoi();
       measureContent();
