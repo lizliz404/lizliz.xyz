@@ -1,16 +1,12 @@
 const en = {
   "site.title": "LizLiz",
 
-  "nav.home": "Home",
   "nav.writing": "Writing",
   "nav.skills": "Skills",
   "nav.games": "Games",
-  "nav.connect": "Connect",
 
   "section.projects": "Projects",
   "section.writing": "Writing",
-  "section.templates": "Templates",
-
 
   "articles.back": "← Articles",
   "articles.min_read": "min read",
@@ -24,9 +20,6 @@ const en = {
 
   "a11y.skip_to_content": "Skip to content",
   "nav.primary": "Primary",
-
-  "skills.github": "GitHub ↗",
-  "templates.github": "GitHub ↗",
 };
 
 export default en;

@@ -6,8 +6,7 @@ This is Liz's personal site. Hangzhou. Writing and small tools.
 
 - Index: [llms.txt](https://lizliz.xyz/llms.txt)
 - Writing: https://lizliz.xyz/articles/
-- Skills: https://lizliz.xyz/skills/
-- Templates: https://lizliz.xyz/templates/
+- Skills: https://github.com/lizliz404/agent-skills
 - Sitemap: https://lizliz.xyz/sitemap.xml
 - RSS: https://lizliz.xyz/rss.xml
 

@@ -9,7 +9,7 @@ const ids = new Set(catalog.articles.map(article => article.slug));
 
 describe('real catalog contracts', () => {
   it('contains published original content, not filler', () => {
-    expect(catalog.articles.length).toBe(44); expect(catalog.projects.filter(p => p.kind === 'site').length).toBe(5); expect(catalog.skills.length).toBe(9);
+    expect(catalog.articles.length).toBe(44); expect(catalog.projects.filter(p => p.kind === 'site').length).toBe(5);
     expect(ids.size).toBe(catalog.articles.length); expect(catalog.articles.find(a => a.slug === 'agent-loop')?.title).toBe('Prompt 是一句话，Loop 是一个制度');
   });
   it('every article body validates, has unique TOC targets, and no active script', async () => {
@@ -23,9 +23,9 @@ describe('real catalog contracts', () => {
   });
   it('only valid page and article routes are accepted', () => {
     expect(parseRoute('/articles/agent-loop/')).toEqual({ kind: 'article', slug: 'agent-loop' });
-    expect(parseRoute('/skills')).toEqual({ kind: 'page', view: 'skills' });
+    expect(parseRoute('/skills')).toEqual({ kind: 'page', view: 'missing' });
+    expect(parseRoute('/templates')).toEqual({ kind: 'page', view: 'missing' });
     expect(parseRoute('/articles/../../foo')).toEqual({ kind: 'page', view: 'missing' });
-    expect(parseRoute('/skills/private')).toEqual({ kind: 'page', view: 'missing' });
   });
 });
 

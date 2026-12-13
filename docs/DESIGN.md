@@ -64,17 +64,15 @@ layout:
   grid: "single-column editorial measure; breakout media may be modestly wider"
   hero:
     align: left
-    structure: "one-sentence thesis + keycap-koi pond centerpiece"
+    structure: "single LizLiz masthead with Connect and outbound links; full-viewport interactive koi pond swims across the open page"
   sections:
     order:
-      - hero
-      - keycap-koi
+      - masthead-and-connect
       - selected-projects
       - writing-proof
-      - contact-links
 components:
   nav:
-    behavior: "sticky, flat paper background, sparse text navigation"
+    behavior: "non-sticky editorial masthead, transparent background, sparse text navigation plus Iconoir language toggle"
     grammar: "short labels only"
   heroTitle:
     treatment: "large display headline; Chinese falls back to the restrained CJK sans because the Latin serif has no CJK glyphs"
@@ -85,11 +83,11 @@ components:
     surface: "inline pills or compact cards"
     rule: "group by capability/theme, not by chronology only"
   writingCard:
-    treatment: "clear sans title + muted excerpt + tabular date metadata"
+    treatment: "clear sans title + muted excerpt + tabular YY-MM-DD date metadata"
   ctaBlock:
-    treatment: "left-aligned, calm row of real contact links"
+    treatment: "left-aligned, calm row of real contact links in the top masthead"
 motion:
-  philosophy: "micro-motion for UI; the koi pond and project river are the two deliberate signature loops and must pause offscreen / respect reduced motion"
+  philosophy: "micro-motion for UI; the full-page koi pond (click background to hide/show) and project river are the two deliberate signature loops and must pause when hidden / respect reduced motion"
   allowed:
     - "hover transition"
     - "subtle fade/slide"

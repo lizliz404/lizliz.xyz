@@ -3,16 +3,12 @@ import type { Translations } from "./en";
 const zh: Translations = {
   "site.title": "LizLiz",
 
-  "nav.home": "首页",
   "nav.writing": "写作",
   "nav.skills": "Skills",
   "nav.games": "游戏",
-  "nav.connect": "联系",
 
   "section.projects": "项目",
   "section.writing": "写作",
-  "section.templates": "设计模板",
-
 
   "articles.back": "← 文章",
   "articles.min_read": "分钟阅读",
@@ -26,9 +22,6 @@ const zh: Translations = {
 
   "a11y.skip_to_content": "跳到正文",
   "nav.primary": "主导航",
-
-  "skills.github": "GitHub ↗",
-  "templates.github": "GitHub ↗",
 };
 
 export default zh;

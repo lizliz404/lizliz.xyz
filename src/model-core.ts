@@ -23,43 +23,18 @@ export interface Project {
   kind: string;
 }
 
-export interface Skill {
-  slug: string;
-  name: string;
-  tagline: string;
-  taglineZh: string;
-  features: { label?: string; text: string }[];
-  featuresZh: { label?: string; text: string }[];
-  iconUrl: string;
-  repoUrl: string;
-}
-
-export interface TemplatesPack {
-  name: string;
-  nameZh: string;
-  tagline: string;
-  taglineZh: string;
-  iconUrl: string;
-  repoUrl: string;
-  areas: { name: string; nameZh: string; blurb: string; blurbZh: string; repoUrl: string }[];
-}
-
 export interface Catalog {
   articles: ArticleMeta[];
   projects: Project[];
-  skills: Skill[];
-  templates: TemplatesPack;
 }
 
 export interface ClientCatalog {
   articles: ArticleMeta[];
   projects: Project[];
-  skills: Pick<Skill, 'slug' | 'name' | 'repoUrl'>[];
-  templates: { areas: Pick<TemplatesPack['areas'][number], 'name' | 'nameZh' | 'repoUrl'>[] };
 }
 
 export type Language = 'zh' | 'en';
-export type View = 'home' | 'articles' | 'skills' | 'templates' | 'missing';
+export type View = 'home' | 'articles' | 'missing';
 export type Route = { kind: 'page'; view: View } | { kind: 'article'; slug: string };
 
 export function parseRoute(path: string): Route {
@@ -68,7 +43,7 @@ export function parseRoute(path: string): Route {
     return { kind: 'article', slug: segments[1] ?? '' };
   }
   const first = segments[0] ?? '';
-  const view = first === '' ? 'home' : first === 'articles' || first === 'skills' || first === 'templates' ? first : 'missing';
+  const view = first === '' ? 'home' : first === 'articles' ? 'articles' : 'missing';
   return { kind: 'page', view: segments.length > 1 ? 'missing' : view };
 }
 

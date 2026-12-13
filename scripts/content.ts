@@ -8,8 +8,6 @@ import matter from 'gray-matter';
 import { marked, Renderer } from 'marked';
 import sanitizeHtml from 'sanitize-html';
 import { z } from 'zod';
-import { SKILLS } from '../src/data/skills.ts';
-import { TEMPLATES_PACK, TEMPLATES_REPO } from '../src/data/templates.ts';
 import { catalogSchema, articleSchema } from '../src/model.ts';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
@@ -80,15 +78,11 @@ articles.sort((a, b) => b.publishedDate.localeCompare(a.publishedDate) || a.slug
 const catalog = catalogSchema.parse({
   articles,
   projects: JSON.parse(await readFile(path.join(root, 'src/generated/project-previews.json'), 'utf8')),
-  skills: SKILLS.map(skill => ({ ...skill, repoUrl: `https://github.com/lizliz404/agent-skills/tree/main/skills/${skill.slug}` })),
-  templates: { ...TEMPLATES_PACK, repoUrl: TEMPLATES_REPO },
 });
 await writeFile('src/generated/catalog.json', JSON.stringify(catalog));
 const clientCatalog = {
   articles: catalog.articles,
   projects: catalog.projects.filter(project => project.kind === 'site' && project.url !== 'https://brainrush.run/'),
-  skills: catalog.skills.map(({ slug, name, repoUrl }) => ({ slug, name, repoUrl })),
-  templates: { areas: catalog.templates.areas.map(({ name, nameZh, repoUrl }) => ({ name, nameZh, repoUrl })) },
 };
 await writeFile('src/generated/client-catalog.json', JSON.stringify(clientCatalog));
 await writeFile(path.join(output, 'catalog.json'), JSON.stringify(catalog));
@@ -112,7 +106,6 @@ const sitemapUrls: { url: string; lastModified?: string; changeFrequency: string
   { url: '/', changeFrequency: 'weekly', priority: '1' },
   { url: '/articles/', changeFrequency: 'weekly', priority: '0.8' },
   { url: '/adventurex-2026/', changeFrequency: 'yearly', priority: '0.4' },
-  { url: '/skills/', changeFrequency: 'monthly', priority: '0.6' },
   ...catalog.articles.map(article => ({ url: `/articles/${article.slug}/`, lastModified: article.updatedDate, changeFrequency: 'monthly', priority: '0.7' })),
   ...podcasts.map(podcast => ({ url: `/podcast/${podcast.slug}/`, lastModified: podcast.publishedDate, changeFrequency: 'monthly', priority: '0.7' })),
 ];
@@ -121,4 +114,4 @@ await writeFile(path.join(output, 'rss.xml'), `<?xml version="1.0" encoding="UTF
 const llmsTemplate = await readFile(path.join(root, 'public/llms.txt'), 'utf8');
 const llmsIndex = catalog.articles.map(article => `- [${article.title.replace(/\s+/g, ' ').replace(/[[\]\\]/g, '\\$&')}](${site}/articles/${article.slug}/): ${article.description.replace(/\s+/g, ' ').trim()}`).join('\n');
 await writeFile(path.join(output, 'llms.txt'), llmsTemplate.replace(/<!-- ARTICLES:START -->[\s\S]*?<!-- ARTICLES:END -->/, `<!-- ARTICLES:START -->\n${llmsIndex}\n<!-- ARTICLES:END -->`));
-console.info(JSON.stringify({ event: 'content-built', articles: catalog.articles.length, projects: catalog.projects.filter(p => p.kind === 'site').length, skills: catalog.skills.length }));
+console.info(JSON.stringify({ event: 'content-built', articles: catalog.articles.length, projects: catalog.projects.filter(p => p.kind === 'site').length }));

@@ -6,8 +6,7 @@
 
 - [Home](https://lizliz.xyz/): identity + shipped projects
 - [Articles](https://lizliz.xyz/articles/): essays and notes
-- [Skills](https://lizliz.xyz/skills/): agent skills index (links to GitHub)
-- [Templates](https://lizliz.xyz/templates/): design templates index (links to GitHub)
+- [Skills](https://github.com/lizliz404/agent-skills): agent skills repository on GitHub
 - [Agent brief](https://lizliz.xyz/agents.md): short site map for agents (not a coding rulebook)
 - [AdventureX 2026](https://lizliz.xyz/adventurex-2026/): volunteer-channel data portrait
 - [RSS](https://lizliz.xyz/rss.xml)

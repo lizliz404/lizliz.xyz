@@ -14,22 +14,12 @@ export const projectSchema = z.object({
   title: z.string(), url: z.url(), description: z.string(), iconUrl: z.string(), ogImage: z.optional(z.string()),
   kind: z._default(z.enum(['site', 'skill', 'templates']), 'site'),
 });
-const feature = z.object({ label: z.optional(z.string()), text: z.string() });
-export const skillSchema = z.object({
-  slug: z.string(), name: z.string(), tagline: z.string(), taglineZh: z.string(),
-  features: z.array(feature), featuresZh: z.array(feature), iconUrl: z.string(), repoUrl: z.string(),
-});
-export const templatesSchema = z.object({
-  name: z.string(), nameZh: z.string(), tagline: z.string(), taglineZh: z.string(), iconUrl: z.string(), repoUrl: z.string(),
-  areas: z.array(z.object({ name: z.string(), nameZh: z.string(), blurb: z.string(), blurbZh: z.string(), repoUrl: z.string() })),
-});
 export const catalogSchema = z.object({
-  articles: z.array(articleMetaSchema), projects: z.array(projectSchema), skills: z.array(skillSchema),
-  templates: templatesSchema,
+  articles: z.array(articleMetaSchema), projects: z.array(projectSchema),
 });
 
 export { filterArticles, normalize, parseRoute } from './model-core';
-export type { Article, ArticleMeta, Catalog, ClientCatalog, Language, Project, Route, Skill, TemplatesPack, View } from './model-core';
+export type { Article, ArticleMeta, Catalog, ClientCatalog, Language, Project, Route, View } from './model-core';
 
 export const sourceUrl = (slug: string) => `https://lizliz.xyz/articles/${slug}/`;
 export function exportContext(articles: ArticleMeta[]): string {

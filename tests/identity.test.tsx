@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { render } from '@solidjs/web';
 import { Icon, type IconName } from '../src/Icon';
 
-const names = ['Github', 'X', 'RssFeed'] satisfies IconName[];
-const sources = { Github: 'github.svg', X: 'x.svg', RssFeed: 'rss-feed.svg' } as const;
+const names = ['Github', 'X', 'RssFeed', 'Translate'] satisfies IconName[];
+const sources = { Github: 'github.svg', X: 'x.svg', RssFeed: 'rss-feed.svg', Translate: 'translate.svg' } as const;
 describe('restored typography and Iconoir identity', () => {
   it('renders canonical regular artwork, currentColor and 1.5 stroke without a React adapter', async () => {
     for (const name of names) {

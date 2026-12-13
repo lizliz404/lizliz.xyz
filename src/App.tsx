@@ -6,7 +6,7 @@ import zh from './i18n/zh';
 import { filterArticles, parseRoute, type Article, type ArticleMeta, type ClientCatalog, type Language } from './model-core';
 import { s } from './styles';
 import { Icon } from './Icon';
-import { KeycapKoi } from './KeycapKoi';
+import { Koi } from './Koi';
 import { ProjectsMarquee } from './ProjectsMarquee';
 
 function ReadingProgress() {
@@ -24,6 +24,8 @@ function ReadingProgress() {
   return <div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" ref={bar}/></div>;
 }
 
+const shortDate = (iso: string) => iso.replace(/^\d{2}(\d{2}-\d{2}-\d{2})$/, '$1');
+
 export interface AppProps { path: string; article?: Article }
 const catalog = catalogData as ClientCatalog;
 
@@ -36,6 +38,7 @@ export function App(props: AppProps) {
   const isZh = () => language() === 'zh';
   const say = (chinese: string, english: string) => isZh() ? chinese : english;
   const active = route.kind === 'article' ? 'articles' : route.view;
+  const isHome = route.kind === 'page' && route.view === 'home';
   const filtered = createMemo(() => filterArticles(catalog.articles, query(), category()));
   const categories = [...new Set(catalog.articles.flatMap(article => article.categories))].sort();
   const categoryCount = (name: string) => catalog.articles.filter(article => article.categories.includes(name)).length;
@@ -77,11 +80,11 @@ export function App(props: AppProps) {
     <ul {...stylex.attrs(s.list)}>
       <For each={p.articles}>{article => (
         <li {...stylex.attrs(s.articleRow)}>
-          <time {...stylex.attrs(s.date)} datetime={article.publishedDate}>{article.publishedDate}</time>
+          <time {...stylex.attrs(s.date)} datetime={article.publishedDate}>{shortDate(article.publishedDate)}</time>
           <div>
             <a href={`/articles/${article.slug}/`} {...stylex.attrs(s.articleTitle)}>{article.title}</a>
             <p {...stylex.attrs(s.description)}>{article.description}</p>
-            <time {...stylex.attrs(s.dateMobile)} datetime={article.publishedDate}>{article.publishedDate} · {article.minutes} {say('分钟', 'min')}</time>
+            <time {...stylex.attrs(s.dateMobile)} datetime={article.publishedDate}>{shortDate(article.publishedDate)} · {article.minutes} {say('分钟', 'min')}</time>
           </div>
         </li>
       )}</For>
@@ -115,23 +118,31 @@ export function App(props: AppProps) {
     <a class="skip" href="#main">{t()['a11y.skip_to_content']}</a>
     <header {...stylex.attrs(s.header)}>
       <div {...stylex.attrs(s.shell, s.headerInner)}>
-        <a href="/" {...stylex.attrs(s.brand)} aria-label="LizLiz — Home">LizLiz</a>
-        <nav aria-label={t()['nav.primary']} {...stylex.attrs(s.nav)}>
-          <a href="/articles/" {...stylex.attrs(s.navLink, active === 'articles' && s.navCurrent)} aria-current={active === 'articles' ? 'page' : undefined}>{t()['nav.writing']}</a>
-          <a href="/skills/" {...stylex.attrs(s.navLink, (active === 'skills' || active === 'templates') && s.navCurrent)} aria-current={active === 'skills' || active === 'templates' ? 'page' : undefined}>{t()['nav.skills']}</a>
-        </nav>
-        <div {...stylex.attrs(s.tools)}>
-          <button type="button" {...stylex.attrs(s.button, s.quiet)} onClick={changeLanguage} aria-label={isZh() ? 'Switch to English' : '切换中文'}>{isZh() ? 'EN' : '中'}</button>
+        <Show when={isHome} fallback={<a href="/" {...stylex.attrs(s.brand)} aria-label="LizLiz — Home">LizLiz</a>}>
+          <h1 {...stylex.attrs(s.brandHeading)}><a href="/" {...stylex.attrs(s.brand)}>LizLiz</a></h1>
+        </Show>
+        <div {...stylex.attrs(s.navGroup)}>
+          <nav aria-label={t()['nav.primary']} {...stylex.attrs(s.nav)}>
+            <a href="/articles/" {...stylex.attrs(s.navLink, active === 'articles' && s.navCurrent)} aria-current={active === 'articles' ? 'page' : undefined}>{t()['nav.writing']}</a>
+            <a href="https://github.com/lizliz404/agent-skills" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.navLink)}>{t()['nav.skills']}</a>
+            <a href="https://brainrush.run/" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.navLink)}>{t()['nav.games']}</a>
+          </nav>
+          <button type="button" {...stylex.attrs(s.button, s.quiet)} onClick={changeLanguage} aria-label={isZh() ? 'Switch to English' : '切换中文'}><Icon name="Translate" size="lg"/></button>
         </div>
       </div>
+      <Show when={isHome}>
+        <div {...stylex.attrs(s.shell, s.connectRow)}>
+          <a href="https://github.com/lizliz404" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.connectLink)}><Icon name="Github" size="md"/><span>GitHub</span></a>
+          <a href="https://x.com/lizliz404" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.connectLink)}><Icon name="X" size="md"/><span>X</span></a>
+          <a href="https://okjk.co/znTaA1" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.connectLink)}><span>{say('即刻', 'Jike')}</span></a>
+          <a href="/rss.xml" {...stylex.attrs(s.connectLink)}><Icon name="RssFeed" size="md"/><span>RSS</span></a>
+        </div>
+      </Show>
     </header>
     <main id="main" tabindex="-1" {...stylex.attrs(s.shell, s.main)}>
-      <Show when={route.kind === 'page' && route.view === 'home'}>
+      <Show when={isHome}>
         <div class="paper-grain" aria-hidden="true"/>
-        <header {...stylex.attrs(s.hero)}>
-          <h1 {...stylex.attrs(s.heroTitle)}>{say('写作，也做点小工具。', 'Writing, plus small tools that work.')}</h1>
-        </header>
-        <KeycapKoi/>
+        <Koi/>
         <section id="projects" aria-labelledby="projects-heading" {...stylex.attrs(s.streamSection)}>
           <div {...stylex.attrs(s.sectionHeader)}>
             <h2 id="projects-heading" {...stylex.attrs(s.sectionTitle)}>{t()['section.projects']}</h2>
@@ -145,18 +156,6 @@ export function App(props: AppProps) {
           </div>
           <ArticleRows articles={homeArticles}/>
         </section>
-        <section aria-labelledby="connect-heading" {...stylex.attrs(s.homeSection)}>
-          <div {...stylex.attrs(s.sectionHeader)}>
-            <h2 id="connect-heading" {...stylex.attrs(s.sectionTitle)}>{say('联系', 'Connect')}</h2>
-          </div>
-          <div {...stylex.attrs(s.connectRow)}>
-            <a href="https://github.com/lizliz404" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.connectLink)}><Icon name="Github" size="lg"/><span>GitHub</span></a>
-            <a href="https://x.com/lizliz404" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.connectLink)}><Icon name="X" size="lg"/><span>X</span></a>
-            <a href="/rss.xml" {...stylex.attrs(s.connectLink)}><Icon name="RssFeed" size="lg"/><span>RSS</span></a>
-            <a href="https://okjk.co/znTaA1" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.connectLink)}><span>{say('即刻', 'Jike')}</span></a>
-          </div>
-          <p {...stylex.attrs(s.gamesLine)}>{say('游戏', 'Games')} · <a href="https://brainrush.run/" target="_blank" rel="noopener noreferrer">brainrush.run</a></p>
-        </section>
       </Show>
 
       <Show when={route.kind === 'page' && route.view === 'articles'}>
@@ -166,18 +165,6 @@ export function App(props: AppProps) {
         <Show when={filtered().length} fallback={<div {...stylex.attrs(s.empty)}><h2 {...stylex.attrs(s.heading)}>{say('没有匹配的文章', 'No matching articles')}</h2><p {...stylex.attrs(s.description)}>{say('试着换个词，或清除筛选。', 'Try another word or clear your filters.')}</p></div>}>
           <ArticleRows articles={filtered()}/>
         </Show>
-      </Show>
-
-      <Show when={route.kind === 'page' && (route.view === 'skills' || route.view === 'templates')}>
-        <PageHeading title="Skills"/>
-        <ul {...stylex.attrs(s.list, s.resourceList)}>
-          <For each={catalog.skills}>{skill => (
-            <li {...stylex.attrs(s.resourceItem)}><a href={skill.repoUrl} target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.resourceLink)}><span {...stylex.attrs(s.resourceName)}>{skill.name}</span></a></li>
-          )}</For>
-          <For each={catalog.templates.areas}>{area => (
-            <li {...stylex.attrs(s.resourceItem)}><a href={area.repoUrl} target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.resourceLink)}><span {...stylex.attrs(s.resourceName)}>{isZh() ? area.nameZh : area.name}</span></a></li>
-          )}</For>
-        </ul>
       </Show>
 
       <Show when={props.article}>{article => (

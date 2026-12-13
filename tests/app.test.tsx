@@ -19,25 +19,38 @@ function clickNamed(root: ParentNode, name: string) {
 }
 
 describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
-  it('renders a focused home page with two project rows, writing proof, icons, and no site search', async () => {
+  it('renders a focused home page with top nav/connect/games, full-page koi toggle, two project rows, short writing dates, and no site search', async () => {
     const root = await mount('/');
-    expect(root.querySelector('h1')?.textContent).toBe('写作，也做点小工具。');
+    expect(root.querySelector('h1')?.textContent).toBe('LizLiz');
     expect(root.textContent?.match(/LizLiz/g)).toHaveLength(1);
     expect(root.querySelectorAll('.projects-marquee-lane')).toHaveLength(2);
     expect(root.querySelectorAll('.projects-marquee-lane[data-lane="0"] .projects-marquee-tile:not([aria-hidden])')).toHaveLength(4);
     expect(root.querySelectorAll('.projects-marquee-lane[data-lane="1"] .projects-marquee-tile:not([aria-hidden])')).toHaveLength(4);
-    expect(root.querySelector('[data-keycap-koi], canvas')).not.toBeNull();
+    const pond = root.querySelector<HTMLElement>('[data-koi-pond]');
+    expect(pond).not.toBeNull();
+    expect(pond?.getAttribute('data-koi-visible')).toBe('1');
+    expect(root.querySelector('canvas')).not.toBeNull();
+    window.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 120, clientY: 120 })); await settle();
+    expect(pond?.getAttribute('data-koi-visible')).toBe('0');
+    window.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 120, clientY: 120 })); await settle();
+    expect(pond?.getAttribute('data-koi-visible')).toBe('1');
     expect(root.querySelector('#writing')).not.toBeNull();
     expect(root.querySelectorAll('#writing ul > li')).toHaveLength(4);
-    expect(root.querySelector('header nav a[href="https://brainrush.run/"]')).toBeNull();
-    const games = root.querySelector('main a[href="https://brainrush.run/"]');
-    expect(games?.textContent).toBe('brainrush.run');
-    expect(root.querySelector('main a[href="https://github.com/lizliz404"] svg')).not.toBeNull();
-    expect(root.querySelector('main a[href="https://x.com/lizliz404"] svg')).not.toBeNull();
-    expect(root.querySelector('main a[href="/rss.xml"] svg')).not.toBeNull();
+    const firstDate = root.querySelector('#writing ul > li time');
+    expect(firstDate?.textContent).toMatch(/^\d{2}-\d{2}-\d{2}$/);
+    expect(firstDate?.getAttribute('datetime')).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(root.querySelector('header nav a[href="https://github.com/lizliz404/agent-skills"]')).not.toBeNull();
+    expect(root.querySelector('header nav a[href="https://brainrush.run/"]')?.textContent).toBe('游戏');
+    expect(root.querySelector('header a[href="https://github.com/lizliz404"] svg')).not.toBeNull();
+    expect(root.querySelector('header a[href="https://x.com/lizliz404"] svg')).not.toBeNull();
+    expect(root.querySelector('header a[href="/rss.xml"] svg')).not.toBeNull();
+    expect(root.querySelector('header a[href="https://okjk.co/znTaA1"]')?.textContent).toBe('即刻');
+    expect(root.querySelector('header button[aria-label="Switch to English"] svg')).not.toBeNull();
+    expect(root.querySelector('main a[href="https://brainrush.run/"]')).toBeNull();
     expect(root.querySelector('button[aria-label*="搜索全站"]')).toBeNull();
     expect(root.querySelector('[role=dialog]')).toBeNull();
     expect(root.querySelector('header input')).toBeNull();
+    expect(root.textContent).not.toContain('写作，也做点小工具');
     expect(root.textContent).not.toContain('写东西，做点小工具');
     expect(root.textContent).not.toContain('在杭州');
     expect(root.textContent).not.toContain('HoloPinch');
@@ -76,18 +89,12 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(localStorage.getItem('liz-frontier-language')).toBe('en');
     expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
   });
-  it('lists skills and templates as clean typography without per-item icons', async () => {
+  it('returns missing-page state for removed /skills/ and /templates/ routes', async () => {
     const skillsRoot = await mount('/skills/');
-    expect(skillsRoot.querySelector('[data-slot=accordion-trigger]')).toBeNull();
-    expect(skillsRoot.querySelector('a[href="https://github.com/lizliz404/agent-skills/tree/main/skills/doubao-tts"]')).not.toBeNull();
-    expect(skillsRoot.querySelector('a[href="https://github.com/lizliz404/design-templates/tree/main/templates/design"]')).not.toBeNull();
-    expect(skillsRoot.querySelectorAll('main ul > li > a')).toHaveLength(17);
-    expect(skillsRoot.querySelectorAll('main ul > li > a svg')).toHaveLength(0);
-    expect(skillsRoot.textContent).not.toContain('怎么用');
-    expect(skillsRoot.textContent).not.toContain('把文章变成语音');
+    expect(skillsRoot.textContent).toContain('这页找不到。');
     dispose?.(); document.body.replaceChildren();
     const templatesRoot = await mount('/templates/');
-    expect(templatesRoot.querySelectorAll('main ul > li > a')).toHaveLength(17);
+    expect(templatesRoot.textContent).toContain('这页找不到。');
   });
   it('renders full article and real TOC', async () => {
     const article = articleSchema.parse(JSON.parse(await readFile('.site-public/content/agent-loop.json', 'utf8')));
