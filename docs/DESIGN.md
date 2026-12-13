@@ -78,7 +78,7 @@ components:
     treatment: "large display headline; Chinese falls back to the restrained CJK sans because the Latin serif has no CJK glyphs"
   projectCard:
     surface: "soft border + paper fill + quiet shadow"
-    structure: "favicon + compact title + outbound affordance inside the two-row project river"
+    structure: "favicon + compact title + outbound affordance inside the single-row unique project river"
   topicCluster:
     surface: "inline pills or compact cards"
     rule: "group by capability/theme, not by chronology only"

@@ -19,13 +19,13 @@ function clickNamed(root: ParentNode, name: string) {
 }
 
 describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
-  it('renders a focused home page with top nav/connect/games, full-page koi toggle, two project rows, short writing dates, and no site search', async () => {
+  it('renders a focused home page with top nav/connect/games, full-page koi toggle, single unique project row, short writing dates, and no site search', async () => {
     const root = await mount('/');
     expect(root.querySelector('h1')?.textContent).toBe('LizLiz');
     expect(root.textContent?.match(/LizLiz/g)).toHaveLength(1);
-    expect(root.querySelectorAll('.projects-marquee-lane')).toHaveLength(2);
-    expect(root.querySelectorAll('.projects-marquee-lane[data-lane="0"] .projects-marquee-tile:not([aria-hidden])')).toHaveLength(4);
-    expect(root.querySelectorAll('.projects-marquee-lane[data-lane="1"] .projects-marquee-tile:not([aria-hidden])')).toHaveLength(4);
+    expect(root.querySelectorAll('.projects-marquee-lane')).toHaveLength(1);
+    expect(root.querySelectorAll('.projects-marquee-tile')).toHaveLength(4);
+    expect(root.querySelectorAll('.projects-marquee-tile[aria-hidden]')).toHaveLength(0);
     const pond = root.querySelector<HTMLElement>('[data-koi-pond]');
     expect(pond).not.toBeNull();
     expect(pond?.getAttribute('data-koi-visible')).toBe('1');

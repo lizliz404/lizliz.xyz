@@ -3,22 +3,18 @@ import { Portal } from '@solidjs/web';
 import type { Catalog } from './model-core';
 
 type Project = Catalog['projects'][number];
-type LaneItem = { project: Project; gapAfter: number; yOffset: number };
+type StreamItem = { project: Project; gapAfter: number; yOffset: number };
 
 const TUNING = {
-  rows: 2,
-  directions: [-1, 1],
-  phaseRatios: [0.08, 0.43],
-  laneSpeeds: [36, 36],
+  speed: 34,
   maxDt: 0.05,
   touchPreview: 'peek',
   longPressMs: 600,
   moveCancelPx: 10,
-  bandPadY: 14,
-  rowGap: 16,
-  gapMin: 16,
-  gapMax: 44,
-  yJitter: 6,
+  bandPadY: 10,
+  gapMin: 20,
+  gapMax: 38,
+  yJitter: 4,
   hoverScale: 1.04,
 } as const;
 
@@ -33,20 +29,21 @@ function shortTitle(title: string) {
   return cut && cut.length > 0 ? cut : title;
 }
 
-function buildLanes(projects: Project[]): LaneItem[][] {
-  const lanes: LaneItem[][] = [];
-  for (let row = 0; row < TUNING.rows; row++) {
-    const pool = projects.map((_, index) => projects[(index + row) % projects.length]).filter(Boolean);
-    lanes.push(pool.map((project, index) => {
-      const seed = `${project.url}|r${row}|i${index}`;
-      return { project, gapAfter: TUNING.gapMin + hash01(`${seed}|gap`) * (TUNING.gapMax - TUNING.gapMin), yOffset: (hash01(`${seed}|y`) - 0.5) * TUNING.yJitter * 2 };
-    }));
-  }
-  return lanes;
-}
-
-function sameNumbers(a: number[], b: number[]) {
-  return a.length === b.length && a.every((value, index) => value === b[index]);
+function buildItems(projects: Project[]): StreamItem[] {
+  const seen = new Set<string>();
+  const unique = projects.filter(p => {
+    if (seen.has(p.url)) return false;
+    seen.add(p.url);
+    return true;
+  });
+  return unique.map((project, index) => {
+    const seed = `${project.url}|i${index}`;
+    return {
+      project,
+      gapAfter: TUNING.gapMin + hash01(`${seed}|gap`) * (TUNING.gapMax - TUNING.gapMin),
+      yOffset: (hash01(`${seed}|y`) - 0.5) * TUNING.yJitter * 2,
+    };
+  });
 }
 
 export function ProjectsMarquee(props: { projects: Project[]; label: string }) {
@@ -54,15 +51,14 @@ export function ProjectsMarquee(props: { projects: Project[]; label: string }) {
   const [reduced, setReduced] = createSignal(false);
   const [pageVisible, setPageVisible] = createSignal(true);
   const [paused, setPaused] = createSignal(false);
-  const [repeats, setRepeats] = createSignal<number[]>([]);
-  const [layout, setLayout] = createSignal({ ready: false, eligible: false, cycleWidths: [] as number[] });
+  const [layout, setLayout] = createSignal({ ready: false, eligible: false, widths: [] as number[], gaps: [] as number[], totalSpan: 0 });
   let root: HTMLDivElement | undefined;
   let popup: HTMLDivElement | undefined;
-  const trackRefs: (HTMLDivElement | undefined)[] = [];
-  const offsets: number[] = [];
-  const popupMotion = { active: false, hovered: false, row: 0, left: 0, top: 0 };
-  const lanes = createMemo(() => buildLanes(props.projects));
-  const projectByUrl = createMemo(() => new Map(props.projects.map(project => [project.url, project])));
+  const tileWrapRefs: (HTMLSpanElement | undefined)[] = [];
+  const positions: number[] = [];
+  const popupMotion = { active: false, hovered: false, left: 0, top: 0 };
+  const items = createMemo(() => buildItems(props.projects));
+  const projectByUrl = createMemo(() => new Map(items().map(item => [item.project.url, item.project])));
 
   createEffect(() => true, () => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -74,29 +70,29 @@ export function ProjectsMarquee(props: { projects: Project[]; label: string }) {
     return () => { mq.removeEventListener('change', onMotion); document.removeEventListener('visibilitychange', onVis); };
   });
 
-  createEffect(() => lanes(), () => {
-    if (!root || lanes().length === 0) return;
+  createEffect(() => items(), list => {
+    if (!root || list.length === 0) return;
     let measureFrame = 0;
     const measure = () => {
       const viewportWidth = root!.clientWidth;
       if (viewportWidth <= 0) return;
-      let maxTileWidth = 0;
-      const cycleWidths = lanes().map((lane, row) => {
-        const shells = Array.from(root!.querySelectorAll<HTMLElement>(`[data-stream-shell][data-row="${row}"][data-copy="0"]`));
-        let width = 0;
-        for (let index = 0; index < shells.length; index++) {
-          const tileWidth = shells[index]?.offsetWidth ?? 0;
-          maxTileWidth = Math.max(maxTileWidth, tileWidth);
-          width += tileWidth + (lane[index]?.gapAfter ?? 0);
-        }
-        return Math.round(width);
+      const shells = Array.from(root!.querySelectorAll<HTMLElement>('[data-stream-shell]'));
+      const widths = shells.map(el => el.offsetWidth);
+      if (widths.some(w => w <= 0)) return;
+      const sumWidths = widths.reduce((sum, w) => sum + w, 0);
+      const maxWidth = Math.max(...widths);
+      const baseGaps = list.map(item => item.gapAfter);
+      const baseSpan = sumWidths + baseGaps.reduce((sum, g) => sum + g, 0);
+      // Guarantee seamless wrap off-screen without cloning duplicate items.
+      const minSpan = viewportWidth + maxWidth + 24;
+      const extraGap = baseSpan < minSpan ? (minSpan - baseSpan) / list.length : 0;
+      const gaps = baseGaps.map(g => Math.round(g + extraGap));
+      const totalSpan = Math.round(sumWidths + gaps.reduce((sum, g) => sum + g, 0));
+      const eligible = totalSpan > viewportWidth;
+      setLayout(current => {
+        if (current.ready && current.eligible === eligible && current.totalSpan === totalSpan && current.widths.length === widths.length && current.widths.every((w, i) => w === widths[i])) return current;
+        return { ready: true, eligible, widths, gaps, totalSpan };
       });
-      if (cycleWidths.some(width => width <= 0)) return;
-      const eligible = cycleWidths.every(cycleWidth => cycleWidth > 0);
-      const overscan = maxTileWidth + TUNING.gapMax;
-      const nextRepeats = cycleWidths.map(cycleWidth => eligible ? Math.max(2, Math.ceil((viewportWidth + overscan) / cycleWidth) + 1) : 1);
-      setRepeats(current => sameNumbers(current, nextRepeats) ? current : nextRepeats);
-      setLayout(current => current.ready && current.eligible === eligible && sameNumbers(current.cycleWidths, cycleWidths) ? current : { ready: true, eligible, cycleWidths });
     };
     measureFrame = requestAnimationFrame(measure);
     document.fonts?.ready?.then(() => { if (root) requestAnimationFrame(measure); });
@@ -107,43 +103,50 @@ export function ProjectsMarquee(props: { projects: Project[]; label: string }) {
 
   const staticMode = createMemo(() => !layout().ready || !layout().eligible || reduced());
 
-  createEffect(() => ({ staticMode: staticMode(), cycleWidths: layout().cycleWidths, visible: pageVisible(), paused: paused() }), state => {
-    if (!root || state.staticMode) {
-      for (const track of trackRefs) if (track) track.style.transform = '';
-      if (state.staticMode) return;
+  createEffect(() => ({ staticMode: staticMode(), layout: layout(), visible: pageVisible(), paused: paused() }), state => {
+    const count = state.layout.widths.length;
+    if (!root || state.staticMode || count === 0) {
+      for (const el of tileWrapRefs) if (el) el.style.transform = '';
+      positions.length = 0;
+      return;
     }
+    if (positions.length !== count) {
+      let cursor = 16;
+      for (let i = 0; i < count; i++) {
+        positions[i] = cursor;
+        cursor += (state.layout.widths[i] ?? 0) + (state.layout.gaps[i] ?? 0);
+      }
+    }
+    const applyPositions = () => {
+      const list = items();
+      for (let i = 0; i < count; i++) {
+        const el = tileWrapRefs[i];
+        if (!el) continue;
+        el.style.transform = `translate3d(${positions[i] ?? 0}px, ${list[i]?.yOffset ?? 0}px, 0)`;
+      }
+    };
+    applyPositions();
     if (!state.visible || state.paused) return;
+
     let inView = false;
     let raf = 0;
     let lastTime = 0;
-    for (let row = 0; row < lanes().length; row++) {
-      const cycleWidth = state.cycleWidths[row] ?? 0;
-      if (cycleWidth <= 0) continue;
-      const current = offsets[row];
-      offsets[row] = current == null || !Number.isFinite(current) ? (TUNING.phaseRatios[row] ?? 0) * cycleWidth : current % cycleWidth;
-    }
     const stopLoop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; lastTime = 0; };
     const tick = (now: number) => {
       if (!inView) { stopLoop(); return; }
       const dt = lastTime === 0 ? 0 : Math.min((now - lastTime) / 1000, TUNING.maxDt);
       lastTime = now;
       if (dt > 0) {
-        for (let row = 0; row < lanes().length; row++) {
-          const track = trackRefs[row];
-          const cycleWidth = state.cycleWidths[row] ?? 0;
-          if (!track || cycleWidth <= 0) continue;
-          const speed = TUNING.laneSpeeds[row] ?? 0;
-          const direction = TUNING.directions[row] ?? -1;
-          const offset = ((offsets[row] ?? 0) + speed * dt) % cycleWidth;
-          offsets[row] = offset;
-          const x = direction < 0 ? -offset : -cycleWidth + offset;
-          track.style.transform = `translate3d(${x}px, 0, 0)`;
+        const span = state.layout.totalSpan;
+        for (let i = 0; i < count; i++) {
+          let x = (positions[i] ?? 0) - TUNING.speed * dt;
+          const w = state.layout.widths[i] ?? 0;
+          if (x + w < -16) x += span;
+          positions[i] = x;
         }
+        applyPositions();
         if (popupMotion.active && !popupMotion.hovered && popup) {
-          const row = popupMotion.row;
-          const speed = TUNING.laneSpeeds[row] ?? 0;
-          const direction = TUNING.directions[row] ?? -1;
-          popupMotion.left += direction < 0 ? -speed * dt : speed * dt;
+          popupMotion.left -= TUNING.speed * dt;
           popup.style.transform = `translate3d(${popupMotion.left}px, ${popupMotion.top}px, 0)`;
         }
       }
@@ -155,8 +158,8 @@ export function ProjectsMarquee(props: { projects: Project[]; label: string }) {
     return () => { stopLoop(); intersectionObserver.disconnect(); };
   });
 
-  createEffect(() => ({ mounted: layout().ready, repeats: repeats(), reduced: reduced() }), () => {
-    if (!root || !popup || lanes().length === 0) return;
+  createEffect(() => ({ mounted: layout().ready, reduced: reduced() }), () => {
+    if (!root || !popup || items().length === 0) return;
     const popupEl = popup;
     const finePointerMq = window.matchMedia('(hover: hover) and (pointer: fine)');
     let finePointer = finePointerMq.matches;
@@ -201,7 +204,6 @@ export function ProjectsMarquee(props: { projects: Project[]; label: string }) {
       const below = rect.bottom;
       const top = above >= 8 ? above : below + popupHeight <= window.innerHeight - 8 ? below : Math.max(8, Math.min(above, window.innerHeight - popupHeight - 8));
       popupMotion.active = true;
-      popupMotion.row = Number(activeEl.dataset.row ?? 0);
       popupMotion.left = left;
       popupMotion.top = top;
       popupEl.style.transform = `translate3d(${left}px, ${top}px, 0)`;
@@ -256,7 +258,6 @@ export function ProjectsMarquee(props: { projects: Project[]; label: string }) {
     const onFocusIn = (event: FocusEvent) => {
       const target = event.target;
       if (!(target instanceof HTMLElement) || !target.hasAttribute('data-stream-tile')) return;
-      if (target.getAttribute('aria-hidden') === 'true') return;
       if (!finePointer) return;
       dismissedEl = null;
       showPopupFor(target);
@@ -348,23 +349,19 @@ export function ProjectsMarquee(props: { projects: Project[]; label: string }) {
   });
 
   if (props.projects.length === 0) return null;
-  return <div ref={root} class="projects-marquee" role="group" aria-label={props.label} data-ready={layout().ready ? '1' : '0'} data-eligible={layout().eligible ? '1' : '0'} data-mode={staticMode() ? 'static' : paused() ? 'paused' : 'motion'} onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} onFocusIn={() => setPaused(true)} onFocusOut={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }} style={{ '--stream-band-pad-y': `${TUNING.bandPadY}px`, '--stream-row-gap': `${TUNING.rowGap}px`, '--stream-hover-scale': TUNING.hoverScale }}>
+  return <div ref={root} class="projects-marquee" role="group" aria-label={props.label} data-ready={layout().ready ? '1' : '0'} data-eligible={layout().eligible ? '1' : '0'} data-mode={staticMode() ? 'static' : paused() ? 'paused' : 'motion'} onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} onFocusIn={() => setPaused(true)} onFocusOut={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }} style={{ '--stream-band-pad-y': `${TUNING.bandPadY}px`, '--stream-hover-scale': TUNING.hoverScale }}>
     <div class="projects-marquee-stage">
-      <For each={lanes()}>{(lane, row) => <div class="projects-marquee-lane" data-lane={row()}>
-        <div ref={el => { trackRefs[untrack(row)] = el; }} class="projects-marquee-track">
-          <For each={Array.from({ length: repeats()[row()] ?? 1 })}>{(_, copy) => <div class="projects-marquee-cycle" data-copy={copy()}>
-            <For each={lane}>{item => { const label = shortTitle(item.project.title); return <span class="projects-marquee-tile-wrap" data-stream-shell data-row={row()} data-copy={copy()} style={{ '--stream-gap-after': `${item.gapAfter}px`, '--stream-y-offset': `${item.yOffset}px` }}>
-              <a href={item.project.url} class="projects-marquee-tile" data-stream-tile data-project-url={item.project.url} data-row={row()} aria-label={item.project.title} tabindex={copy() === 0 ? undefined : -1} aria-hidden={copy() === 0 ? undefined : 'true'} target={item.project.url.startsWith('http') ? '_blank' : undefined} rel={item.project.url.startsWith('http') ? 'noopener noreferrer' : undefined}>
-                <span class="projects-marquee-icon" aria-hidden="true" data-letter={(label.charAt(0) || '?').toUpperCase()}>
-                  <img src={item.project.iconUrl} alt="" width="28" height="28" loading="lazy" decoding="async" onLoad={event => { event.currentTarget.classList.add('is-loaded'); event.currentTarget.parentElement?.removeAttribute('data-failed'); }} onError={event => { event.currentTarget.style.display = 'none'; event.currentTarget.parentElement?.setAttribute('data-failed', '1'); }} />
-                </span>
-                <span class="projects-marquee-title">{label}</span>
-                <span class="projects-marquee-arrow" aria-hidden="true">↗</span>
-              </a>
-            </span>; }}</For>
-          </div>}</For>
-        </div>
-      </div>}</For>
+      <div class="projects-marquee-lane" data-lane="0">
+        <For each={items()}>{(item, index) => { const label = shortTitle(item.project.title); return <span ref={el => { tileWrapRefs[untrack(index)] = el; }} class="projects-marquee-tile-wrap" data-stream-shell>
+          <a href={item.project.url} class="projects-marquee-tile" data-stream-tile data-project-url={item.project.url} aria-label={item.project.title} target={item.project.url.startsWith('http') ? '_blank' : undefined} rel={item.project.url.startsWith('http') ? 'noopener noreferrer' : undefined}>
+            <span class="projects-marquee-icon" aria-hidden="true" data-letter={(label.charAt(0) || '?').toUpperCase()}>
+              <img src={item.project.iconUrl} alt="" width="28" height="28" loading="lazy" decoding="async" onLoad={event => { event.currentTarget.classList.add('is-loaded'); event.currentTarget.parentElement?.removeAttribute('data-failed'); }} onError={event => { event.currentTarget.style.display = 'none'; event.currentTarget.parentElement?.setAttribute('data-failed', '1'); }} />
+            </span>
+            <span class="projects-marquee-title">{label}</span>
+            <span class="projects-marquee-arrow" aria-hidden="true">↗</span>
+          </a>
+        </span>; }}</For>
+      </div>
     </div>
     <Portal><div id={popupId} ref={popup} class="projects-marquee-popup" role="tooltip" aria-hidden="true">
       <span class="projects-marquee-popup-media" data-popup-media hidden><img data-popup-img alt="" width="640" height="336" decoding="async" /></span>
