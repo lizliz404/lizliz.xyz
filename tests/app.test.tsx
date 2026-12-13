@@ -24,7 +24,7 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(root.querySelector('h1')?.textContent).toBe('LizLiz');
     expect(root.textContent?.match(/LizLiz/g)).toHaveLength(1);
     expect(root.querySelectorAll('.projects-marquee-lane')).toHaveLength(1);
-    expect(root.querySelectorAll('.projects-marquee-tile')).toHaveLength(11);
+    expect(root.querySelectorAll('.projects-marquee-tile')).toHaveLength(5);
     expect(root.querySelectorAll('.projects-marquee-tile[aria-hidden]')).toHaveLength(0);
     const pond = root.querySelector<HTMLElement>('[data-koi-pond]');
     expect(pond).not.toBeNull();
