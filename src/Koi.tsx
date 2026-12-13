@@ -1,367 +1,212 @@
 import { createEffect, createSignal } from 'solid-js';
 import * as stylex from '@stylexjs/stylex';
 
-const SEGMENTS = 24;
+const NODES = 20;
+const TAU = Math.PI * 2;
 const MAX_DPR = 2;
-const INTERACTIVE_SELECTOR = 'a, button, input, textarea, select, label, summary, [role="button"], [data-stream-tile], .projects-marquee-popup';
+const GLYPHS = 't%SX8@#';
+const SUBSAMPLES = [0.25, 0.25, 0.75, 0.25, 0.25, 0.75, 0.75, 0.75];
+const INTERACTIVE = 'a, button, input, textarea, select, label, summary, [role="button"], [data-stream-tile], .projects-marquee-popup';
+const DIM_UNDER_CONTENT = 0.24;
+const DIM_UNDER_CONTENT_MOBILE = 0.34;
 
-type Pt = { x: number; y: number };
-type Patch = { t: number; rx: number; ry: number; side: number; color: string };
-type Fish = {
-  pts: Pt[];
-  waved: Pt[];
-  segLen: number;
-  maxRadius: number;
-  angle: number;
+type Rgb = [number, number, number];
+type Box = { left: number; top: number; right: number; bottom: number };
+type Variety = 'kohaku' | 'sanke' | 'tancho';
+type Patch = { s: number; v: number; rs: number; rv: number };
+type Markings = { red: Patch[]; black: Patch[] };
+type Ripple = { x: number; y: number; born: number; strength: number };
+type KoiState = {
+  id: number;
+  variety: Variety;
+  length: number;
+  nodes: Float32Array;
+  heading: number;
   speed: number;
-  baseSpeed: number;
-  tx: number;
-  ty: number;
   phase: number;
-  baseColor: string;
-  finColor: string;
-  dorsalColor: string;
-  patches: Patch[];
-  rippleClock: number;
+  turn: number;
+  wander: number;
+  curiosity: number;
+  depth: number;
+  depthTarget: number;
+  depthMax: number;
+  nextDive: number;
+  nextWake: number;
+  beat: number;
+  burstUntil: number;
+  nextBurst: number;
+  finPhase: number;
+  startle: number;
+  fleeX: number;
+  fleeY: number;
 };
-type Ripple = { x: number; y: number; r: number; maxR: number; alpha: number };
+
+// Strictly derived from docs/DESIGN.md palette: #1c1a16, #e8e4dd, #b2a99b, #3a3530, #efa478.
+const PALETTE = {
+  bg: [28, 26, 22] as Rgb,
+  white: [232, 228, 221] as Rgb,
+  accent: [239, 164, 120] as Rgb,
+  muted: [178, 169, 155] as Rgb,
+  border: [58, 53, 48] as Rgb,
+  eye: [28, 26, 22] as Rgb,
+  shadow: [18, 16, 13] as Rgb,
+  hi: [
+    [102, 74, 56],
+    [144, 102, 76],
+    [193, 134, 98],
+    [239, 164, 120],
+    [237, 186, 155],
+    [234, 206, 186],
+  ] as Rgb[],
+};
 
 const styles = stylex.create({
-  pond: {
-    position: 'fixed',
-    inset: 0,
-    width: '100vw',
-    height: '100vh',
-    pointerEvents: 'none',
-    zIndex: 0,
-    overflow: 'hidden',
-  },
-  canvas: {
-    display: 'block',
-    width: '100%',
-    height: '100%',
-  },
+  pond: { position: 'fixed', inset: 0, width: '100vw', height: '100vh', pointerEvents: 'none', zIndex: 0, overflow: 'hidden' },
+  canvas: { display: 'block', width: '100%', height: '100%' },
 });
 
-function wrapAngle(a: number): number {
-  while (a > Math.PI) a -= Math.PI * 2;
-  while (a < -Math.PI) a += Math.PI * 2;
-  return a;
+const clamp = (v: number, lo: number, hi: number) => (v < lo ? lo : v > hi ? hi : v);
+const rand = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
+const smoothstep = (e0: number, e1: number, x: number) => {
+  const t = clamp((x - e0) / (e1 - e0), 0, 1);
+  return t * t * (3 - 2 * t);
+};
+const angleDiff = (a: number, b: number) => {
+  let d = (b - a) % TAU;
+  if (d > Math.PI) d -= TAU;
+  if (d < -Math.PI) d += TAU;
+  return d;
+};
+function hash3(x: number, y: number, z: number) {
+  let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(z | 0, 1442695041);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+function valueNoise(x: number, y: number, seed: number) {
+  const xi = Math.floor(x);
+  const yi = Math.floor(y);
+  const u = smoothstep(0, 1, x - xi);
+  const v = smoothstep(0, 1, y - yi);
+  const a = hash3(xi, yi, seed);
+  const b = hash3(xi + 1, yi, seed);
+  const c = hash3(xi, yi + 1, seed);
+  const d = hash3(xi + 1, yi + 1, seed);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+const mix = (a: Rgb, b: Rgb, k: number): Rgb => [
+  (a[0] + (b[0] - a[0]) * k) | 0,
+  (a[1] + (b[1] - a[1]) * k) | 0,
+  (a[2] + (b[2] - a[2]) * k) | 0,
+];
+const shade = (c: Rgb, k: number): Rgb => [Math.min(255, c[0] * k) | 0, Math.min(255, c[1] * k) | 0, Math.min(255, c[2] * k) | 0];
+const packRgb = (c: Rgb) => (c[0] << 16) | (c[1] << 8) | c[2];
+function ramp(stops: Rgb[], t: number): Rgb {
+  const x = clamp(t, 0, 1) * (stops.length - 1);
+  const i = Math.min(stops.length - 2, Math.floor(x));
+  return mix(stops[i], stops[i + 1], x - i);
 }
 
-function bodyRadius(t: number, maxR: number): number {
-  if (t < 0.08) return maxR * (0.28 + 0.52 * Math.sin((t / 0.08) * (Math.PI / 2)));
-  if (t < 0.3) return maxR * (0.8 + 0.2 * Math.sin(((t - 0.08) / 0.22) * (Math.PI / 2)));
-  const u = (t - 0.3) / 0.7;
-  return maxR * Math.max(0.11, Math.pow(1 - u * 0.88, 1.35));
+function bodyHalfWidth(s: number) {
+  if (s < 0.12) return 0.11 * Math.pow(Math.sin(((s / 0.12) * Math.PI) / 2), 0.55);
+  if (s < 0.3) return 0.11 + 0.025 * smoothstep(0.12, 0.3, s);
+  return 0.033 + 0.102 * (1 - smoothstep(0.3, 0.74, s));
+}
+function inFin(s: number, a: number, rootS: number, angle: number, reach: number, width: number) {
+  const rootA = bodyHalfWidth(rootS) * 0.85;
+  const ca = Math.cos(angle);
+  const sa = Math.sin(angle);
+  const du = s - rootS;
+  const da = a - rootA;
+  const along = du * ca + da * sa - reach;
+  const perp = -du * sa + da * ca;
+  return (along / reach) ** 2 + (perp / width) ** 2 <= 1;
+}
+function classifyPoint(s: number, a: number, past: number, flare: number, ahead: number, lateral: number): { flag: number; across: number } {
+  if (ahead > 0) {
+    if (ahead < 0.048 && Math.abs(lateral - (0.045 + ahead * 0.7)) < 0.016) return { flag: 5, across: 1 };
+    return { flag: 0, across: 1 };
+  }
+  const w = bodyHalfWidth(s);
+  if (s <= 0.74 && a <= w) {
+    const across = a / w;
+    if (s > 0.055 && s < 0.1 && across > 0.5 && across < 0.85) return { flag: 3, across };
+    if (s > 0.28 && s < 0.6 && across < 0.14) return { flag: 4, across };
+    return { flag: 1, across };
+  }
+  if (s > 0.68 && past <= 0) {
+    const tw = (0.03 + 0.15 * Math.pow(smoothstep(0.7, 1, s), 0.8)) * flare;
+    if (a <= tw && s <= 0.86 + 0.14 * (a / tw)) return { flag: 2, across: 1 };
+  }
+  if (inFin(s, a, 0.19, 0.85 + 0.5 * (flare - 1), 0.066 * flare, 0.04) || inFin(s, a, 0.47, 0.75, 0.036, 0.018)) {
+    return { flag: 2, across: 1 };
+  }
+  return { flag: 0, across: 1 };
 }
 
-function makeFish(x: number, y: number, angle: number, length: number, maxRadius: number, baseSpeed: number, variant: 'kohaku' | 'amber'): Fish {
-  const segLen = length / (SEGMENTS - 1);
-  const pts: Pt[] = [];
-  const waved: Pt[] = [];
-  for (let i = 0; i < SEGMENTS; i++) {
-    const px = x - Math.cos(angle) * segLen * i;
-    const py = y - Math.sin(angle) * segLen * i;
-    pts.push({ x: px, y: py });
-    waved.push({ x: px, y: py });
+function makeMarkings(id: number, variety: Variety): Markings {
+  const r = (j: number) => hash3(id, j, 41);
+  if (variety === 'tancho') return { red: [{ s: 0.11, v: 0, rs: 0.05, rv: 0.055 }], black: [] };
+  const red: Patch[] = [];
+  if (r(0) < 0.75) red.push({ s: 0.1, v: (r(1) - 0.5) * 0.03, rs: 0.055 + r(2) * 0.03, rv: 0.11 });
+  const saddles = 2 + Math.floor(r(3) * 2);
+  for (let j = 0; j < saddles; j++) {
+    const span = 0.42 / saddles;
+    red.push({
+      s: 0.25 + span * (j + 0.5) + (r(10 + j) - 0.5) * span * 0.3,
+      v: (r(20 + j) - 0.5) * 0.05,
+      rs: span * (0.32 + r(30 + j) * 0.12),
+      rv: 0.09 + r(40 + j) * 0.05,
+    });
   }
-  const patches: Patch[] = variant === 'kohaku'
-    ? [
-        { t: 0.16, rx: length * 0.13, ry: maxRadius * 0.95, side: 0.12, color: '#cf5a32' },
-        { t: 0.44, rx: length * 0.15, ry: maxRadius * 0.88, side: -0.22, color: '#d9693d' },
-        { t: 0.71, rx: length * 0.1, ry: maxRadius * 0.62, side: 0.18, color: '#cf5a32' },
-      ]
-    : [
-        { t: 0.22, rx: length * 0.15, ry: maxRadius * 0.9, side: -0.15, color: '#d97a45' },
-        { t: 0.56, rx: length * 0.14, ry: maxRadius * 0.76, side: 0.2, color: '#e8ded2' },
-      ];
-  return {
-    pts,
-    waved,
-    segLen,
-    maxRadius,
-    angle,
-    speed: baseSpeed,
-    baseSpeed,
-    tx: x + Math.cos(angle) * 260,
-    ty: y + Math.sin(angle) * 260,
-    phase: variant === 'kohaku' ? 0 : 2.1,
-    baseColor: variant === 'kohaku' ? '#ebe4da' : '#efa478',
-    finColor: variant === 'kohaku' ? 'rgba(235, 228, 218, 0.34)' : 'rgba(239, 164, 120, 0.34)',
-    dorsalColor: variant === 'kohaku' ? 'rgba(239, 164, 120, 0.42)' : 'rgba(235, 228, 218, 0.38)',
-    patches,
-    rippleClock: 0,
-  };
+  const black: Patch[] = [];
+  if (variety === 'sanke') {
+    const spots = 4 + Math.floor(r(50) * 3);
+    for (let j = 0; j < spots; j++) {
+      black.push({ s: 0.24 + r(60 + j) * 0.44, v: (r(70 + j) - 0.5) * 0.16, rs: 0.022, rv: 0.026 });
+    }
+  }
+  return { red, black };
 }
 
-function pickTarget(w: number, h: number, current: Pt): Pt {
-  const padX = Math.min(110, w * 0.14);
-  const padY = Math.min(90, h * 0.14);
-  const spanX = Math.max(80, w - padX * 2);
-  const spanY = Math.max(80, h - padY * 2);
-  for (let attempt = 0; attempt < 6; attempt++) {
-    const tx = padX + Math.random() * spanX;
-    const ty = padY + Math.random() * spanY;
-    if (Math.hypot(tx - current.x, ty - current.y) > Math.min(w, h) * 0.32) return { x: tx, y: ty };
-  }
-  return { x: padX + Math.random() * spanX, y: padY + Math.random() * spanY };
+function lineGlyph(dx: number, dy: number) {
+  const d = Math.hypot(dx, dy) || 1;
+  if (Math.abs(dy) < 0.38 * d) return '-';
+  if (Math.abs(dx) < 0.38 * d) return '|';
+  return dx * dy > 0 ? '\\' : '/';
 }
 
-function stepFish(fish: Fish, other: Fish, dt: number, w: number, h: number, ripples: Ripple[], emitRipples: boolean) {
-  const head = fish.pts[0];
-  const distToTarget = Math.hypot(fish.tx - head.x, fish.ty - head.y);
-  if (distToTarget < 75 || fish.tx < 0 || fish.ty < 0 || fish.tx > w || fish.ty > h) {
-    const next = pickTarget(w, h, head);
-    fish.tx = next.x;
-    fish.ty = next.y;
+function mergeNearby(boxes: Box[]): Box[] {
+  const merged: Box[] = [];
+  for (const b of [...boxes].sort((p, q) => p.top - q.top)) {
+    const near = merged.find(m => b.top - m.bottom < 120 && b.left - m.right < 120 && m.left - b.right < 120);
+    if (!near) { merged.push({ ...b }); continue; }
+    near.left = Math.min(near.left, b.left);
+    near.right = Math.max(near.right, b.right);
+    near.bottom = Math.max(near.bottom, b.bottom);
   }
-
-  let desiredAngle = Math.atan2(fish.ty - head.y, fish.tx - head.x);
-  const margin = 80;
-  let avoidX = 0;
-  let avoidY = 0;
-  if (head.x < margin) avoidX += (margin - head.x) / margin;
-  if (head.x > w - margin) avoidX -= (head.x - (w - margin)) / margin;
-  if (head.y < margin) avoidY += (margin - head.y) / margin;
-  if (head.y > h - margin) avoidY -= (head.y - (h - margin)) / margin;
-
-  const sepDx = head.x - other.pts[0].x;
-  const sepDy = head.y - other.pts[0].y;
-  const sepDist = Math.hypot(sepDx, sepDy);
-  if (sepDist > 1 && sepDist < 120) {
-    const push = ((120 - sepDist) / 120) * 1.1;
-    avoidX += (sepDx / sepDist) * push;
-    avoidY += (sepDy / sepDist) * push;
-  }
-
-  if (avoidX !== 0 || avoidY !== 0) {
-    const goalX = Math.cos(desiredAngle) + avoidX * 2.2;
-    const goalY = Math.sin(desiredAngle) + avoidY * 2.2;
-    desiredAngle = Math.atan2(goalY, goalX);
-  }
-
-  const diff = wrapAngle(desiredAngle - fish.angle);
-  const turnStep = Math.max(-1.45 * dt, Math.min(1.45 * dt, diff * 1.9 * dt));
-  fish.angle = wrapAngle(fish.angle + turnStep);
-
-  const turnLoad = Math.min(1, Math.abs(diff));
-  const targetSpeed = fish.baseSpeed * (0.86 + 0.24 * (1 - turnLoad * 0.5));
-  fish.speed += (targetSpeed - fish.speed) * Math.min(1, dt * 2.5);
-  fish.phase += dt * (2.5 + fish.speed * 0.042);
-
-  head.x += Math.cos(fish.angle) * fish.speed * dt;
-  head.y += Math.sin(fish.angle) * fish.speed * dt;
-
-  for (let i = 1; i < SEGMENTS; i++) {
-    const prev = fish.pts[i - 1];
-    const curr = fish.pts[i];
-    const dx = curr.x - prev.x;
-    const dy = curr.y - prev.y;
-    const d = Math.hypot(dx, dy) || 0.0001;
-    curr.x = prev.x + (dx / d) * fish.segLen;
-    curr.y = prev.y + (dy / d) * fish.segLen;
-  }
-
-  fish.rippleClock += dt;
-  if (emitRipples && fish.rippleClock > 1.75) {
-    fish.rippleClock = 0;
-    const tail = fish.pts[SEGMENTS - 1];
-    ripples.push({ x: tail.x, y: tail.y, r: 4, maxR: 38, alpha: 0.14 });
-  }
-}
-
-function updateWavedSpine(fish: Fish) {
-  for (let i = 0; i < SEGMENTS; i++) {
-    const t = i / (SEGMENTS - 1);
-    const p = fish.pts[i];
-    const next = fish.pts[Math.min(SEGMENTS - 1, i + 1)];
-    const prev = fish.pts[Math.max(0, i - 1)];
-    const tx = i === SEGMENTS - 1 ? prev.x - p.x : p.x - next.x;
-    const ty = i === SEGMENTS - 1 ? prev.y - p.y : p.y - next.y;
-    const len = Math.hypot(tx, ty) || 1;
-    const nx = -ty / len;
-    const ny = tx / len;
-    const sway = Math.sin(fish.phase - t * 5.2) * (fish.maxRadius * 0.72) * Math.pow(t, 1.55);
-    fish.waved[i].x = p.x + nx * sway;
-    fish.waved[i].y = p.y + ny * sway;
-  }
-}
-
-function buildSilhouette(pts: Pt[], maxR: number, ox = 0, oy = 0): { left: Pt[]; right: Pt[] } {
-  const left: Pt[] = [];
-  const right: Pt[] = [];
-  for (let i = 0; i < SEGMENTS; i++) {
-    const t = i / (SEGMENTS - 1);
-    const r = bodyRadius(t, maxR);
-    const p = pts[i];
-    const prev = pts[Math.max(0, i - 1)];
-    const next = pts[Math.min(SEGMENTS - 1, i + 1)];
-    const tx = i === 0 ? p.x - next.x : i === SEGMENTS - 1 ? prev.x - p.x : prev.x - next.x;
-    const ty = i === 0 ? p.y - next.y : i === SEGMENTS - 1 ? prev.y - p.y : prev.y - next.y;
-    const len = Math.hypot(tx, ty) || 1;
-    const nx = -ty / len;
-    const ny = tx / len;
-    left.push({ x: p.x + ox + nx * r, y: p.y + oy + ny * r });
-    right.push({ x: p.x + ox - nx * r, y: p.y + oy - ny * r });
-  }
-  return { left, right };
-}
-
-function traceBodyPath(ctx: CanvasRenderingContext2D, left: Pt[], right: Pt[]) {
-  const ring = [...left, ...right.reverse()];
-  const count = ring.length;
-  const last = ring[count - 1];
-  const first = ring[0];
-  ctx.beginPath();
-  ctx.moveTo((last.x + first.x) / 2, (last.y + first.y) / 2);
-  for (let i = 0; i < count; i++) {
-    const curr = ring[i];
-    const next = ring[(i + 1) % count];
-    ctx.quadraticCurveTo(curr.x, curr.y, (curr.x + next.x) / 2, (curr.y + next.y) / 2);
-  }
-  ctx.closePath();
-}
-
-function drawPairedFin(ctx: CanvasRenderingContext2D, anchor: Pt, dirAngle: number, side: 1 | -1, len: number, width: number, sweep: number, color: string) {
-  ctx.save();
-  ctx.translate(anchor.x, anchor.y);
-  ctx.rotate(dirAngle + side * (0.95 + sweep));
-  ctx.beginPath();
-  ctx.moveTo(0, 0);
-  ctx.bezierCurveTo(len * 0.45, side * -width * 0.4, len * 0.95, side * -width * 0.15, len, side * width * 0.35);
-  ctx.bezierCurveTo(len * 0.65, side * width * 0.72, len * 0.2, side * width * 0.45, 0, 0);
-  ctx.closePath();
-  ctx.fillStyle = color;
-  ctx.fill();
-  ctx.restore();
-}
-
-function drawTailFin(ctx: CanvasRenderingContext2D, fish: Fish, color: string) {
-  const base = fish.waved[SEGMENTS - 1];
-  const prev = fish.waved[SEGMENTS - 3];
-  const backAngle = Math.atan2(base.y - prev.y, base.x - prev.x);
-  const fanLen = fish.maxRadius * 2.35;
-  const fanSpread = fish.maxRadius * 1.15;
-  const flutter = Math.sin(fish.phase - 5.4) * 0.18;
-
-  ctx.save();
-  ctx.translate(base.x, base.y);
-  ctx.rotate(backAngle + flutter);
-  ctx.beginPath();
-  ctx.moveTo(0, 0);
-  ctx.quadraticCurveTo(fanLen * 0.45, -fanSpread * 0.85, fanLen, -fanSpread);
-  ctx.quadraticCurveTo(fanLen * 0.68, 0, fanLen, fanSpread);
-  ctx.quadraticCurveTo(fanLen * 0.45, fanSpread * 0.85, 0, 0);
-  ctx.closePath();
-  ctx.fillStyle = color;
-  ctx.fill();
-  ctx.restore();
-}
-
-function drawFish(ctx: CanvasRenderingContext2D, fish: Fish, alpha: number) {
-  if (alpha <= 0.005) return;
-  updateWavedSpine(fish);
-
-  ctx.save();
-  ctx.globalAlpha = alpha * 0.5;
-
-  const shadow = buildSilhouette(fish.waved, fish.maxRadius * 0.96, 10, 14);
-  traceBodyPath(ctx, shadow.left, shadow.right);
-  ctx.fillStyle = 'rgba(8, 6, 4, 0.35)';
-  ctx.fill();
-
-  const pecIdx = Math.round(0.25 * (SEGMENTS - 1));
-  const pecDir = Math.atan2(fish.waved[pecIdx - 1].y - fish.waved[pecIdx + 1].y, fish.waved[pecIdx - 1].x - fish.waved[pecIdx + 1].x);
-  const pecSweep = Math.sin(fish.phase - 0.9) * 0.18;
-  const pecR = bodyRadius(0.25, fish.maxRadius) * 0.7;
-  drawPairedFin(ctx, { x: fish.waved[pecIdx].x - Math.sin(pecDir) * pecR, y: fish.waved[pecIdx].y + Math.cos(pecDir) * pecR }, pecDir, 1, fish.maxRadius * 1.75, fish.maxRadius * 0.82, pecSweep, fish.finColor);
-  drawPairedFin(ctx, { x: fish.waved[pecIdx].x + Math.sin(pecDir) * pecR, y: fish.waved[pecIdx].y - Math.cos(pecDir) * pecR }, pecDir, -1, fish.maxRadius * 1.75, fish.maxRadius * 0.82, pecSweep, fish.finColor);
-
-  const pelIdx = Math.round(0.52 * (SEGMENTS - 1));
-  const pelDir = Math.atan2(fish.waved[pelIdx - 1].y - fish.waved[pelIdx + 1].y, fish.waved[pelIdx - 1].x - fish.waved[pelIdx + 1].x);
-  const pelSweep = Math.sin(fish.phase - 2.1) * 0.14;
-  drawPairedFin(ctx, fish.waved[pelIdx], pelDir, 1, fish.maxRadius * 1.05, fish.maxRadius * 0.52, pelSweep, fish.finColor);
-  drawPairedFin(ctx, fish.waved[pelIdx], pelDir, -1, fish.maxRadius * 1.05, fish.maxRadius * 0.52, pelSweep, fish.finColor);
-
-  drawTailFin(ctx, fish, fish.finColor);
-
-  const body = buildSilhouette(fish.waved, fish.maxRadius);
-  traceBodyPath(ctx, body.left, body.right);
-  ctx.fillStyle = fish.baseColor;
-  ctx.fill();
-
-  ctx.save();
-  traceBodyPath(ctx, body.left, body.right);
-  ctx.clip();
-  for (const patch of fish.patches) {
-    const idx = Math.min(SEGMENTS - 2, Math.max(1, Math.round(patch.t * (SEGMENTS - 1))));
-    const p = fish.waved[idx];
-    const prev = fish.waved[idx - 1];
-    const next = fish.waved[idx + 1];
-    const ang = Math.atan2(prev.y - next.y, prev.x - next.x);
-    ctx.save();
-    ctx.translate(p.x - Math.sin(ang) * fish.maxRadius * patch.side, p.y + Math.cos(ang) * fish.maxRadius * patch.side);
-    ctx.rotate(ang);
-    ctx.beginPath();
-    ctx.ellipse(0, 0, patch.rx, patch.ry, 0, 0, Math.PI * 2);
-    ctx.fillStyle = patch.color;
-    ctx.fill();
-    ctx.restore();
-  }
-  ctx.restore();
-
-  ctx.beginPath();
-  const dStart = Math.round(0.32 * (SEGMENTS - 1));
-  const dEnd = Math.round(0.68 * (SEGMENTS - 1));
-  ctx.moveTo(fish.waved[dStart].x, fish.waved[dStart].y);
-  for (let i = dStart + 1; i <= dEnd; i++) ctx.lineTo(fish.waved[i].x, fish.waved[i].y);
-  ctx.strokeStyle = fish.dorsalColor;
-  ctx.lineWidth = Math.max(1.5, fish.maxRadius * 0.22);
-  ctx.lineCap = 'round';
-  ctx.stroke();
-
-  const eyeIdx = 2;
-  const ep = fish.waved[eyeIdx];
-  const eDir = Math.atan2(fish.waved[0].y - fish.waved[3].y, fish.waved[0].x - fish.waved[3].x);
-  const eyeOffset = bodyRadius(eyeIdx / (SEGMENTS - 1), fish.maxRadius) * 0.65;
-  ctx.fillStyle = 'rgba(22, 18, 15, 0.72)';
-  for (const side of [-1, 1]) {
-    ctx.beginPath();
-    ctx.arc(ep.x - Math.sin(eDir) * eyeOffset * side, ep.y + Math.cos(eDir) * eyeOffset * side, Math.max(1.4, fish.maxRadius * 0.13), 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  ctx.restore();
+  return merged;
 }
 
 export function Koi() {
   let canvas: HTMLCanvasElement | undefined;
   const [visible, setVisible] = createSignal(true);
-  let onToggleRender: ((next: boolean, x: number, y: number) => void) | undefined;
+  let onToggle: ((next: boolean, x: number, y: number) => void) | undefined;
 
   createEffect(() => true, () => {
     let hasDown = false;
     let downX = 0;
     let downY = 0;
-    const onPointerDown = (event: PointerEvent) => {
-      hasDown = true;
-      downX = event.clientX;
-      downY = event.clientY;
-    };
+    const onPointerDown = (event: PointerEvent) => { hasDown = true; downX = event.clientX; downY = event.clientY; };
     const onClick = (event: MouseEvent) => {
       const moved = hasDown && Math.hypot(event.clientX - downX, event.clientY - downY) > 6;
       hasDown = false;
       if (moved) return;
       const target = event.target instanceof Element ? event.target : null;
-      if (target?.closest(INTERACTIVE_SELECTOR)) return;
+      if (target?.closest(INTERACTIVE)) return;
       if (window.getSelection()?.toString().trim()) return;
       let next = true;
-      setVisible(current => {
-        next = !current;
-        return next;
-      });
-      onToggleRender?.(next, event.clientX, event.clientY);
+      setVisible(current => { next = !current; return next; });
+      onToggle?.(next, event.clientX, event.clientY);
     };
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
     window.addEventListener('click', onClick);
@@ -378,31 +223,515 @@ export function Koi() {
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let width = window.innerWidth || 1200;
     let height = window.innerHeight || 800;
+    let dpr = 1;
+    let cw = 10;
+    let ch = 12;
+    let cols = 0;
+    let rows = 0;
     let raf = 0;
     let last = 0;
+    let acc = 0;
+    let time = 0;
+    let frames = 0;
     let opacity = 1;
     let targetOpacity = 1;
+    let lastPointerTime = 0;
 
-    const fishes: [Fish, Fish] = [
-      makeFish(width * 0.68, height * 0.34, 2.55, 118, 15, 48, 'kohaku'),
-      makeFish(width * 0.26, height * 0.66, -0.45, 92, 11.5, 40, 'amber'),
-    ];
+    let cellDim = new Float32Array(0);
+    const touched: number[] = [];
+    let cellGlyph = new Uint16Array(0);
+    let cellColor = new Uint32Array(0);
+    let cellAlpha = new Float32Array(0);
+    let cellTile = new Uint32Array(0);
+    let cellTileAlpha = new Float32Array(0);
+    let cellAura = new Float32Array(0);
+    const spine = new Float32Array(NODES * 2);
+    const arc = new Float32Array(NODES);
+    let arcTotal = 1;
+    const styleCache = new Map<number, string>();
+    const markingCache = new Map<number, Markings>();
+    const pointer = { x: 0, y: 0, speed: 0, active: false };
+    let avoidBoxes: Box[] = [];
     const ripples: Ripple[] = [];
+    let kois: KoiState[] = [];
+
+    const rgbStyle = (rgb: number) => {
+      let val = styleCache.get(rgb);
+      if (!val) { val = `rgb(${rgb >>> 16},${(rgb >>> 8) & 255},${rgb & 255})`; styleCache.set(rgb, val); }
+      return val;
+    };
+
+    function seedKoi() {
+      const minSide = Math.min(width, height);
+      const baseLen = clamp(minSide * 0.44, 170, 320);
+      const count = width < 640 ? 2 : 3;
+      const varieties: Variety[] = ['kohaku', 'sanke', 'tancho'];
+      kois = Array.from({ length: count }, (_, i) => {
+        const length = baseLen * (i === count - 1 && count > 2 ? 0.68 : rand(0.84, 1.05));
+        const heading = rand(0, TAU);
+        const x = rand(width * 0.14, width * 0.86);
+        const y = rand(height * 0.16, height * 0.84);
+        const nodes = new Float32Array(NODES * 2);
+        const seg = length / (NODES - 1);
+        for (let n = 0; n < NODES; n++) {
+          nodes[n * 2] = x - Math.cos(heading) * seg * n;
+          nodes[n * 2 + 1] = y - Math.sin(heading) * seg * n;
+        }
+        return {
+          id: i + 1,
+          variety: varieties[i % varieties.length],
+          length,
+          nodes,
+          heading,
+          speed: 24,
+          phase: rand(0, TAU),
+          turn: 0,
+          wander: 0,
+          curiosity: rand(0.35, 0.9),
+          depth: i === count - 1 ? 0.68 : rand(0.75, 1),
+          depthTarget: rand(0.62, 1),
+          depthMax: i === count - 1 ? 0.8 : 1,
+          nextDive: rand(6, 16),
+          nextWake: rand(0, 2),
+          beat: 0.5,
+          burstUntil: 0,
+          nextBurst: rand(0, 2.5),
+          finPhase: rand(0, TAU),
+          startle: 0,
+          fleeX: 0,
+          fleeY: 0,
+        };
+      });
+    }
+
+    function measureContent() {
+      const measured = Array.from(document.querySelectorAll('[data-koi-avoid]'), el => el.getBoundingClientRect())
+        .filter(b => b.width > 0 && b.height > 0)
+        .map(b => ({ left: b.left, top: b.top, right: b.right, bottom: b.bottom }));
+      avoidBoxes = mergeNearby(measured);
+      cellDim.fill(1);
+      const dimFloor = width < 640 ? DIM_UNDER_CONTENT_MOBILE : DIM_UNDER_CONTENT;
+      const pad = width < 640 ? cw * 2.5 : cw * 5;
+      for (const b of avoidBoxes) {
+        const c0 = Math.max(0, Math.floor((b.left - pad) / cw));
+        const c1 = Math.min(cols - 1, Math.floor((b.right + pad) / cw));
+        const r0 = Math.max(0, Math.floor((b.top - pad) / ch));
+        const r1 = Math.min(rows - 1, Math.floor((b.bottom + pad) / ch));
+        for (let r = r0; r <= r1; r++) {
+          for (let c = c0; c <= c1; c++) {
+            const x = c * cw + cw / 2;
+            const y = r * ch + ch / 2;
+            const d = Math.hypot(Math.max(b.left - x, 0, x - b.right), Math.max(b.top - y, 0, y - b.bottom));
+            const idx = r * cols + c;
+            cellDim[idx] = Math.min(cellDim[idx], dimFloor + (1 - dimFloor) * smoothstep(0, pad, d));
+          }
+        }
+      }
+    }
+
+    function stepKoi(k: KoiState, dt: number) {
+      const L = k.length;
+      const nodes = k.nodes;
+      const hx = nodes[0];
+      const hy = nodes[1];
+      let dx = Math.cos(k.heading);
+      let dy = Math.sin(k.heading);
+
+      k.wander = clamp(k.wander + (Math.random() - 0.5) * dt * 2.2, -0.85, 0.85);
+      dx += Math.cos(k.heading + k.wander) * 0.55;
+      dy += Math.sin(k.heading + k.wander) * 0.55;
+
+      const pDist = Math.hypot(pointer.x - hx, pointer.y - hy);
+      if (pointer.active && pointer.speed > 1100 && pDist < L * 0.85) {
+        k.startle = 1;
+        k.fleeX = pointer.x;
+        k.fleeY = pointer.y;
+      }
+      k.startle = Math.max(0, k.startle - dt * 0.6);
+      const fleeing = k.startle > 0.3;
+
+      if (fleeing) {
+        const ox = hx - k.fleeX;
+        const oy = hy - k.fleeY;
+        const d = Math.hypot(ox, oy) || 1;
+        dx += (ox / d) * 4 * k.startle;
+        dy += (oy / d) * 4 * k.startle;
+      } else if (pointer.active && pDist < 280) {
+        const tx = pointer.x - hx;
+        const ty = pointer.y - hy;
+        const d = pDist || 1;
+        const w = k.curiosity * (1 - d / 280) * 1.8;
+        const near = clamp(d / (L * 0.65), 0, 1);
+        dx += ((tx / d) * near - (ty / d) * (1 - near)) * w;
+        dy += ((ty / d) * near + (tx / d) * (1 - near)) * w;
+      }
+
+      for (const other of kois) {
+        if (other === k) continue;
+        const oxh = other.nodes[0];
+        const oyh = other.nodes[1];
+        if (Math.abs(oxh - hx) > L * 2 || Math.abs(oyh - hy) > L * 2) continue;
+        for (let n = 0; n < NODES; n += 3) {
+          const ox = hx - other.nodes[n * 2];
+          const oy = hy - other.nodes[n * 2 + 1];
+          const d = Math.hypot(ox, oy);
+          const range = (L + other.length) * 0.28;
+          if (d < range && d > 1e-3) {
+            const w = (1 - d / range) * 2.2;
+            dx += (ox / d) * w;
+            dy += (oy / d) * w;
+          }
+        }
+      }
+
+      for (const b of avoidBoxes) {
+        const ox = hx - clamp(hx, b.left, b.right);
+        const oy = hy - clamp(hy, b.top, b.bottom);
+        const d = Math.hypot(ox, oy);
+        const margin = L * 0.32;
+        if (d < margin && d > 1e-3) {
+          const w = (1 - d / margin) * 1.1;
+          dx += (ox / d) * w;
+          dy += (oy / d) * w;
+        }
+      }
+
+      const over = Math.max(-hx, hx - width, -hy, hy - height);
+      if (over > -L * 0.2) {
+        const w = clamp((over + L * 0.2) / (L * 0.45), 0, 1) * 3.4;
+        const toX = width / 2 - hx;
+        const toY = height / 2 - hy;
+        const d = Math.hypot(toX, toY) || 1;
+        dx += (toX / d) * w;
+        dy += (toY / d) * w;
+      }
+
+      const desired = Math.atan2(dy, dx);
+      const agility = Math.min(fleeing ? 2.8 : 0.78, (k.speed / L) * 3.8);
+      const maxTurn = agility * dt;
+      const turned = clamp(angleDiff(k.heading, desired), -maxTurn, maxTurn);
+      k.heading += turned;
+      k.turn += (turned / dt - k.turn) * Math.min(1, dt * 3);
+
+      if (time > k.nextBurst && time > k.burstUntil) {
+        k.burstUntil = time + rand(0.7, 1.5);
+        k.nextBurst = k.burstUntil + rand(1.4, 3.8);
+      }
+      const bursting = fleeing || time < k.burstUntil;
+      k.beat += ((bursting ? 1 : 0) - k.beat) * Math.min(1, dt * 3);
+      if (k.beat > 0.6 && k.depth > 0.72 && time > k.nextWake) {
+        const tail = (NODES - 2) * 2;
+        ripples.push({ x: nodes[tail], y: nodes[tail + 1], born: time, strength: 0.2 + 0.12 * k.depth });
+        k.nextWake = time + rand(1.3, 2.4) / k.beat;
+      }
+
+      const cruise = 13 + L * 0.05;
+      const targetSpeed = fleeing ? cruise * 2.8 : bursting ? cruise * 1.35 : cruise * 0.48;
+      k.speed += (targetSpeed - k.speed) * Math.min(1, dt * (bursting ? 1.6 : 0.35));
+      k.phase += dt * (0.65 + k.beat * (2.2 + k.speed / 11));
+      k.finPhase += dt * 2.3;
+
+      if (time > k.nextDive) { k.depthTarget = rand(0.55, k.depthMax); k.nextDive = time + rand(8, 18); }
+      k.depth += (k.depthTarget - k.depth) * Math.min(1, dt * 0.18);
+
+      nodes[0] += Math.cos(k.heading) * k.speed * dt;
+      nodes[1] += Math.sin(k.heading) * k.speed * dt;
+      const seg = L / (NODES - 1);
+      let prevAngle = k.heading + Math.PI;
+      for (let n = 1; n < NODES; n++) {
+        const px = nodes[(n - 1) * 2];
+        const py = nodes[(n - 1) * 2 + 1];
+        let angle = Math.atan2(nodes[n * 2 + 1] - py, nodes[n * 2] - px);
+        angle = prevAngle + clamp(angleDiff(prevAngle, angle), -0.16, 0.16);
+        nodes[n * 2] = px + Math.cos(angle) * seg;
+        nodes[n * 2 + 1] = py + Math.sin(angle) * seg;
+        prevAngle = angle;
+      }
+    }
+
+    function stepWorld(dt: number) {
+      time += dt;
+      pointer.speed *= Math.exp(-dt * 8);
+      for (const k of kois) stepKoi(k, dt);
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        if (time - ripples[i].born >= 1.4 + ripples[i].strength * 1.1) ripples.splice(i, 1);
+      }
+    }
+
+    function sampleSpine(px: number, py: number, L: number, flareL: number, flareR: number, from = 0, to = NODES - 2) {
+      let best = Infinity;
+      let bestS = 0;
+      let bestSign = 1;
+      let past = 0;
+      let ahead = 0;
+      let lateral = 0;
+      let hitTx = 1;
+      let hitTy = 0;
+      let hitSeg = 0;
+      for (let n = from; n <= to; n++) {
+        const ax = spine[n * 2];
+        const ay = spine[n * 2 + 1];
+        const sx = spine[(n + 1) * 2] - ax;
+        const sy = spine[(n + 1) * 2 + 1] - ay;
+        const len2 = sx * sx + sy * sy || 1;
+        const raw = ((px - ax) * sx + (py - ay) * sy) / len2;
+        const u = clamp(raw, 0, 1);
+        const d2 = (px - ax - sx * u) ** 2 + (py - ay - sy * u) ** 2;
+        if (d2 < best) {
+          const len = Math.sqrt(len2);
+          best = d2;
+          bestS = (arc[n] + u * len) / arcTotal;
+          bestSign = sx * (py - ay) - sy * (px - ax) >= 0 ? 1 : -1;
+          past = n === NODES - 2 ? Math.max(0, raw - 1) * len : 0;
+          ahead = n === 0 ? Math.max(0, -raw) * len : 0;
+          lateral = Math.abs(sx * (py - ay) - sy * (px - ax)) / len;
+          hitTx = sx / len;
+          hitTy = sy / len;
+          hitSeg = n;
+        }
+      }
+      const dist = Math.sqrt(best);
+      const hit = classifyPoint(bestS, dist / L, past / L, bestSign > 0 ? flareL : flareR, ahead / L, lateral / L);
+      return { ...hit, s: bestS, v: dist * bestSign, dist, tx: hitTx, ty: hitTy, seg: hitSeg };
+    }
+
+    function markCell(idx: number) {
+      if (cellGlyph[idx] === 0 && cellTileAlpha[idx] === 0 && cellAura[idx] === 0) touched.push(idx);
+    }
+
+    function rasterizeKoi(k: KoiState) {
+      const L = k.length;
+      const nodes = k.nodes;
+      const swim = 0.2 + 1.05 * k.beat;
+      for (let n = 0; n < NODES; n++) {
+        const s = n / (NODES - 1);
+        const a = Math.max(0, n - 1);
+        const b = Math.min(NODES - 1, n + 1);
+        let tx = nodes[a * 2] - nodes[b * 2];
+        let ty = nodes[a * 2 + 1] - nodes[b * 2 + 1];
+        const tl = Math.hypot(tx, ty) || 1;
+        tx /= tl; ty /= tl;
+        const amp = L * 0.04 * (0.05 + 0.95 * Math.pow(s, 2.2)) * swim;
+        const off = amp * Math.sin(k.phase - s * 4.6);
+        spine[n * 2] = nodes[n * 2] - ty * off;
+        spine[n * 2 + 1] = nodes[n * 2 + 1] + tx * off;
+      }
+      arc[0] = 0;
+      for (let n = 1; n < NODES; n++) {
+        arc[n] = arc[n - 1] + Math.hypot(spine[n * 2] - spine[(n - 1) * 2], spine[n * 2 + 1] - spine[(n - 1) * 2 + 1]);
+      }
+      arcTotal = arc[NODES - 1] || 1;
+      const spread = 1 - 0.25 * k.beat;
+      const scull = 0.18 * (1 - k.beat) * Math.sin(k.finPhase);
+      const bank = clamp(k.turn * 0.6, -0.35, 0.35);
+      const flareL = spread + scull - bank;
+      const flareR = spread - scull + bank;
+
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (let n = 0; n < NODES; n++) {
+        minX = Math.min(minX, spine[n * 2]); maxX = Math.max(maxX, spine[n * 2]);
+        minY = Math.min(minY, spine[n * 2 + 1]); maxY = Math.max(maxY, spine[n * 2 + 1]);
+      }
+      // Strictly bounded local neighborhood around each fish (no full-screen grid).
+      const auraReach = cw * 4.5;
+      const reach = L * 0.25 + auraReach;
+      const c0 = Math.max(0, Math.floor((minX - reach) / cw));
+      const c1 = Math.min(cols - 1, Math.floor((maxX + reach) / cw));
+      const r0 = Math.max(0, Math.floor((minY - reach) / ch));
+      const r1 = Math.min(rows - 1, Math.floor((maxY + reach) / ch));
+      if (c0 > c1 || r0 > r1) return;
+
+      let markings = markingCache.get(k.id);
+      if (!markings) { markings = makeMarkings(k.id, k.variety); markingCache.set(k.id, markings); }
+      const diag = Math.hypot(cw, ch);
+      const dim = 0.84 * (0.45 + 0.55 * k.depth) * opacity;
+
+      for (let r = r0; r <= r1; r++) {
+        for (let c = c0; c <= c1; c++) {
+          const x = c * cw;
+          const y = r * ch;
+          const center = sampleSpine(x + cw / 2, y + ch / 2, L, flareL, flareR);
+          const idx = r * cols + c;
+
+          if (!center.flag && center.dist > L * 0.25 + diag) {
+            // Subtle local tile-grid aura only right around the fish silhouette.
+            const haloDist = center.dist - (L * 0.2 + diag * 0.5);
+            if (haloDist > 0 && haloDist < auraReach) {
+              const haloKey = hash3(c, r, Math.floor(time * 2.5) + k.id * 13);
+              if (haloKey < 0.22 * (1 - haloDist / auraReach)) {
+                markCell(idx);
+                cellAura[idx] = Math.max(cellAura[idx], (1 - haloDist / auraReach) * 0.28 * dim);
+              }
+            } else if (center.dist > L * 0.26 + auraReach + diag) {
+              c += Math.max(0, Math.floor((center.dist - L * 0.26 - auraReach - diag) / cw));
+            }
+            continue;
+          }
+
+          const from = Math.max(0, center.seg - 2);
+          const to = Math.min(NODES - 2, center.seg + 2);
+          let { flag, across, s, v, tx, ty } = center;
+          let hits = flag ? 1 : 0;
+          let gx = 0;
+          let gy = 0;
+          const deep = flag === 1 && s > 0.04 && s < 0.72 && bodyHalfWidth(s) * L - center.dist > diag * 0.35;
+          if (deep) hits = 5;
+          for (let q = 0; !deep && q < SUBSAMPLES.length; q += 2) {
+            const sub = sampleSpine(x + SUBSAMPLES[q] * cw, y + SUBSAMPLES[q + 1] * ch, L, flareL, flareR, from, to);
+            if (!sub.flag) continue;
+            gx += (SUBSAMPLES[q] - 0.5) * cw;
+            gy += (SUBSAMPLES[q + 1] - 0.5) * ch;
+            if (hits === 0) ({ flag, across, s, v, tx, ty } = sub);
+            hits++;
+          }
+          if (hits === 0) {
+            const haloDist = Math.max(0, center.dist - L * 0.16);
+            if (haloDist < auraReach && hash3(c, r, Math.floor(time * 2.5) + k.id * 13) < 0.24 * (1 - haloDist / auraReach)) {
+              markCell(idx);
+              cellAura[idx] = Math.max(cellAura[idx], (1 - haloDist / auraReach) * 0.28 * dim);
+            }
+            continue;
+          }
+
+          const coverage = hits / 5;
+          const side = v >= 0 ? 1 : -1;
+          const key = (hash3(Math.round(s * 90), Math.round(v / (cw * 0.8)), k.id) * 4294967295) >>> 0;
+          const solid = center.flag > 0 && coverage >= 0.6;
+          let glyph = ' ';
+          let rgb: Rgb = PALETTE.muted;
+          let alpha = dim;
+          let tile: Rgb | null = null;
+          let tileAlpha = 0;
+
+          if (flag === 5) {
+            glyph = lineGlyph(-tx - side * ty * 0.7, -ty + side * tx * 0.7);
+            rgb = shade(mix(PALETTE.bg, PALETTE.muted, 0.9), 0.72);
+          } else if (flag === 3 && solid) {
+            tile = mix(PALETTE.bg, PALETTE.eye, 0.9);
+            tileAlpha = dim;
+            glyph = 'o';
+            rgb = mix(PALETTE.bg, PALETTE.white, 0.88);
+          } else if (flag === 2) {
+            tile = mix(PALETTE.bg, PALETTE.muted, 0.48);
+            tileAlpha = dim * 0.42 * coverage;
+            if (key % 2 === 0) { glyph = '.'; alpha *= 0.52 * coverage; }
+          } else {
+            const vn = v / L;
+            let skin = PALETTE.white;
+            if (across <= 0.9 && s <= 0.74) {
+              const wobble = (valueNoise(s * 14 + k.id, vn * 30, k.id + 3) - 0.5) * 0.6;
+              if (markings.black.some(m => ((s - m.s) / m.rs) ** 2 + ((vn - m.v) / m.rv) ** 2 < 1 + wobble)) skin = PALETTE.border;
+              else if (markings.red.some(m => ((s - m.s) / m.rs) ** 2 + ((vn - m.v) / m.rv) ** 2 < 1 + wobble)) skin = PALETTE.accent;
+            }
+            const facing = side * (0.6 * ty - 0.8 * tx) * across;
+            const lum = clamp(0.24 + 0.48 * Math.sqrt(Math.max(0, 1 - across * across)) + 0.18 * facing, 0, 1);
+            if (skin === PALETTE.accent) {
+              const lean = (hash3(k.id, 5, 17) - 0.5) * 0.22;
+              const grain = (valueNoise(s * 9 + k.id, vn * 18, k.id + 21) - 0.5) * 0.2;
+              const sheen = Math.max(0, Math.sin(s * 11 - time * 1.7 + k.id) - 0.7) / 0.3;
+              tile = ramp(PALETTE.hi, 0.18 + 0.76 * lum + lean + grain + sheen * 0.3);
+            } else {
+              tile = mix(PALETTE.bg, skin, 0.64 + 0.32 * lum);
+            }
+            if (hits === 5) {
+              tileAlpha = dim;
+              const jitter = (key >>> 4) % 3;
+              glyph = GLYPHS[clamp(Math.round((1 - lum) * 4) + jitter, 0, GLYPHS.length - 1)];
+              rgb = shade(tile, 0.42);
+              if (skin === PALETTE.white) alpha *= 0.58;
+              const tick = Math.floor(time * 1.4 + (key % 997) / 97);
+              if (hash3(key, tick, 7) < 0.03) tile = mix(tile, PALETTE.bg, 0.42);
+            } else {
+              tileAlpha = dim * coverage * 0.52;
+              if (Math.hypot(gx, gy) > cw * 0.2 && key % 3 === 0) {
+                glyph = '.';
+                rgb = shade(tile, 0.42);
+              }
+            }
+          }
+          if (glyph === ' ' && tileAlpha === 0) continue;
+          markCell(idx);
+          cellTile[idx] = tile ? packRgb(tile) : 0;
+          cellTileAlpha[idx] = tileAlpha;
+          cellGlyph[idx] = glyph.charCodeAt(0);
+          cellColor[idx] = packRgb(rgb);
+          cellAlpha[idx] = alpha;
+        }
+      }
+    }
 
     function renderFrame() {
-      if (!ctx) return;
-      ctx.clearRect(0, 0, width, height);
-      for (const ripple of ripples) {
-        ctx.beginPath();
-        ctx.arc(ripple.x, ripple.y, ripple.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(232, 228, 221, ${ripple.alpha.toFixed(3)})`;
-        ctx.lineWidth = 1;
-        ctx.stroke();
+      if (!ctx || cols === 0) return;
+      for (const idx of touched) {
+        cellGlyph[idx] = 0;
+        cellTileAlpha[idx] = 0;
+        cellAura[idx] = 0;
       }
+      touched.length = 0;
+
       if (opacity > 0.005) {
-        drawFish(ctx, fishes[1], opacity * 0.85);
-        drawFish(ctx, fishes[0], opacity);
+        for (const k of [...kois].sort((a, b) => a.depth - b.depth)) rasterizeKoi(k);
       }
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.font = `600 ${Math.round(ch * 0.72)}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const drawGlyph = (i: number, chStr: string, rgb: number, alpha: number) => {
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = rgbStyle(rgb);
+        ctx.fillText(chStr, (i % cols) * cw + cw / 2, ((i / cols) | 0) * ch + ch / 2);
+      };
+
+      const borderRgb = packRgb(PALETTE.border);
+      const waterRgb = packRgb(PALETTE.white);
+
+      for (const idx of touched) {
+        const x = (idx % cols) * cw;
+        const y = ((idx / cols) | 0) * ch;
+        const dimVal = cellDim[idx];
+        const code = cellGlyph[idx];
+        if (!code && cellAura[idx] > 0) {
+          ctx.globalAlpha = cellAura[idx] * dimVal;
+          ctx.fillStyle = rgbStyle(borderRgb);
+          ctx.fillRect(x + 1, y + 1, cw - 1, ch - 1);
+          continue;
+        }
+        if (cellTileAlpha[idx] > 0) {
+          ctx.globalAlpha = cellTileAlpha[idx] * dimVal;
+          ctx.fillStyle = rgbStyle(cellTile[idx]);
+          ctx.fillRect(x + 1, y + 1, cw - 1, ch - 1);
+        }
+        if (code && code !== 32) drawGlyph(idx, String.fromCharCode(code), cellColor[idx], cellAlpha[idx] * dimVal);
+      }
+
+      // Localized subtle ASCII ripples only at click/wake spots.
+      for (const rp of ripples) {
+        const age = time - rp.born;
+        const life = 1.4 + rp.strength * 1.1;
+        const fade = Math.pow(Math.max(0, 1 - age / life), 1.5) * rp.strength;
+        const radius = age * 46 * (0.7 + 0.4 * rp.strength);
+        if (radius < 2 || radius > 68) continue;
+        const c0 = Math.max(0, Math.floor((rp.x - radius - cw) / cw));
+        const c1 = Math.min(cols - 1, Math.floor((rp.x + radius + cw) / cw));
+        const r0 = Math.max(0, Math.floor((rp.y - radius - ch) / ch));
+        const r1 = Math.min(rows - 1, Math.floor((rp.y + radius + ch) / ch));
+        const a = fade * 0.42;
+        for (let r = r0; r <= r1; r++) {
+          for (let c = c0; c <= c1; c++) {
+            const idx = r * cols + c;
+            if (cellGlyph[idx]) continue;
+            const dx = c * cw + cw / 2 - rp.x;
+            const dy = r * ch + ch / 2 - rp.y;
+            if (Math.abs(Math.hypot(dx, dy) - radius) > cw * 0.55) continue;
+            drawGlyph(idx, lineGlyph(-dy, dx), waterRgb, a * cellDim[idx]);
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
     }
 
     function stop() {
@@ -414,25 +743,19 @@ export function Koi() {
     function tick(now: number) {
       raf = 0;
       if (document.hidden) return;
-      const dt = last === 0 ? 0.016 : Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+      const dt = Math.min(0.08, Math.max(0.001, (now - last) / 1000));
       last = now;
-
-      const fadeRate = targetOpacity > opacity ? 2.4 : 3.2;
-      opacity += (targetOpacity - opacity) * Math.min(1, dt * fadeRate);
+      opacity += (targetOpacity - opacity) * Math.min(1, dt * (targetOpacity > opacity ? 2.8 : 3.6));
       if (Math.abs(targetOpacity - opacity) < 0.004) opacity = targetOpacity;
 
-      if (!motionQuery.matches && opacity > 0.005) {
-        stepFish(fishes[0], fishes[1], dt, width, height, ripples, targetOpacity > 0.5);
-        stepFish(fishes[1], fishes[0], dt, width, height, ripples, false);
+      if (!motionQuery.matches) {
+        acc += dt;
+        let steps = 0;
+        const step = 1 / 60;
+        while (acc >= step && steps < 4) { stepWorld(step); acc -= step; steps++; }
+        if (steps === 4) acc = 0;
       }
-
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const ripple = ripples[i];
-        ripple.r += dt * 48;
-        ripple.alpha -= dt * 0.24;
-        if (ripple.alpha <= 0.005 || ripple.r >= ripple.maxR) ripples.splice(i, 1);
-      }
-
+      if (++frames % 30 === 0) measureContent();
       renderFrame();
       if (targetOpacity > 0 || opacity > 0.005 || ripples.length > 0) raf = requestAnimationFrame(tick);
     }
@@ -440,63 +763,81 @@ export function Koi() {
     function start() {
       if (document.hidden) return;
       if (motionQuery.matches) {
+        if (time < 3) for (let i = 0; i < 180; i++) stepWorld(1 / 60);
         opacity = targetOpacity;
+        measureContent();
         renderFrame();
         return;
       }
       if (!raf && (targetOpacity > 0 || opacity > 0.005 || ripples.length > 0)) {
-        last = 0;
+        last = performance.now();
         raf = requestAnimationFrame(tick);
       }
     }
 
     function resize() {
-      if (!canvas || !ctx) return;
+      if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
-      width = rect.width || window.innerWidth;
-      height = rect.height || window.innerHeight;
-      canvas.width = Math.max(1, Math.round(width * dpr));
-      canvas.height = Math.max(1, Math.round(height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      renderFrame();
+      if (rect.width < 1 || rect.height < 1) return;
+      dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+      width = rect.width;
+      height = rect.height;
+      cw = clamp(Math.round(width / 128), 8, 12);
+      ch = cw + 2;
+      cols = Math.ceil(width / cw);
+      rows = Math.ceil(height / ch);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      const n = cols * rows;
+      touched.length = 0;
+      cellGlyph = new Uint16Array(n);
+      cellColor = new Uint32Array(n);
+      cellAlpha = new Float32Array(n);
+      cellTile = new Uint32Array(n);
+      cellTileAlpha = new Float32Array(n);
+      cellAura = new Float32Array(n);
+      cellDim = new Float32Array(n).fill(1);
+      if (kois.length === 0) seedKoi();
+      measureContent();
+      if (motionQuery.matches) start(); else renderFrame();
     }
 
-    onToggleRender = (next, x, y) => {
+    const onPointerMove = (e: PointerEvent) => {
+      const elapsed = Math.max(1, e.timeStamp - lastPointerTime) / 1000;
+      const spd = Math.hypot(e.clientX - pointer.x, e.clientY - pointer.y) / elapsed;
+      pointer.speed += (Math.min(spd, 5000) - pointer.speed) * 0.5;
+      lastPointerTime = e.timeStamp;
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.active = e.pointerType !== 'touch';
+    };
+    const onPointerLeave = () => { pointer.active = false; pointer.speed = 0; };
+    onToggle = (next, x, y) => {
       targetOpacity = next ? 1 : 0;
-      ripples.push({ x, y, r: 5, maxR: 54, alpha: 0.24 });
-      if (motionQuery.matches) {
-        opacity = targetOpacity;
-        ripples.length = 0;
-        renderFrame();
-      } else {
-        start();
-      }
+      ripples.push({ x, y, born: time, strength: 0.48 });
+      if (motionQuery.matches) { opacity = targetOpacity; ripples.length = 0; renderFrame(); }
+      else start();
     };
-
     const onVisibility = () => { if (document.hidden) stop(); else start(); };
-    const onMotionChange = () => {
-      if (motionQuery.matches) {
-        stop();
-        opacity = targetOpacity;
-        ripples.length = 0;
-        renderFrame();
-      } else {
-        start();
-      }
-    };
+    const onMotionChange = () => { if (motionQuery.matches) { stop(); start(); } else start(); };
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.documentElement.addEventListener('pointerleave', onPointerLeave);
+    window.addEventListener('blur', onPointerLeave);
     document.addEventListener('visibilitychange', onVisibility);
     motionQuery.addEventListener('change', onMotionChange);
     resize();
     start();
 
     return () => {
-      onToggleRender = undefined;
+      onToggle = undefined;
       stop();
       resizeObserver.disconnect();
+      window.removeEventListener('pointermove', onPointerMove);
+      document.documentElement.removeEventListener('pointerleave', onPointerLeave);
+      window.removeEventListener('blur', onPointerLeave);
       document.removeEventListener('visibilitychange', onVisibility);
       motionQuery.removeEventListener('change', onMotionChange);
     };
