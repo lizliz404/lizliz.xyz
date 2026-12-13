@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile, access } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
 import { catalogSchema } from '../src/model';
@@ -22,4 +23,10 @@ for (const route of routes) {
   page.window.close();
 }
 await access('dist/agent-manifest.json'); await access('dist/404.html');
-console.info(JSON.stringify({ event: 'artifact-audit-passed', routes: routes.length, localAssetReferences: checkedReferences, errors: 0 }));
+const resumePdf = await readFile('dist/resume.pdf');
+const expectedResumeSha = (await readFile('dist/resume.pdf.sha256', 'utf8')).trim().split(/\s+/)[0];
+const actualResumeSha = createHash('sha256').update(resumePdf).digest('hex');
+if (!expectedResumeSha || actualResumeSha !== expectedResumeSha) {
+  throw new Error(`dist/resume.pdf sha256 mismatch: expected ${expectedResumeSha || '(empty)'}, got ${actualResumeSha}`);
+}
+console.info(JSON.stringify({ event: 'artifact-audit-passed', routes: routes.length, localAssetReferences: checkedReferences, resumeSha256: actualResumeSha.slice(0, 12), errors: 0 }));
