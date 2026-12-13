@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import fc from 'fast-check';
-import { catalogSchema, articleSchema, searchIndexSchema, parseRoute, search, filterArticles, exportContext } from '../src/model';
+import { catalogSchema, articleSchema, parseRoute, filterArticles, exportContext } from '../src/model';
 import data from '../src/generated/catalog.json';
 import { readFile, readdir } from 'node:fs/promises';
 
@@ -29,30 +29,21 @@ describe('real catalog contracts', () => {
   });
 });
 
-describe('bounded deterministic multilingual retrieval', () => {
-  it('finds Chinese body text and English project names with source links', async () => {
-    const docs = searchIndexSchema.parse(JSON.parse(await readFile('.site-public/search-index.json', 'utf8')));
-    expect(search(docs, 'Loop')[0]?.href).toBe('/articles/agent-loop/');
-    expect(search(docs, 'HoloPinch')[0]?.kind).toBe('project');
-    expect(search(docs, '制度').some(hit => hit.id === 'article:agent-loop')).toBe(true);
-    const skillHit = search(docs, '豆包').find(hit => hit.kind === 'skill');
-    expect(skillHit?.href).toBe('https://github.com/lizliz404/agent-skills/tree/main/skills/doubao-tts');
-    expect(search(docs, 'this_string_cannot_be_in_the_corpus_0x123456')).toEqual([]);
-    expect(search(docs, 'Ｌｏｏｐ')).toEqual(search(docs, 'loop'));
-  });
-  it('handles adversarial input without regex interpretation or unbounded results', () => {
-    fc.assert(fc.property(fc.string({ maxLength: 300 }), query => {
-      const docs = catalog.articles.map(article => ({ id: article.slug, kind: 'article' as const, title: article.title, description: article.description, text: '', tags: article.tags, href: `/articles/${article.slug}/` }));
-      const found = search(docs, query);
-      expect(found.length).toBeLessThanOrEqual(30); expect(search(docs, query)).toEqual(found);
-      expect(found.every(hit => ids.has(hit.id))).toBe(true);
-    }), { numRuns: 120 });
-  });
+describe('bounded deterministic article filtering', () => {
   it('composes category and text filters rather than silently broadening', () => {
     expect(filterArticles(catalog.articles, '', 'unknown-category')).toEqual([]);
     expect(filterArticles(catalog.articles, 'Loop', '').some(a => a.slug === 'agent-loop')).toBe(true);
     expect(filterArticles(catalog.articles, 'zzzzzzz', '')).toEqual([]);
     expect(filterArticles(catalog.articles, '', '技术').every(a => a.categories.includes('技术'))).toBe(true);
+    expect(filterArticles(catalog.articles, 'Ｌｏｏｐ', '')).toEqual(filterArticles(catalog.articles, 'loop', ''));
+  });
+  it('handles adversarial input without regex interpretation or unbounded results', () => {
+    fc.assert(fc.property(fc.string({ maxLength: 300 }), query => {
+      const found = filterArticles(catalog.articles, query, '');
+      expect(found.length).toBeLessThanOrEqual(catalog.articles.length);
+      expect(filterArticles(catalog.articles, query, '')).toEqual(found);
+      expect(found.every(article => ids.has(article.slug))).toBe(true);
+    }), { numRuns: 120 });
   });
   it('keeps exported context source-grounded', () => {
     const context = exportContext(catalog.articles.filter(a => a.slug === 'agent-loop'));

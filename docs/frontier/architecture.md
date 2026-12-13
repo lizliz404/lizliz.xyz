@@ -13,18 +13,17 @@ original Markdown / project-previews / skills / templates / translations / asset
      │ read-only (no network)
      ▼
 content compiler: Zod frontmatter → marked → HTML allowlist sanitizer
-     ├── typed catalog (metadata only)
+     ├── typed public catalog + slim client catalog (metadata only)
      ├── article JSON / raw Markdown / optimized picture sources
-     ├── separately loaded full-text search index
      ├── JSON Schemas / agent manifest / SHA-256 source provenance
      ▼
-Solid SSR at build time → 50 static HTML pages → Solid 2 hydration
+Solid SSR at build time → 49 static HTML pages → Solid 2 hydration
      │
-     ├── URL query filters / deterministic multilingual search
-     └── versioned browser-only reading workset ↔ JSON / cited Markdown exports
+     ├── URL query filters over article metadata
+     └── cited Markdown/context exports through the agent CLI
 ```
 
-Articles aren't bundled into initial JavaScript. Each reader HTML contains its own article; navigation is a **native document navigation**, with normal deep links, reloads, history and back/forward support. An honest MPA is lower risk than inventing a router layer for a content site. Metadata and the small app shell hydrate; body HTML isn't reparsed from Markdown on the client. A whole-site search index is fetched only on opening search and cached in memory for that document. It is not a neural embedding or an LLM pretending to answer.
+Article bodies aren't bundled into initial JavaScript. Each reader HTML contains its own article; navigation is a **native document navigation**, with normal deep links, reloads, history and back/forward support. An honest MPA is lower risk than inventing a router layer for a content site. Metadata and the small app shell hydrate; body HTML isn't reparsed from Markdown on the client. There is deliberately no site-wide search dialog or search index: the articles page filters metadata in place, and agents can use the read-only CLI/catalog contracts.
 
 ## Working frontier integrations
 
@@ -32,38 +31,32 @@ Articles aren't bundled into initial JavaScript. Each reader HTML contains its o
 |---|---|---|
 | Solid **2.0.3** + @solidjs/web **2.0.3** | Real DOM rendering, SSR, hydration, signals/memos and two-phase effects | Pin both runtimes; no Solid 1 compatibility assumption. Hydration DOM identity and interactive filter are tested against emitted production HTML. |
 | @solidjs/vite-plugin **3.0.1**, Vite **8.3.8** | Hydratable client + SSR compilation via `ssr: true`, without Start/provider hosting | Own tiny entry/prerender boundary; no provider tie-in. Preview honors `404.html`; bootstrap never hydrates home at a different requested URL. Don't accidentally turn hydration off in test mode. |
-| UI SDK Solid/Core **0.1.0-beta.16** | Real Button, modal global search, Accordion skill details; not Vercel AI SDK | Both versions pinned. Exclude core from optimizeDeps. Beta APIs may churn. Native top-layer/keyboard/focus correctness still needs actual browser tests. |
-| StyleX/runtime + unplugin **0.19.2** | Component designs compiled to emitted atomic CSS; `stylex.attrs` for Solid | Build + ESLint validate definitions; CSS extraction is real. Prose/reset are semantic global CSS, not a second utility framework. No unsupported border shorthands. Declare `ui-sdk` before authored layers: the SDK injects popup resets on first open, and must not override popup/backdrop geometry. |
-| Zod **Mini** on client | Validated article/index/workset boundaries, shared inferred domain types | Tree-shakeable validator, full Zod only in build/CLI. Own compiled catalog is validated too. No hand-rolled JSON shape guesses. |
-| Vitest + jsdom + fast-check | Actual SDK/DOM flows, production hydration, bounded property-based retrieval/workset tests | jsdom lacks layout/WAAPI. Zero-animation and matchMedia shims are explicit; these are **not** native browser animation/focus proofs. |
-| Agent-readable execution surface | Same retrieval/domain helpers drive CLI and UI. Read original Markdown, get cited context, structured search results, schemas and source hashes | No keys or autonomous tool execution; content is untrusted data. This supports real agent workflows without adding a deceptive chat UI. |
+| StyleX/runtime + unplugin **0.19.2** | Component designs compiled to emitted atomic CSS; `stylex.attrs` for Solid | Build + ESLint validate definitions; CSS extraction is real. Prose/reset are semantic global CSS, not a second utility framework. No unsupported border shorthands. |
+| Zod in build/CLI only | Validated frontmatter, catalog, article and CLI boundaries | Kept out of the browser dependency path; static trusted payload boundaries use shared TypeScript types. Own compiled catalog is validated too. No hand-rolled content shape guesses. |
+| Vitest + jsdom + fast-check | Real DOM flows, production hydration, bounded property-based article-filter tests | jsdom lacks layout/WAAPI. Zero-animation and matchMedia shims are explicit; these are **not** native browser animation/focus proofs. |
+| Agent-readable execution surface | Read original Markdown, get cited context, typed schemas and source hashes | No keys or autonomous tool execution; content is untrusted data. This supports real agent workflows without adding a deceptive chat UI. |
 
 ### What “AI-native” means here
 
-An agent can discover a typed catalog, retrieve with the **same deterministic rules** as the site's full-text search, fetch the complete primary text and source URL, and export context with citations. The author can save a local workset and export it without entrusting browsing history or prose to a model provider. `npm run check` is one executable feedback loop for content integrity, compilation, DOM behavior, hydration and output references, not a prose instruction to “test thoroughly.” Provenance hashes allow an agent to notice source drift.
+An agent can discover a typed catalog, filter article metadata with deterministic rules, fetch the complete primary text and source URL, and export context with citations. `npm run check` is one executable feedback loop for content integrity, compilation, DOM behavior, hydration and output references, not a prose instruction to “test thoroughly.” Provenance hashes allow an agent to notice source drift.
 
-It **does not mean** the site has an AI assistant, semantic understanding, MCP server, offline application shell, or background sync. JSON contracts are not mislabeled as MCP. Local-first state here means reading-workset persistence only; full offline reading and cross-device synchronization are not implemented.
+It **does not mean** the site has an AI assistant, semantic understanding, MCP server, offline application shell, or background sync. JSON contracts are not mislabeled as MCP. Full offline reading and cross-device synchronization are not implemented.
 
 ## Trust / content safety
 
 - Sanitize generated Markdown HTML with an allowlist. Script, iframe, inline handler and dangerous URL schemes are dropped. Images retain dimensions and sibling AVIF/WebP only if files actually exist.
-- Import only bounded version-1 reading lists; canonical slugs must exist in the published catalog. Failed persistence is visible and does not discard the in-memory list.
 - Export uses canonical source links. Downloaded Markdown/context is data, never a shell prompt or executable tool call.
-- Search normalizes Unicode and does no regex interpolation; tokens are ANDed. Sorting is deterministic. Empty/invalid filter states do not silently widen to all content.
+- Article filtering normalizes Unicode and does no regex interpolation; terms are ANDed. Sorting is deterministic. Empty/invalid filter states do not silently widen to all content.
 - Existing social/project URLs are preserved. No third-party analytics or remote model requests are added. Existing project preview images may make external image requests.
 
 ## Portability / rollback
 
-Static HTML/CSS/JS can run on any static host. No deployment file was introduced. The experiment has its own package-lock; the Next package/pnpm lock and production build scripts stay unchanged. Root TS/ESLint receive only package exclusion, not new application behavior. Replacing UI SDK later is localized to this app's component boundary; replacing the renderer would still be a real rewrite, not zero-cost portability.
+Static HTML/CSS/JS can run on any static host. No deployment file was introduced. The experiment has its own package-lock; the Next package/pnpm lock and production build scripts stay unchanged. Root TS/ESLint receive only package exclusion, not new application behavior. Replacing the renderer would still be a real rewrite, not zero-cost portability.
 
 Stop preview and return to the original worktree to revert the experiment. Before any public preview, inspect external Cloudflare Pages production/preview branch controls. Never infer safety merely because a branch is not named main.
 
 ## Primary integration sources (checked 2026-11-24, Asia/Shanghai)
 
-- https://ui-sdk.dev/docs/solid/installation
-- https://ui-sdk.dev/docs/solid
-- https://github.com/vercel-labs/ui
-- Installed SDK's canonical component docs: `node_modules/@ui-sdk/solid/docs/components/{dialog,accordion,button}.md`
 - https://github.com/solidjs/solid
 - https://www.npmjs.com/package/@solidjs/vite-plugin — manual-entry `ssr: true`, Solid 2 compiler/lifecycle notes
 - https://stylexjs.com/docs/learn/installation/

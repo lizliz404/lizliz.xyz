@@ -27,7 +27,7 @@ export function staticNotFound(): Plugin {
           } catch { /* Missing filesystem entry is an ordinary 404. */ }
         }
         if (found && !['/404/', '/404', '/404.html'].includes(pathname)) {
-          // Fetch fresh documents; older hashed assets remain available across builds.
+          // Fetch fresh documents; hashed assets belong to the current build only.
           if (documentFile) {
             try {
               const body = await readFile(documentFile);

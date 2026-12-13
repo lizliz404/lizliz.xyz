@@ -5,6 +5,7 @@ dist/
 .cache/
 coverage/
 src/generated/catalog.json
+src/generated/client-catalog.json
 *.tsbuildinfo
 .DS_Store
 *.pem

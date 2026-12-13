@@ -35,12 +35,12 @@ typography:
     fontWeight: 400
     lineHeight: 1.08
   body:
-    fontFamily: "Inter, system-ui, -apple-system, sans-serif"
+    fontFamily: "Lora, Noto Sans CJK SC, system-ui, sans-serif"
     fontSize: "1rem"
     lineHeight: 1.7
     fontWeight: 400
   ui:
-    fontFamily: "Inter, system-ui, -apple-system, sans-serif"
+    fontFamily: "Poppins, Noto Sans CJK SC, system-ui, sans-serif"
     fontSize: "0.875rem"
     lineHeight: 1.4
     fontWeight: 500
@@ -54,49 +54,45 @@ rounded:
   lg: "28px"
   pill: "999px"
 spacing:
-  container: "min(1120px, calc(100vw - 2rem))"
+  container: "min(760px, calc(100vw - 2rem))"
   sectionY: "clamp(4rem, 9vw, 7rem)"
   gap: "clamp(1rem, 2vw, 1.5rem)"
   cardPad: "1.25rem"
   heroPadY: "clamp(5rem, 12vw, 8rem)"
 layout:
-  maxWidth: "1120px"
-  grid: "12-column desktop, 4-column mobile"
+  maxWidth: "760px"
+  grid: "single-column editorial measure; breakout media may be modestly wider"
   hero:
-    align: centered
-    structure: "identity + one-sentence thesis + primary/secondary CTA"
+    align: left
+    structure: "one-sentence thesis + keycap-koi pond centerpiece"
   sections:
     order:
       - hero
+      - keycap-koi
       - selected-projects
       - writing-proof
-      - about-strip
-      - contact-cta
+      - contact-links
 components:
   nav:
-    behavior: "fixed or sticky, subtle blur, active-pill navigation"
+    behavior: "sticky, flat paper background, sparse text navigation"
     grammar: "short labels only"
   heroTitle:
-    treatment: "serif headline + compact kicker + one supporting line"
+    treatment: "large display headline; Chinese falls back to the restrained CJK sans because the Latin serif has no CJK glyphs"
   projectCard:
     surface: "soft border + paper fill + quiet shadow"
-    structure: "title + capability tag + 1-sentence problem + result link"
+    structure: "favicon + compact title + outbound affordance inside the two-row project river"
   topicCluster:
     surface: "inline pills or compact cards"
     rule: "group by capability/theme, not by chronology only"
   writingCard:
-    treatment: "serif title + muted excerpt + metadata row"
+    treatment: "clear sans title + muted excerpt + tabular date metadata"
   ctaBlock:
-    treatment: "centered, calm, one primary action"
-  systemPanel:
-    treatment: "small utility strip: theme / time / status / mode"
-    rule: "only if it reinforces identity; never for decoration alone"
+    treatment: "left-aligned, calm row of real contact links"
 motion:
-  philosophy: "micro-motion only"
+  philosophy: "micro-motion for UI; the koi pond and project river are the two deliberate signature loops and must pause offscreen / respect reduced motion"
   allowed:
     - "hover transition"
     - "subtle fade/slide"
-    - "theme swap"
     - "light progress or cursor feedback"
   avoid:
     - "heavy 3D"
@@ -106,7 +102,7 @@ motion:
 do:
   - "Prefer strong typography over extra decoration."
   - "Keep the homepage centered on one thesis."
-  - "Use warm paper + deep ink + one accent."
+  - "Use the dark warm paper palette plus one accent; do not add a light variant by default."
   - "Make projects explain what capability they prove."
   - "Use visual system language, but keep it lightweight."
   - "Let writing and projects do the credibility work."

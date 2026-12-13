@@ -3,54 +3,43 @@
   "node": "v26.13.0",
   "site": {
     "html": {
-      "bytes": 17910,
-      "gzipBytes": 4525
+      "bytes": 17602,
+      "gzipBytes": 5388
     },
     "declaredJs": {
-      "bytes": 385421,
-      "gzipBytes": 135231
+      "bytes": 142184,
+      "gzipBytes": 57822
     },
     "declaredCss": {
-      "bytes": 27398,
-      "gzipBytes": 7087
+      "bytes": 22969,
+      "gzipBytes": 6076
     },
     "jsFiles": [
       {
-        "file": "/assets/index-D79xAMSC.js",
-        "bytes": 385421,
-        "gzipBytes": 135231
+        "file": "/assets/index-BW8YmoZW.js",
+        "bytes": 142184,
+        "gzipBytes": 57822
       }
     ],
     "cssFiles": [
       {
-        "file": "/assets/index-B2QQQJHL.css",
-        "bytes": 27398,
-        "gzipBytes": 7087
+        "file": "/assets/index-DUsWZ4k0.css",
+        "bytes": 22969,
+        "gzipBytes": 6076
       }
     ]
   },
   "allJs": [
     {
-      "file": "announce-Bgi2X_K2.js",
-      "bytes": 724,
-      "gzipBytes": 453
-    },
-    {
-      "file": "index-D79xAMSC.js",
-      "bytes": 385421,
-      "gzipBytes": 135231
-    },
-    {
-      "file": "sheet-presentation-BoUbEpn8.js",
-      "bytes": 37249,
-      "gzipBytes": 13354
+      "file": "index-BW8YmoZW.js",
+      "bytes": 142184,
+      "gzipBytes": 57822
     }
   ],
   "retainedPreviousBuildJs": [],
   "excluded": [
     "Fonts",
     "Images",
-    "On-demand full-text index",
     "User-triggered dynamic chunks",
     "JS runtime/paint/interaction latency"
   ]

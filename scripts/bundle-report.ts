@@ -23,7 +23,7 @@ const artifact = {
   node: process.version, site: await report('dist'),
   allJs: emittedJs.filter(entry => currentJs.has(entry.file)),
   retainedPreviousBuildJs: emittedJs.filter(entry => !currentJs.has(entry.file)),
-  excluded: ['Fonts', 'Images', 'On-demand full-text index', 'User-triggered dynamic chunks', 'JS runtime/paint/interaction latency'],
+  excluded: ['Fonts', 'Images', 'User-triggered dynamic chunks', 'JS runtime/paint/interaction latency'],
 };
 await writeFile('docs/frontier/bundle-report.json', JSON.stringify(artifact, null, 2) + '\n');
 console.info(JSON.stringify(artifact, null, 2));

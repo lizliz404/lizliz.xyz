@@ -1,13 +1,13 @@
 import { createEffect, createMemo, createSignal, createUniqueId, For, untrack } from 'solid-js';
 import { Portal } from '@solidjs/web';
-import type { Catalog } from './model';
+import type { Catalog } from './model-core';
 
 type Project = Catalog['projects'][number];
 type LaneItem = { project: Project; gapAfter: number; yOffset: number };
 
 const TUNING = {
-  rows: 1,
-  directions: [-1],
+  rows: 2,
+  directions: [-1, 1],
   phaseRatios: [0.08, 0.43],
   laneSpeeds: [36, 36],
   maxDt: 0.05,
@@ -36,8 +36,7 @@ function shortTitle(title: string) {
 function buildLanes(projects: Project[]): LaneItem[][] {
   const lanes: LaneItem[][] = [];
   for (let row = 0; row < TUNING.rows; row++) {
-    const rowProjects = projects.filter((_, index) => index % TUNING.rows === row);
-    const pool = rowProjects.length > 0 ? rowProjects : projects;
+    const pool = projects.map((_, index) => projects[(index + row) % projects.length]).filter(Boolean);
     lanes.push(pool.map((project, index) => {
       const seed = `${project.url}|r${row}|i${index}`;
       return { project, gapAfter: TUNING.gapMin + hash01(`${seed}|gap`) * (TUNING.gapMax - TUNING.gapMin), yOffset: (hash01(`${seed}|y`) - 0.5) * TUNING.yJitter * 2 };
@@ -93,7 +92,7 @@ export function ProjectsMarquee(props: { projects: Project[]; label: string }) {
         return Math.round(width);
       });
       if (cycleWidths.some(width => width <= 0)) return;
-      const eligible = cycleWidths.every(cycleWidth => cycleWidth > maxTileWidth * 2 + TUNING.gapMax);
+      const eligible = cycleWidths.every(cycleWidth => cycleWidth > 0);
       const overscan = maxTileWidth + TUNING.gapMax;
       const nextRepeats = cycleWidths.map(cycleWidth => eligible ? Math.max(2, Math.ceil((viewportWidth + overscan) / cycleWidth) + 1) : 1);
       setRepeats(current => sameNumbers(current, nextRepeats) ? current : nextRepeats);

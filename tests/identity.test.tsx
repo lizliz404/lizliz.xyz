@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { render } from '@solidjs/web';
 import { Icon, type IconName } from '../src/Icon';
 
-const names = ['ArrowRight', 'Search', 'OpenInWindow', 'NavArrowDown', 'HalfMoon', 'SunLight', 'Translate', 'Plus', 'Minus', 'Xmark'] satisfies IconName[];
+const names = ['Github', 'X', 'RssFeed'] satisfies IconName[];
+const sources = { Github: 'github.svg', X: 'x.svg', RssFeed: 'rss-feed.svg' } as const;
 describe('restored typography and Iconoir identity', () => {
   it('renders canonical regular artwork, currentColor and 1.5 stroke without a React adapter', async () => {
     for (const name of names) {
@@ -11,7 +12,7 @@ describe('restored typography and Iconoir identity', () => {
       const dispose = render(() => <Icon name={name}/>, root);
       try {
         const svg = root.querySelector('svg');
-        const source = new DOMParser().parseFromString(await readFile(`assets/iconoir/${name}.svg`, 'utf8'), 'image/svg+xml').documentElement;
+        const source = new DOMParser().parseFromString(await readFile(`node_modules/iconoir/icons/regular/${sources[name]}`, 'utf8'), 'image/svg+xml').documentElement;
         expect(svg?.isEqualNode(source), name).toBe(true);
         expect(svg?.getAttribute('stroke-width')).toBe('1.5');
         expect(svg?.matches('[color=currentColor],[stroke=currentColor]') || Boolean(svg?.querySelector('[stroke=currentColor]'))).toBe(true);

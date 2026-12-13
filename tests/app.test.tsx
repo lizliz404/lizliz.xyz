@@ -19,22 +19,29 @@ function clickNamed(root: ParentNode, name: string) {
 }
 
 describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
-  it('renders clean home identity, drifting stream, and puts RSS inside Connect menu', async () => {
+  it('renders a focused home page with two project rows, writing proof, icons, and no site search', async () => {
     const root = await mount('/');
-    expect(root.querySelector('h1')?.textContent).toBe('LizLiz');
-    expect(root.querySelectorAll('.projects-marquee-lane').length).toBe(1);
-    expect(root.querySelectorAll('.projects-marquee-tile:not([aria-hidden])').length).toBe(4);
-    expect(root.querySelector('header nav a[href="https://brainrush.run/"]')).not.toBeNull();
-    expect(root.querySelector('main a[href="https://brainrush.run/"]')).toBeNull();
+    expect(root.querySelector('h1')?.textContent).toBe('写作，也做点小工具。');
+    expect(root.textContent?.match(/LizLiz/g)).toHaveLength(1);
+    expect(root.querySelectorAll('.projects-marquee-lane')).toHaveLength(2);
+    expect(root.querySelectorAll('.projects-marquee-lane[data-lane="0"] .projects-marquee-tile:not([aria-hidden])')).toHaveLength(4);
+    expect(root.querySelectorAll('.projects-marquee-lane[data-lane="1"] .projects-marquee-tile:not([aria-hidden])')).toHaveLength(4);
+    expect(root.querySelector('[data-keycap-koi], canvas')).not.toBeNull();
+    expect(root.querySelector('#writing')).not.toBeNull();
+    expect(root.querySelectorAll('#writing ul > li')).toHaveLength(4);
+    expect(root.querySelector('header nav a[href="https://brainrush.run/"]')).toBeNull();
+    const games = root.querySelector('main a[href="https://brainrush.run/"]');
+    expect(games?.textContent).toBe('brainrush.run');
+    expect(root.querySelector('main a[href="https://github.com/lizliz404"] svg')).not.toBeNull();
+    expect(root.querySelector('main a[href="https://x.com/lizliz404"] svg')).not.toBeNull();
+    expect(root.querySelector('main a[href="/rss.xml"] svg')).not.toBeNull();
+    expect(root.querySelector('button[aria-label*="搜索全站"]')).toBeNull();
+    expect(root.querySelector('[role=dialog]')).toBeNull();
+    expect(root.querySelector('header input')).toBeNull();
     expect(root.textContent).not.toContain('写东西，做点小工具');
     expect(root.textContent).not.toContain('在杭州');
     expect(root.textContent).not.toContain('HoloPinch');
-    expect(root.querySelector('header nav a[href="/#projects"]')).toBeNull();
-    expect(root.querySelector('#projects-heading')).toBeNull();
-    expect(root.querySelector('footer a[href*="rss.xml"]')).toBeNull();
     expect(root.textContent).not.toMatch(/已经上线|想通一件|Solid 2|StyleX|UI SDK/);
-    clickNamed(root, '联系'); await settle();
-    expect(document.querySelector('[role=menu] a[href="https://lizliz.xyz/rss.xml"]')).not.toBeNull();
   });
   it('filters real article metadata with flat category pills and updates shareable URL', async () => {
     const root = await mount('/articles/');
@@ -69,17 +76,18 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(localStorage.getItem('liz-frontier-language')).toBe('en');
     expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
   });
-  it('lists skills and templates on one page as names that open GitHub', async () => {
+  it('lists skills and templates as clean typography without per-item icons', async () => {
     const skillsRoot = await mount('/skills/');
     expect(skillsRoot.querySelector('[data-slot=accordion-trigger]')).toBeNull();
     expect(skillsRoot.querySelector('a[href="https://github.com/lizliz404/agent-skills/tree/main/skills/doubao-tts"]')).not.toBeNull();
     expect(skillsRoot.querySelector('a[href="https://github.com/lizliz404/design-templates/tree/main/templates/design"]')).not.toBeNull();
-    expect(skillsRoot.querySelectorAll('main ul > li > a').length).toBe(17);
+    expect(skillsRoot.querySelectorAll('main ul > li > a')).toHaveLength(17);
+    expect(skillsRoot.querySelectorAll('main ul > li > a svg')).toHaveLength(0);
     expect(skillsRoot.textContent).not.toContain('怎么用');
     expect(skillsRoot.textContent).not.toContain('把文章变成语音');
     dispose?.(); document.body.replaceChildren();
     const templatesRoot = await mount('/templates/');
-    expect(templatesRoot.querySelectorAll('main ul > li > a').length).toBe(17);
+    expect(templatesRoot.querySelectorAll('main ul > li > a')).toHaveLength(17);
   });
   it('renders full article and real TOC', async () => {
     const article = articleSchema.parse(JSON.parse(await readFile('.site-public/content/agent-loop.json', 'utf8')));
@@ -88,31 +96,6 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(root.querySelector('.prose')?.textContent?.length).toBeGreaterThan(1000);
     expect(root.querySelectorAll('nav[aria-label="文章目录"] a').length).toBeGreaterThan(2);
     expect(root.querySelectorAll('section a[href^="/articles/"]').length).toBeGreaterThan(0);
-  });
-  it('opens UI SDK search and retrieves real indexed body text', async () => {
-    const root = await mount('/');
-    clickNamed(root, '搜索全站'); await settle();
-    const dialog = document.querySelector('[role=dialog],dialog'); expect(dialog).not.toBeNull();
-    const input = dialog?.querySelector<HTMLInputElement>('input[type=search]'); expect(input).not.toBeNull();
-    if (!input) return; input.value = '制度'; input.dispatchEvent(new Event('input', { bubbles: true })); await settle();
-    expect(dialog?.textContent).toContain('Prompt 是一句话，Loop 是一个制度');
-    expect(dialog?.querySelector('a[href="/articles/agent-loop/"]')).not.toBeNull();
-    clickNamed(document, '关闭搜索'); await settle();
-  });
-  it('lets the SDK dismiss an outside pointer press, but not an inside-to-outside drag', async () => {
-    const root = await mount('/');
-    clickNamed(root, '搜索全站'); await settle();
-    const backdrop = document.querySelector('[data-slot="dialog-backdrop"]');
-    const input = document.querySelector('[role="dialog"] input');
-    if (!backdrop || !input) throw new Error('Missing real SDK dialog parts');
-    const pointer = (target: Element, type: string) => target.dispatchEvent(new MouseEvent(type, { bubbles: true, composed: true, button: 0, clientX: 5, clientY: 5 }));
-    pointer(input, 'pointerdown'); pointer(backdrop, 'pointerup'); await settle();
-    expect(document.querySelector('[role="dialog"]')).not.toBeNull();
-    pointer(backdrop, 'pointerdown'); pointer(backdrop, 'pointerup'); await settle();
-    expect(document.querySelector('[role="dialog"]')).toBeNull();
-    clickNamed(root, '搜索全站'); await settle();
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await settle();
-    expect(document.querySelector('[role="dialog"]')).toBeNull();
   });
   it('renders an honest missing-page state', async () => {
     const root = await mount('/missing-route'); expect(root.textContent).toContain('这页找不到。');

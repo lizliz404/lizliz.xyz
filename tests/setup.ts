@@ -4,7 +4,7 @@ Object.defineProperty(window, 'matchMedia', { writable: true, value: vi.fn(() =>
 // jsdom lacks layout. Native dialog top-layer/focus/scroll behavior is reserved for real browser QA.
 if (!window.ResizeObserver) window.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
 
-// No animation engine or layout scrolling in jsdom; exercise SDK presence cleanly.
+// No animation engine or layout scrolling in jsdom.
 if (!Element.prototype.getAnimations) Element.prototype.getAnimations = () => [];
 if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};
 

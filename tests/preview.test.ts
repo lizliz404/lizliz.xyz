@@ -30,10 +30,11 @@ describe('built static host behavior', () => {
     const missing = await fetch(origin + '/assets/not-present.js');
     expect(missing.status).toBe(404); expect(missing.headers.get('content-type')).not.toContain('text/html');
   });
-  it('puts SDK reset styles below app atomic layers even when SDK injects styles at open time', async () => {
+  it('does not expose deleted site-search artifacts or UI SDK layers', async () => {
+    const missingIndex = await fetch(origin + '/search-index.json');
+    expect(missingIndex.status).toBe(404);
     const files = (await readdir('dist/assets')).filter(file => file.endsWith('.css'));
     const css = (await Promise.all(files.map(file => readFile(`dist/assets/${file}`, 'utf8')))).join('\n');
-    expect(css.indexOf('@layer ui-sdk')).toBeGreaterThanOrEqual(0);
-    expect(css.indexOf('@layer ui-sdk')).toBeLessThan(css.indexOf('@layer priority1'));
+    expect(css).not.toContain('@layer ui-sdk');
   });
 });

@@ -6,8 +6,8 @@ import os from 'node:os';
 import { build, preview } from 'vite';
 import { prepareBuild } from '../scripts/build-assets';
 import { staticNotFound } from '../scripts/preview-fallback';
-describe('cached-document asset lifetime across actual Vite builds', () => {
-  it('retains earlier hashed CSS while replacing documents and avoids an HTML/MIME fallback', async () => {
+describe('current-build asset lifetime across actual Vite builds', () => {
+  it('removes earlier hashed CSS while replacing documents and avoids an HTML/MIME fallback', async () => {
     const root = await mkdtemp(path.join(os.tmpdir(), 'liz-asset-lifetime-'));
     try {
       const out = path.join(root, 'dist');
@@ -26,8 +26,7 @@ describe('cached-document asset lifetime across actual Vite builds', () => {
       try {
         const address = server.httpServer.address(); if (!address || typeof address === 'string') throw new Error('No TCP preview');
         const response = await fetch(`http://127.0.0.1:${address.port}${oldCss}`);
-        expect(response.status).toBe(200); expect(response.headers.get('content-type')).toContain('text/css');
-        expect(response.headers.get('cache-control')).toContain('immutable'); expect(await response.text()).toContain('red');
+        expect(response.status).toBe(404); expect(response.headers.get('content-type')).not.toContain('text/html');
         const current = await fetch(`http://127.0.0.1:${address.port}/`);
         expect(current.status).toBe(200); expect(current.headers.get('cache-control')).toBe('no-store');
         expect(await current.text()).not.toContain(oldCss);
