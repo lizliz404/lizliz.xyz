@@ -117,7 +117,7 @@ export function App(props: AppProps) {
   return <>
     <a class="skip" href="#main">{t()['a11y.skip_to_content']}</a>
     <header {...stylex.attrs(s.header)}>
-      <div {...stylex.attrs(s.shell, s.headerInner)} data-koi-avoid>
+      <div {...stylex.attrs(s.shell, s.headerInner)} data-koi-block>
         <Show when={isHome} fallback={<a href="/" {...stylex.attrs(s.brand)} aria-label="LizLiz — Home">LizLiz</a>}>
           <h1 {...stylex.attrs(s.brandHeading)}><a href="/" {...stylex.attrs(s.brand)}>LizLiz</a></h1>
         </Show>
@@ -131,7 +131,7 @@ export function App(props: AppProps) {
         </div>
       </div>
       <Show when={isHome}>
-        <div {...stylex.attrs(s.shell, s.connectRow)} data-koi-avoid>
+        <div {...stylex.attrs(s.shell, s.connectRow)} data-koi-block>
           <a href="https://github.com/lizliz404" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.connectLink)}><Icon name="Github" size="md"/><span>GitHub</span></a>
           <a href="https://x.com/lizliz404" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.connectLink)}><Icon name="X" size="md"/><span>X</span></a>
           <a href="https://okjk.co/znTaA1" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.connectLink)}><span>{say('即刻', 'Jike')}</span></a>
@@ -143,13 +143,13 @@ export function App(props: AppProps) {
       <Show when={isHome}>
         <div class="paper-grain" aria-hidden="true"/>
         <Koi/>
-        <section id="projects" aria-labelledby="projects-heading" {...stylex.attrs(s.streamSection)} data-koi-avoid>
+        <section id="projects" aria-labelledby="projects-heading" {...stylex.attrs(s.streamSection)} data-koi-river>
           <div {...stylex.attrs(s.sectionHeader)}>
             <h2 id="projects-heading" {...stylex.attrs(s.sectionTitle)}>{t()['section.projects']}</h2>
           </div>
           <ProjectsMarquee projects={catalog.projects} label={t()['section.projects']}/>
         </section>
-        <section id="writing" aria-labelledby="writing-heading" {...stylex.attrs(s.homeSection)} data-koi-avoid>
+        <section id="writing" aria-labelledby="writing-heading" {...stylex.attrs(s.homeSection)} data-koi-block>
           <div {...stylex.attrs(s.sectionHeader)}>
             <h2 id="writing-heading" {...stylex.attrs(s.sectionTitle)}>{t()['section.writing']}</h2>
             <a href="/articles/" {...stylex.attrs(s.sectionMore)}>{say('全部文章', 'All writing')}</a>
