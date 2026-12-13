@@ -125,7 +125,7 @@ export function App(props: AppProps) {
           <nav aria-label={t()['nav.primary']} {...stylex.attrs(s.nav)}>
             <a href="/articles/" {...stylex.attrs(s.navLink, active === 'articles' && s.navCurrent)} aria-current={active === 'articles' ? 'page' : undefined}>{t()['nav.writing']}</a>
             <a href="https://github.com/lizliz404/agent-skills" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.navLink)}>{t()['nav.skills']}</a>
-            <a href="https://brainrush.run/" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.navLink)}>{t()['nav.games']}</a>
+            <a href="https://brainrush.run/" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.navLink)}>brainrush.run</a>
           </nav>
           <button type="button" {...stylex.attrs(s.button, s.quiet)} onClick={changeLanguage} aria-label={isZh() ? 'Switch to English' : '切换中文'}><Icon name="Translate" size="lg"/></button>
         </div>
@@ -134,7 +134,7 @@ export function App(props: AppProps) {
         <div {...stylex.attrs(s.shell, s.connectRow)} data-koi-block>
           <a href="https://github.com/lizliz404" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.connectLink)}><Icon name="Github" size="md"/><span>GitHub</span></a>
           <a href="https://x.com/lizliz404" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.connectLink)}><Icon name="X" size="md"/><span>X</span></a>
-          <a href="https://okjk.co/znTaA1" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.connectLink)}><span>{say('即刻', 'Jike')}</span></a>
+          <a href="https://okjk.co/znTaA1" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.connectLink)}><img src="/assets/icons/social/jike-icon.jpg" alt="" width="16" height="16" {...stylex.attrs(s.socialIcon)}/><span>{say('即刻', 'Jike')}</span></a>
           <a href="/rss.xml" {...stylex.attrs(s.connectLink)}><Icon name="RssFeed" size="md"/><span>RSS</span></a>
         </div>
       </Show>

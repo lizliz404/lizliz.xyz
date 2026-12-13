@@ -14,6 +14,7 @@ export const s = stylex.create({
   quiet: { borderColor: 'transparent', paddingInline: 8, minHeight: 34, color: { default: 'var(--secondary)', ':hover': 'var(--ink)' } },
   connectRow: { display: 'flex', alignItems: 'center', gap: { default: 20, '@media (max-width: 600px)': 16 }, flexWrap: 'wrap', marginTop: 18 },
   connectLink: { display: 'inline-flex', alignItems: 'center', gap: 7, color: { default: 'var(--secondary)', ':hover': 'var(--accent)' }, fontFamily: 'var(--font-ui)', fontSize: 13, fontWeight: 500, lineHeight: 1.4, textDecoration: 'none', transitionProperty: 'color', transitionDuration: '140ms' },
+  socialIcon: { width: 16, height: 16, borderRadius: 4, objectFit: 'cover', display: 'block', flexShrink: 0 },
   main: { position: 'relative', zIndex: 1, minHeight: '76vh', paddingTop: { default: 52, '@media (max-width: 600px)': 36 }, paddingBottom: { default: 88, '@media (max-width: 600px)': 64 } },
   streamSection: { marginTop: 0 },
   homeSection: { marginTop: { default: 96, '@media (max-width: 600px)': 72 } },

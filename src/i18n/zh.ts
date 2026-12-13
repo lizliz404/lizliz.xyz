@@ -5,7 +5,6 @@ const zh: Translations = {
 
   "nav.writing": "写作",
   "nav.skills": "Skills",
-  "nav.games": "游戏",
 
   "section.projects": "项目",
   "section.writing": "写作",

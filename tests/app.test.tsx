@@ -24,7 +24,7 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(root.querySelector('h1')?.textContent).toBe('LizLiz');
     expect(root.textContent?.match(/LizLiz/g)).toHaveLength(1);
     expect(root.querySelectorAll('.projects-marquee-lane')).toHaveLength(1);
-    expect(root.querySelectorAll('.projects-marquee-tile')).toHaveLength(4);
+    expect(root.querySelectorAll('.projects-marquee-tile')).toHaveLength(11);
     expect(root.querySelectorAll('.projects-marquee-tile[aria-hidden]')).toHaveLength(0);
     const pond = root.querySelector<HTMLElement>('[data-koi-pond]');
     expect(pond).not.toBeNull();
@@ -40,11 +40,11 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(firstDate?.textContent).toMatch(/^\d{2}-\d{2}-\d{2}$/);
     expect(firstDate?.getAttribute('datetime')).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(root.querySelector('header nav a[href="https://github.com/lizliz404/agent-skills"]')).not.toBeNull();
-    expect(root.querySelector('header nav a[href="https://brainrush.run/"]')?.textContent).toBe('游戏');
+    expect(root.querySelector('header nav a[href="https://brainrush.run/"]')?.textContent).toBe('brainrush.run');
     expect(root.querySelector('header a[href="https://github.com/lizliz404"] svg')).not.toBeNull();
     expect(root.querySelector('header a[href="https://x.com/lizliz404"] svg')).not.toBeNull();
     expect(root.querySelector('header a[href="/rss.xml"] svg')).not.toBeNull();
-    expect(root.querySelector('header a[href="https://okjk.co/znTaA1"]')?.textContent).toBe('即刻');
+    expect(root.querySelector('header a[href="https://okjk.co/znTaA1"] img[src="/assets/icons/social/jike-icon.jpg"]')).not.toBeNull();
     expect(root.querySelector('header button[aria-label="Switch to English"] svg')).not.toBeNull();
     expect(root.querySelector('main a[href="https://brainrush.run/"]')).toBeNull();
     expect(root.querySelector('button[aria-label*="搜索全站"]')).toBeNull();

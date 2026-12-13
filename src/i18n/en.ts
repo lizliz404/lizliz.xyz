@@ -3,7 +3,6 @@ const en = {
 
   "nav.writing": "Writing",
   "nav.skills": "Skills",
-  "nav.games": "Games",
 
   "section.projects": "Projects",
   "section.writing": "Writing",

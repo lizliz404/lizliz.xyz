@@ -2,8 +2,8 @@
   {
     "kind": "site",
     "url": "https://brainrush.run/",
-    "title": "BrainRush Arcade · Five browser games by Liz",
-    "description": "Five free browser games by Liz: Afterbell, Rewire City, Brain Rush, Flappy FPV, and HoloPinch — puzzle, arcade, study, and browser AR.",
+    "title": "BrainRush Arcade · Seven browser games by Liz",
+    "description": "Seven free browser games by Liz: Flappy FPV, Afterbell, Rewire City, Brain Rush, HoloPinch, Trauma, and GRID-7.",
     "iconUrl": "https://brainrush.run/brain-rush-icon.svg",
     "ogImage": "https://brainrush.run/brain-rush-social.png"
   },
@@ -40,80 +40,59 @@
     "ogImage": "https://bitcoin-whitepaper.lizliz.xyz/assets/og-image.png"
   },
   {
-    "kind": "skill",
-    "url": "https://lizliz.xyz/skills#doubao-tts",
-    "title": "Doubao TTS Skill — 豆包语音 TTS / Podcast / ASR",
-    "description": "Turn articles into speech, dual-speaker podcasts, and ASR transcripts via Volcengine 豆包. For writing pipelines.",
-    "iconUrl": "https://lizliz.xyz/assets/icons/skills/doubao-tts.svg?v=2",
-    "ogImage": "https://lizliz.xyz/og/skills/doubao-tts.png"
+    "kind": "site",
+    "url": "https://acriva.lizliz.xyz/",
+    "title": "融销通 — 借得到 · 卖得出 · 问得着",
+    "description": "给土老板和合作社的经营台：农贷申请、货盘上架、专家问答——钱、货、技术同台办。",
+    "iconUrl": "https://acriva.lizliz.xyz/icon.svg",
+    "ogImage": "https://acriva.lizliz.xyz/og-image.png"
   },
   {
-    "kind": "skill",
-    "url": "https://lizliz.xyz/skills#geo-job-hunt",
-    "title": "Geo Job Hunt Skill — 地理围栏找工作",
-    "description": "Find Liepin jobs inside an Amap radius, reverse-check companies, watch new roles, batch-apply with rate limits.",
-    "iconUrl": "https://lizliz.xyz/assets/icons/skills/geo-job-hunt.svg?v=2",
-    "ogImage": "https://lizliz.xyz/og/skills/geo-job-hunt.png"
+    "kind": "site",
+    "url": "https://reddit-viral.lizliz.xyz/",
+    "title": "Reddit Viral — Market on Reddit without getting suspended",
+    "description": "Reddit marketing for founders: high-karma accounts, AI posts, safe pacing — without agency prices.",
+    "iconUrl": "https://reddit-viral.lizliz.xyz/favicon.svg?v=20260801b",
+    "ogImage": "https://reddit-viral.lizliz.xyz/og.png?v=20260801b"
   },
   {
-    "kind": "skill",
-    "url": "https://lizliz.xyz/skills#landing-page-replication-v5",
-    "title": "Landing Page Replication v5 — 高保真落地页复刻",
-    "description": "Copy a marketing landing page with measurable gates: capture, density, micro-parity, offline behavior probes.",
-    "iconUrl": "https://lizliz.xyz/assets/icons/skills/landing-page-replication-v5.svg?v=2",
-    "ogImage": "https://lizliz.xyz/og/skills/landing-page-replication-v5.png"
+    "kind": "site",
+    "url": "https://agent-crm.lizliz.xyz/",
+    "title": "Agent CRM — CRM that runs deals while you sleep",
+    "description": "Agents build pipeline, move deals, and grow accounts around the clock.",
+    "iconUrl": "https://agent-crm.lizliz.xyz/favicon.ico",
+    "ogImage": "https://agent-crm.lizliz.xyz/og-image.png"
   },
   {
-    "kind": "skill",
-    "url": "https://lizliz.xyz/skills#video-script-conversion",
-    "title": "Video Script Conversion Skill — 文章→口播脚本",
-    "description": "Turn articles into spoken short-video scripts: rebuild, refine, clean transcripts, audit for a human voice.",
-    "iconUrl": "https://lizliz.xyz/assets/icons/skills/video-script-conversion.svg?v=2",
-    "ogImage": "https://lizliz.xyz/og/skills/video-script-conversion.png"
+    "kind": "site",
+    "url": "https://carver.lizliz.xyz/",
+    "title": "Carver — Damage Becomes Infrastructure",
+    "description": "Browser puzzle: carve dirt into ice, turn void scars into braces, path to the goal. Free, no install.",
+    "iconUrl": "https://carver.lizliz.xyz/favicon.ico",
+    "ogImage": "https://carver.lizliz.xyz/og-image.png"
   },
   {
-    "kind": "skill",
-    "url": "https://lizliz.xyz/skills#design-md-visual-system",
-    "title": "DESIGN.md Visual System Skill — 实现级视觉系统 · tokens+prose",
-    "description": "Write Genre-A DESIGN.md for coding agents: YAML tokens, Signature Treatments, Do/Don't, CJK — lint with @google/design.md.",
-    "iconUrl": "https://lizliz.xyz/assets/icons/skills/design-md-visual-system.svg?v=2",
-    "ogImage": "https://lizliz.xyz/og/skills/design-md-visual-system.png"
+    "kind": "site",
+    "url": "https://vibe-gba.lizliz.xyz/",
+    "title": "vibe-gba — Scratch-built Rust GBA emulator",
+    "description": "Rust Game Boy Advance emulator with Emerald education mode. Bring your own legal ROM — none included.",
+    "iconUrl": "https://vibe-gba.lizliz.xyz/favicon.svg",
+    "ogImage": "https://vibe-gba.lizliz.xyz/og-image.png"
   },
   {
-    "kind": "skill",
-    "url": "https://lizliz.xyz/skills#webgl-threejs-background-animation",
-    "title": "WebGL Three.js Background Animation Skill — 融入页面的 3D 背景动画与游戏动效",
-    "description": "Three.js page backgrounds and game juice: batched draws, TUNING config, dissolve, parallax, zero GPU when off-screen.",
-    "iconUrl": "https://lizliz.xyz/assets/icons/skills/webgl-threejs-background-animation.svg?v=2",
-    "ogImage": "https://lizliz.xyz/og/skills/webgl-threejs-background-animation.png"
+    "kind": "site",
+    "url": "https://pausey.lizliz.xyz/",
+    "title": "Pausey — Pause and breathe",
+    "description": "A tiny pause-and-breathe tool for when you need thirty quiet seconds.",
+    "iconUrl": "https://pausey.lizliz.xyz/favicon.png",
+    "ogImage": "https://pausey.lizliz.xyz/og-image.png"
   },
   {
-    "kind": "skill",
-    "url": "https://lizliz.xyz/skills#interactive-projects-stream",
-    "title": "Interactive Projects Stream Skill — 连续可点内容流 / lane-track",
-    "description": "Continuous clickable content stream — lane-track transport, focus→static interaction mode, pause/resume, D/H/P popup. Zero new deps.",
-    "iconUrl": "https://lizliz.xyz/assets/icons/skills/interactive-projects-stream.svg?v=2"
-  },
-  {
-    "kind": "skill",
-    "url": "https://lizliz.xyz/skills#seo-master",
-    "title": "SEO Master Skill — 全站 SEO/GEO 审计与生成式引擎引用测量",
-    "description": "Full-site SEO/GEO audit plus generative-engine citation measurement — one workflow, evidence over vibes.",
-    "iconUrl": "https://lizliz.xyz/assets/icons/skills/seo-master.svg?v=2"
-  },
-  {
-    "kind": "skill",
-    "url": "https://lizliz.xyz/skills#github-telegram-feedback-pipeline",
-    "title": "GitHub Telegram Feedback Pipeline — CF Pages 反馈 → GitHub + Telegram",
-    "description": "Same-origin CF Pages feedback to GitHub Issues and/or Telegram — header chrome, dual-channel degrade, not a SaaS FAB.",
-    "iconUrl": "https://lizliz.xyz/assets/icons/skills/github-telegram-feedback-pipeline.svg?v=1"
-  },
-  {
-    "kind": "templates",
-    "url": "https://lizliz.xyz/templates",
-    "title": "Design Templates Pack — 设计模板资源包",
-    "description": "Reusable design systems, landing templates, UI micro-patterns, and craft checklists — DESIGN.md + HTML/CSS/TS sources. Unzip and reuse.",
-    "iconUrl": "https://lizliz.xyz/assets/icons/templates.svg",
-    "ogImage": "https://lizliz.xyz/og/templates.png"
+    "kind": "site",
+    "url": "https://lizliz.xyz/adventurex-2026/",
+    "title": "AdventureX 2026 志愿者频道 — 数据侧写",
+    "description": "106 位志愿者、4779 条消息、23 天：一个群聊如何临时撑起整场活动。中英双语数据叙事。",
+    "iconUrl": "https://lizliz.xyz/favicon.svg",
+    "ogImage": "https://lizliz.xyz/adventurex-2026/og.png"
   }
 ]
