@@ -4,7 +4,7 @@ import { JSDOM } from 'jsdom';
 import { catalogSchema } from '../src/model';
 
 const catalog = catalogSchema.parse(JSON.parse(await readFile('.site-public/catalog.json', 'utf8')));
-const routes = ['', 'articles', '404', ...catalog.articles.map(article => `articles/${article.slug}`)];
+const routes = ['', 'articles', 'pausey', '404', ...catalog.articles.map(article => `articles/${article.slug}`)];
 let checkedReferences = 0;
 for (const route of routes) {
   const html = await readFile(`dist/${route ? `${route}/` : ''}index.html`, 'utf8');

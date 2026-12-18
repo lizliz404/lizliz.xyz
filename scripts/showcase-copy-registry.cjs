@@ -75,11 +75,6 @@ const COPY = {
     description:
       "《Bitcoin: A Peer-to-Peer Electronic Cash System》中文译本：结构、图示、公式、参考文献完整保留。",
   },
-  "https://pausey.lizliz.xyz/": {
-    title: "Pausey — Pause and breathe",
-    description:
-      "A tiny pause-and-breathe tool for when you need thirty quiet seconds.",
-  },
   "https://lizliz.xyz/adventurex-2026/": {
     title: "AdventureX 2026 志愿者频道 — 数据侧写",
     description:

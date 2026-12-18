@@ -39,6 +39,8 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     const firstDate = root.querySelector('#writing ul > li time');
     expect(firstDate?.textContent).toMatch(/^\d{2}-\d{2}-\d{2}$/);
     expect(firstDate?.getAttribute('datetime')).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(root.querySelector('#projects a[href="/pausey/"]')?.textContent).toContain('Pausey');
+    expect(root.querySelectorAll('.projects-marquee-tile[href="/pausey/"]')).toHaveLength(0);
     expect(root.querySelector('header nav a[href="https://github.com/lizliz404/agent-skills"]')).not.toBeNull();
     expect(root.querySelector('header nav a[href="https://brainrush.run/"]')?.textContent).toBe('brainrush.run');
     expect(root.querySelector('header a[href="https://github.com/lizliz404"] svg')).not.toBeNull();
@@ -95,6 +97,13 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     dispose?.(); document.body.replaceChildren();
     const templatesRoot = await mount('/templates/');
     expect(templatesRoot.textContent).toContain('这页找不到。');
+  });
+  it('renders the plain /pausey plugin page with GitHub source and beta status', async () => {
+    const root = await mount('/pausey/');
+    expect(root.querySelector('h1')?.textContent).toBe('Pausey');
+    expect(root.querySelector('a[href="https://github.com/lizliz404/omarchy-pausey"]')).not.toBeNull();
+    expect(root.textContent).toContain('omarchy plugin add');
+    expect(root.textContent).toContain('还没有上架插件市场');
   });
   it('renders full article and real TOC', async () => {
     const article = articleSchema.parse(JSON.parse(await readFile('.site-public/content/agent-loop.json', 'utf8')));

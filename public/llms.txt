@@ -9,6 +9,7 @@
 - [Skills](https://github.com/lizliz404/agent-skills): agent skills repository on GitHub
 - [Agent brief](https://lizliz.xyz/agents.md): short site map for agents (not a coding rulebook)
 - [AdventureX 2026](https://lizliz.xyz/adventurex-2026/): volunteer-channel data portrait
+- [Pausey](https://lizliz.xyz/pausey/): break reminder plugin for Omarchy (beta, source on GitHub)
 - [RSS](https://lizliz.xyz/rss.xml)
 - [Sitemap](https://lizliz.xyz/sitemap.xml)
 

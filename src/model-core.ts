@@ -34,7 +34,7 @@ export interface ClientCatalog {
 }
 
 export type Language = 'zh' | 'en';
-export type View = 'home' | 'articles' | 'missing';
+export type View = 'home' | 'articles' | 'pausey' | 'missing';
 export type Route = { kind: 'page'; view: View } | { kind: 'article'; slug: string };
 
 export function parseRoute(path: string): Route {
@@ -43,7 +43,7 @@ export function parseRoute(path: string): Route {
     return { kind: 'article', slug: segments[1] ?? '' };
   }
   const first = segments[0] ?? '';
-  const view = first === '' ? 'home' : first === 'articles' ? 'articles' : 'missing';
+  const view = first === '' ? 'home' : first === 'articles' ? 'articles' : first === 'pausey' ? 'pausey' : 'missing';
   return { kind: 'page', view: segments.length > 1 ? 'missing' : view };
 }
 

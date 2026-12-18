@@ -26,7 +26,7 @@ describe('built static host behavior', () => {
     expect(head.status).toBe(404); expect(await head.text()).toBe('');
   });
   it('keeps existing documents and assets available, and missing JS non-HTML', async () => {
-    for (const route of ['/', '/articles/agent-loop/', '/catalog.json']) expect((await fetch(origin + route)).status, route).toBe(200);
+    for (const route of ['/', '/articles/agent-loop/', '/pausey/', '/catalog.json']) expect((await fetch(origin + route)).status, route).toBe(200);
     expect((await fetch(origin + '/skills/')).status).toBe(404);
     const missing = await fetch(origin + '/assets/not-present.js');
     expect(missing.status).toBe(404); expect(missing.headers.get('content-type')).not.toContain('text/html');

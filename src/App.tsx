@@ -148,6 +148,7 @@ export function App(props: AppProps) {
             <h2 id="projects-heading" {...stylex.attrs(s.sectionTitle)}>{t()['section.projects']}</h2>
           </div>
           <ProjectsMarquee projects={catalog.projects} label={t()['section.projects']}/>
+          <p {...stylex.attrs(s.projectsNote)}><a href="/pausey/">{t()['projects.pausey']}</a></p>
         </section>
         <section id="writing" aria-labelledby="writing-heading" {...stylex.attrs(s.homeSection)} data-koi-block>
           <div {...stylex.attrs(s.sectionHeader)}>
@@ -165,6 +166,19 @@ export function App(props: AppProps) {
         <Show when={filtered().length} fallback={<div {...stylex.attrs(s.empty)}><h2 {...stylex.attrs(s.heading)}>{say('没有匹配的文章', 'No matching articles')}</h2><p {...stylex.attrs(s.description)}>{say('试着换个词，或清除筛选。', 'Try another word or clear your filters.')}</p></div>}>
           <ArticleRows articles={filtered()}/>
         </Show>
+      </Show>
+
+      <Show when={route.kind === 'page' && route.view === 'pausey'}>
+        <div {...stylex.attrs(s.reader)}>
+          <PageHeading title="Pausey" description={t()['pausey.lede']}/>
+          <div class="prose">
+            <p>{t()['pausey.status']}</p>
+            <p>{t()['pausey.install']}</p>
+            <pre><code>omarchy plugin add https://github.com/lizliz404/omarchy-pausey --enable</code></pre>
+            <p><a href="https://github.com/lizliz404/omarchy-pausey" target="_blank" rel="noopener noreferrer">{t()['pausey.github']}</a></p>
+            <p><a href="/">{t()['pausey.back']}</a></p>
+          </div>
+        </div>
       </Show>
 
       <Show when={props.article}>{article => (

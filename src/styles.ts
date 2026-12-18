@@ -21,6 +21,7 @@ export const s = stylex.create({
   sectionHeader: { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 18, marginBottom: 16 },
   sectionTitle: { fontFamily: 'var(--font-ui)', fontSize: 16, color: 'var(--ink)', fontWeight: 600, lineHeight: 1.4, margin: 0 },
   sectionMore: { fontFamily: 'var(--font-ui)', fontSize: 13, color: 'var(--secondary)', textDecoration: 'none' },
+  projectsNote: { fontFamily: 'var(--font-ui)', fontSize: 13, color: 'var(--secondary)', lineHeight: 1.7, marginTop: 14, marginBottom: 0 },
   heading: { fontFamily: 'var(--font-ui)', fontSize: { default: 20, '@media (max-width: 600px)': 18 }, color: 'var(--ink)', fontWeight: 600, lineHeight: 1.4, margin: 0 },
   small: { fontSize: 13, color: 'var(--secondary)', lineHeight: 1.7 },
   description: { fontSize: 14, color: 'var(--secondary)', lineHeight: 1.75, marginTop: 8, marginBottom: 0, maxWidth: 570 },

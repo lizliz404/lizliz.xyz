@@ -25,6 +25,7 @@ describe('real catalog contracts', () => {
     expect(parseRoute('/articles/agent-loop/')).toEqual({ kind: 'article', slug: 'agent-loop' });
     expect(parseRoute('/skills')).toEqual({ kind: 'page', view: 'missing' });
     expect(parseRoute('/templates')).toEqual({ kind: 'page', view: 'missing' });
+    expect(parseRoute('/pausey/')).toEqual({ kind: 'page', view: 'pausey' });
     expect(parseRoute('/articles/../../foo')).toEqual({ kind: 'page', view: 'missing' });
   });
 });

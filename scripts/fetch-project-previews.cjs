@@ -267,10 +267,6 @@ async function main() {
       iconUrl: "https://pep-words.lizliz.xyz/pep-words-logo.svg",
       ogImage: "https://pep-words.lizliz.xyz/pep-words-screenshot.png",
     },
-    "https://pausey.lizliz.xyz/": {
-      iconUrl: "https://pausey.lizliz.xyz/favicon.png",
-      ogImage: "https://pausey.lizliz.xyz/og-image.png",
-    },
     "https://vibe-gba.lizliz.xyz/": {
       iconUrl: "https://vibe-gba.lizliz.xyz/favicon.svg",
       ogImage: "https://vibe-gba.lizliz.xyz/og-image.png",

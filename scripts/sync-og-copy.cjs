@@ -47,7 +47,6 @@ const REPO_MAP = [
   { url: "https://shelfplan.lizliz.xyz/", repo: "retail-space-planner", file: "frontend/index.html", kind: "html" },
   { url: "https://cutting-die.lizliz.xyz/", repo: "dieline-generator", file: "index.html", kind: "html" },
   { url: "https://bitcoin-whitepaper.lizliz.xyz/", repo: "bitcoin-whitepaper-chinese-translation-2025", file: "index.html", kind: "html" },
-  { url: "https://pausey.lizliz.xyz/", repo: "pausey", file: "index.html", kind: "html" },
   { url: "https://vibe-gba.lizliz.xyz/", repo: "vibe-gba", file: "site/index.html", kind: "html" },
   { url: "https://carver.lizliz.xyz/", repo: "carver", file: "app/layout.tsx", kind: "carver" },
   { url: "https://agent-crm.lizliz.xyz/", repo: "agent-crm", file: "src/app/layout.tsx", kind: "agentcrm" },
