@@ -11,9 +11,9 @@ const TUNING = {
   touchPreview: 'peek',
   longPressMs: 600,
   moveCancelPx: 10,
-  bandPadY: 10,
-  gapMin: 20,
-  gapMax: 38,
+  bandPadY: 12,
+  gapMin: 24,
+  gapMax: 42,
   yJitter: 4,
   hoverScale: 1.04,
 } as const;
