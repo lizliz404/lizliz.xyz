@@ -54,5 +54,13 @@
     "description": "Tracks active desktop time on Omarchy and shows a full-screen break when it is time to rest.",
     "iconUrl": "/assets/icons/pausey.svg",
     "ogImage": "/og/pausey.png"
+  },
+  {
+    "kind": "site",
+    "url": "https://lizliz.xyz/leafrest/",
+    "title": "Leafrest — Calm, native Markdown editor",
+    "description": "A calm, native Markdown editor built with Go and MyGo — a stronger Omawrite, not a smaller ArcMD.",
+    "iconUrl": "/assets/icons/leafrest.svg",
+    "ogImage": "/images/leafrest/paper.png"
   }
 ]

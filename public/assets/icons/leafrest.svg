@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Leafrest</title>
+  <desc>A warm cream folded paper leaf with a fountain-pen nib slit cut through to a deep botanical moss squircle.</desc>
+  <defs>
+    <!-- Deep mineral moss ground (Birch / Taiga heritage) -->
+    <linearGradient id="bg" x1="0" y1="0" x2="0.16" y2="1">
+      <stop offset="0%" stop-color="#4f7249"/>
+      <stop offset="48%" stop-color="#2f4a2e"/>
+      <stop offset="100%" stop-color="#182819"/>
+    </linearGradient>
+    <!-- Overhead studio sheen (Tern craft) -->
+    <radialGradient id="sheen" cx="50%" cy="4%" r="72%">
+      <stop offset="0%" stop-color="#dcefd8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Directional inner rim stroke (Liquid Glass edge) -->
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.36"/>
+      <stop offset="18%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="82%" stop-color="#000000" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#d5ebd0" stop-opacity="0.16"/>
+    </linearGradient>
+    <!-- Sunlit ivory upper-left plane (warm paper) -->
+    <linearGradient id="leafLight" x1="0.12" y1="0.12" x2="0.88" y2="0.88">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="65%" stop-color="#f6f1e5"/>
+      <stop offset="100%" stop-color="#ebe2cf"/>
+    </linearGradient>
+    <!-- Shaded vellum lower-right plane (folded crease contrast, VMark craft) -->
+    <linearGradient id="leafShade" x1="0.18" y1="0.04" x2="0.84" y2="0.96">
+      <stop offset="0%" stop-color="#e3dac5"/>
+      <stop offset="100%" stop-color="#c3b69b"/>
+    </linearGradient>
+    <clipPath id="sqClip">
+      <path d="M318.72 32c56.46 0 84.68 0 106.24 10.99a100.80 100.80 0 0 1 44.05 44.05c10.99 21.56 10.99 49.79 10.99 106.24L480 318.72c0 56.46 0 84.68 -10.99 106.24a100.80 100.80 0 0 1 -44.05 44.05c-21.56 10.99 -49.79 10.99 -106.24 10.99L193.28 480c-56.46 0 -84.68 0 -106.24 -10.99a100.80 100.80 0 0 1 -44.05 -44.05c-10.99 -21.56 -10.99 -49.79 -10.99 -106.24L32 193.28c0 -56.46 0 -84.68 10.99 -106.24a100.80 100.80 0 0 1 44.05 -44.05c21.56 -10.99 49.79 -10.99 106.24 -10.99Z"/>
+    </clipPath>
+    <!-- True knock-out mask so the fountain-pen nib slit and breather hole reveal the live moss gradient -->
+    <mask id="nibCut">
+      <rect x="0" y="0" width="512" height="512" fill="#ffffff"/>
+      <line x1="385.6" y1="107.9" x2="246.4" y2="253.1" stroke="#000000" stroke-width="11" stroke-linecap="butt"/>
+      <circle cx="246.4" cy="253.1" r="18.5" fill="#000000"/>
+    </mask>
+  </defs>
+
+  <g clip-path="url(#sqClip)">
+    <!-- Continuous-curvature squircle background -->
+    <path d="M318.72 32c56.46 0 84.68 0 106.24 10.99a100.80 100.80 0 0 1 44.05 44.05c10.99 21.56 10.99 49.79 10.99 106.24L480 318.72c0 56.46 0 84.68 -10.99 106.24a100.80 100.80 0 0 1 -44.05 44.05c-21.56 10.99 -49.79 10.99 -106.24 10.99L193.28 480c-56.46 0 -84.68 0 -106.24 -10.99a100.80 100.80 0 0 1 -44.05 -44.05c-10.99 -21.56 -10.99 -49.79 -10.99 -106.24L32 193.28c0 -56.46 0 -84.68 10.99 -106.24a100.80 100.80 0 0 1 44.05 -44.05c21.56 -10.99 49.79 -10.99 106.24 -10.99Z" fill="url(#bg)"/>
+    <ellipse cx="256" cy="34" rx="292" ry="172" fill="url(#sheen)"/>
+
+    <!-- Grounded resting shadow beneath the buoyant leaf emblem -->
+    <ellipse cx="246" cy="392" rx="88" ry="13" fill="#0b140a" opacity="0.22"/>
+
+    <!-- Layered contact + ambient shadows (masked identically for crisp negative-space nib cut) -->
+    <g mask="url(#nibCut)">
+      <g transform="translate(0 15)" opacity="0.16">
+        <path d="M142 362 C122 224 212 126 374 120 C364 282 270 376 142 362 Z" fill="#091208"/>
+      </g>
+      <g transform="translate(0 5)" opacity="0.24">
+        <path d="M142 362 C122 224 212 126 374 120 C364 282 270 376 142 362 Z" fill="#091208"/>
+      </g>
+
+      <!-- Upper-left sunlit plane (paper sheet / left leaf blade) -->
+      <path d="M142 362 C122 224 212 126 374 120 L142 362 Z" fill="url(#leafLight)"/>
+      <!-- Lower-right shaded folded plane (vellum / right leaf blade) -->
+      <path d="M142 362 L374 120 C364 282 270 376 142 362 Z" fill="url(#leafShade)"/>
+
+      <!-- Quiet lower stem highlight catching light along the folded spine -->
+      <path d="M147 357 L233 266" fill="none" stroke="#fffdf8" stroke-width="3" stroke-linecap="round" opacity="0.58"/>
+    </g>
+
+    <!-- Subtle inner glass rim highlight -->
+    <path d="M318.72 32c56.46 0 84.68 0 106.24 10.99a100.80 100.80 0 0 1 44.05 44.05c10.99 21.56 10.99 49.79 10.99 106.24L480 318.72c0 56.46 0 84.68 -10.99 106.24a100.80 100.80 0 0 1 -44.05 44.05c-21.56 10.99 -49.79 10.99 -106.24 10.99L193.28 480c-56.46 0 -84.68 0 -106.24 -10.99a100.80 100.80 0 0 1 -44.05 -44.05c-10.99 -21.56 -10.99 -49.79 -10.99 -106.24L32 193.28c0 -56.46 0 -84.68 10.99 -106.24a100.80 100.80 0 0 1 44.05 -44.05c21.56 -10.99 49.79 -10.99 106.24 -10.99Z" fill="none" stroke="url(#rim)" stroke-width="3.5"/>
+  </g>
+</svg>

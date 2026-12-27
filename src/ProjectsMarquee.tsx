@@ -24,6 +24,11 @@ function hash01(seed: string) {
   return (h >>> 0) / 4294967295;
 }
 
+const INTERNAL_PROJECT_PATHS: Record<string, string> = {
+  'https://lizliz.xyz/pausey/': '/pausey/',
+  'https://lizliz.xyz/leafrest/': '/leafrest/',
+};
+
 function shortTitle(title: string) {
   const cut = title.split(/\s*[—–|]\s*/)[0]?.trim();
   return cut && cut.length > 0 ? cut : title;
@@ -352,7 +357,7 @@ export function ProjectsMarquee(props: { projects: Project[]; label: string }) {
   return <div ref={root} class="projects-marquee" role="group" aria-label={props.label} data-ready={layout().ready ? '1' : '0'} data-eligible={layout().eligible ? '1' : '0'} data-mode={staticMode() ? 'static' : paused() ? 'paused' : 'motion'} onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} onFocusIn={() => setPaused(true)} onFocusOut={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }} style={{ '--stream-band-pad-y': `${TUNING.bandPadY}px`, '--stream-hover-scale': TUNING.hoverScale }}>
     <div class="projects-marquee-stage">
       <div class="projects-marquee-lane" data-lane="0">
-        <For each={items()}>{(item, index) => { const label = shortTitle(item.project.title); const isInternal = item.project.url === 'https://lizliz.xyz/pausey/'; const href = isInternal ? '/pausey/' : item.project.url; return <span ref={el => { tileWrapRefs[untrack(index)] = el; }} class="projects-marquee-tile-wrap" data-stream-shell>
+        <For each={items()}>{(item, index) => { const label = shortTitle(item.project.title); const internalHref = INTERNAL_PROJECT_PATHS[item.project.url]; const isInternal = Boolean(internalHref); const href = internalHref ?? item.project.url; return <span ref={el => { tileWrapRefs[untrack(index)] = el; }} class="projects-marquee-tile-wrap" data-stream-shell>
           <a href={href} class="projects-marquee-tile" data-stream-tile data-project-url={item.project.url} aria-label={item.project.title} target={isInternal || !item.project.url.startsWith('http') ? undefined : '_blank'} rel={isInternal || !item.project.url.startsWith('http') ? undefined : 'noopener noreferrer'}>
             <span class="projects-marquee-icon" aria-hidden="true" data-letter={(label.charAt(0) || '?').toUpperCase()}>
               <img src={item.project.iconUrl} alt="" width="28" height="28" loading="lazy" decoding="async" onLoad={event => { event.currentTarget.classList.add('is-loaded'); event.currentTarget.parentElement?.removeAttribute('data-failed'); }} onError={event => { event.currentTarget.style.display = 'none'; event.currentTarget.parentElement?.setAttribute('data-failed', '1'); }} />

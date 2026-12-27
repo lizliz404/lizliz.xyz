@@ -11,6 +11,7 @@ import { ProjectsMarquee } from './ProjectsMarquee';
 import { HeatmapSnake } from './HeatmapSnake';
 import { HorizonFooter } from './HorizonFooter';
 import { CopyButton, GreetingCue, ScribbleLink, ThemeToggle } from './Delights';
+import { LeafrestPage } from './LeafrestPage';
 
 function ReadingProgress() {
   let bar: HTMLDivElement | undefined;
@@ -213,6 +214,10 @@ export function App(props: AppProps) {
             <p><a href="/">{t()['pausey.back']}</a></p>
           </div>
         </div>
+      </Show>
+
+      <Show when={route.kind === 'page' && route.view === 'leafrest'}>
+        <LeafrestPage isZh={isZh()}/>
       </Show>
 
       <Show when={props.article}>{article => (

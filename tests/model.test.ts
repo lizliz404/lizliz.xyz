@@ -9,7 +9,7 @@ const ids = new Set(catalog.articles.map(article => article.slug));
 
 describe('real catalog contracts', () => {
   it('contains published original content, not filler', () => {
-    expect(catalog.articles.length).toBeGreaterThanOrEqual(44); expect(catalog.projects.filter(p => p.kind === 'site').length).toBe(7);
+    expect(catalog.articles.length).toBeGreaterThanOrEqual(44); expect(catalog.projects.filter(p => p.kind === 'site').length).toBe(8);
     expect(ids.size).toBe(catalog.articles.length); expect(catalog.articles.find(a => a.slug === 'agent-loop')?.title).toBe('Prompt 是一句话，Loop 是一个制度');
   });
   it('every article body validates, has unique TOC targets, and no active script', async () => {
@@ -26,6 +26,7 @@ describe('real catalog contracts', () => {
     expect(parseRoute('/skills')).toEqual({ kind: 'page', view: 'missing' });
     expect(parseRoute('/templates')).toEqual({ kind: 'page', view: 'missing' });
     expect(parseRoute('/pausey/')).toEqual({ kind: 'page', view: 'pausey' });
+    expect(parseRoute('/leafrest/')).toEqual({ kind: 'page', view: 'leafrest' });
     expect(parseRoute('/articles/../../foo')).toEqual({ kind: 'page', view: 'missing' });
   });
 });

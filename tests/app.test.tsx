@@ -24,7 +24,7 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(root.querySelector('h1')?.textContent).toBe('LizLiz');
     expect(root.textContent?.match(/LizLiz/g)).toHaveLength(1);
     expect(root.querySelectorAll('.projects-marquee-lane')).toHaveLength(1);
-    expect(root.querySelectorAll('.projects-marquee-tile')).toHaveLength(6);
+    expect(root.querySelectorAll('.projects-marquee-tile')).toHaveLength(7);
     expect(root.querySelectorAll('.projects-marquee-tile[aria-hidden]')).toHaveLength(0);
     const pond = root.querySelector<HTMLElement>('[data-koi-pond]');
     expect(pond).not.toBeNull();
@@ -40,6 +40,7 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(firstDate?.textContent).toMatch(/^\d{2}-\d{2}-\d{2}$/);
     expect(firstDate?.getAttribute('datetime')).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(root.querySelectorAll('.projects-marquee-tile[href="/pausey/"]')).toHaveLength(1);
+    expect(root.querySelectorAll('.projects-marquee-tile[href="/leafrest/"]')).toHaveLength(1);
     expect(root.querySelector('#activity svg')).not.toBeNull();
     expect(root.querySelector('#activity [data-snake-play]')).not.toBeNull();
     expect(root.querySelector('footer canvas')).not.toBeNull();
@@ -111,6 +112,21 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(root.querySelector('a[href="https://github.com/lizliz404/omarchy-pausey"]')).not.toBeNull();
     expect(root.textContent).toContain('omarchy plugin add');
     expect(root.textContent).toContain('还没有上架插件市场');
+  });
+  it('renders the /leafrest editorial landing page with screenshots, themes, build command, and alpha status', async () => {
+    const root = await mount('/leafrest/');
+    expect(root.querySelector('h1')?.textContent).toBe('Leafrest');
+    expect(root.querySelector('a[href="https://github.com/lizliz404/leafrest"]')).not.toBeNull();
+    expect(root.querySelector('img[src="/assets/icons/leafrest.svg"]')).not.toBeNull();
+    for (const file of ['paper.png', 'paper-dark.png', 'selection.png', 'outline.png']) {
+      expect(root.querySelector(`img[src="/images/leafrest/${file}"]`)).not.toBeNull();
+    }
+    for (const theme of ['Birch', 'Dawn', 'Porcelain', 'Onyx', 'Taiga']) {
+      expect(root.textContent).toContain(theme);
+    }
+    expect(root.textContent).toContain('git clone https://github.com/lizliz404/leafrest.git');
+    expect(root.textContent).toContain('GTK4 / Vulkan');
+    expect(root.querySelector('a[href="/"]')).not.toBeNull();
   });
   it('renders full article and real TOC', async () => {
     const article = articleSchema.parse(JSON.parse(await readFile('.site-public/content/agent-loop.json', 'utf8')));
