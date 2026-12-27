@@ -1,0 +1,425 @@
+import { createEffect } from 'solid-js';
+import { CopyButton } from './Delights';
+
+type Rgb = [number, number, number];
+
+// 4x4 Bayer ordered dithering matrix normalized to (0, 1)
+const BAYER4 = [
+  0, 8, 2, 10,
+  12, 4, 14, 6,
+  3, 11, 1, 9,
+  15, 7, 13, 5,
+].map(v => (v + 0.5) / 16);
+
+// Sunlit coastal breeze palette — completely distinct from wl.do's pine valley.
+const DAY_SKY: Rgb[] = [
+  [247, 250, 249], // dissolves into --paper
+  [196, 226, 246],
+  [136, 194, 234],
+  [92, 162, 214],
+  [66, 138, 196],
+];
+const DAY_CLOUD: Rgb[] = [[255, 255, 253], [236, 246, 252], [198, 222, 240]];
+const DAY_SEA: Rgb[] = [
+  [54, 162, 186],
+  [36, 134, 164],
+  [24, 108, 142],
+  [104, 200, 210],
+  [240, 252, 252],
+];
+const DAY_LAND: Rgb[] = [[102, 164, 122], [68, 128, 96], [192, 212, 148]];
+const DAY_CORAL: Rgb = [223, 91, 54];
+const DAY_WHITE: Rgb = [252, 253, 252];
+const DAY_WORD: Rgb = [255, 255, 254];
+const DAY_WORD_SHADE: Rgb = [52, 112, 166];
+const DAY_BIRD: Rgb = [68, 108, 142];
+
+const NIGHT_SKY: Rgb[] = [
+  [14, 22, 33], // dissolves into dark --paper
+  [18, 34, 56],
+  [26, 48, 82],
+  [36, 66, 106],
+  [52, 88, 132],
+];
+const NIGHT_CLOUD: Rgb[] = [[64, 94, 132], [44, 68, 104], [30, 48, 76]];
+const NIGHT_SEA: Rgb[] = [
+  [14, 44, 70],
+  [18, 58, 88],
+  [26, 78, 110],
+  [92, 146, 178],
+  [224, 240, 252],
+];
+const NIGHT_LAND: Rgb[] = [[24, 44, 52], [16, 30, 38], [46, 74, 72]];
+const NIGHT_BEAM: Rgb = [255, 228, 166];
+const NIGHT_WORD: Rgb = [232, 242, 252];
+const NIGHT_WORD_SHADE: Rgb = [14, 26, 46];
+const NIGHT_BIRD: Rgb = [142, 174, 204];
+
+function hash2(x: number, y: number) {
+  const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+  return n - Math.floor(n);
+}
+function noise2(x: number, y: number) {
+  const ix = Math.floor(x), iy = Math.floor(y);
+  const fx = x - ix, fy = y - iy;
+  const ux = fx * fx * (3 - 2 * fx);
+  const uy = fy * fy * (3 - 2 * fy);
+  const a = hash2(ix, iy), b = hash2(ix + 1, iy);
+  const c = hash2(ix, iy + 1), d = hash2(ix + 1, iy + 1);
+  return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+}
+function fbm(x: number, y: number) {
+  return noise2(x, y) * 0.56 + noise2(x * 2.04 + 13.7, y * 2.04 + 7.1) * 0.28 + noise2(x * 4.1 + 3.2, y * 4.1 + 21.3) * 0.16;
+}
+const pick = (stops: Rgb[], t: number, bayer: number): Rgb => {
+  const c = t < 0 ? 0 : t > 1 ? 1 : t;
+  const s = c * (stops.length - 1);
+  const i = Math.min(stops.length - 2, Math.floor(s));
+  return s - i > bayer ? stops[i + 1] : stops[i];
+};
+
+function renderWordMask(w: number, h: number, text: string): Uint8Array<ArrayBuffer> {
+  const off = document.createElement('canvas');
+  off.width = w;
+  off.height = h;
+  const c = off.getContext('2d');
+  if (!c) return new Uint8Array(w * h);
+  // Bold geometric sans (Poppins) holds thick crisp pixel strokes at 4px cell scale.
+  const fontSize = Math.min(h * 0.52, w * 0.19);
+  c.font = `600 ${fontSize}px "Poppins", system-ui, sans-serif`;
+  c.textAlign = 'center';
+  c.textBaseline = 'alphabetic';
+  c.fillStyle = '#fff';
+  c.fillText(text, w * 0.45, h * 0.62);
+  const data = c.getImageData(0, 0, w, h).data;
+  const mask = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) mask[i] = data[i * 4 + 3];
+  return mask;
+}
+
+/**
+ * Pareto-optimal scenic footer: plain Canvas 2D on a crisp 3-4px logical cell grid.
+ * Zero external image assets, zero WebGL2 context, 0% CPU when scrolled off-screen.
+ */
+export function HorizonFooter(props: { isZh: boolean; theme: 'light' | 'dark' }) {
+  let hostRef: HTMLElement | undefined;
+  let canvasRef: HTMLCanvasElement | undefined;
+
+  createEffect(() => props.theme, targetTheme => {
+    const host = hostRef;
+    const canvas = canvasRef;
+    if (!host || !canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let cell = 4;
+    let cw = 1;
+    let ch = 1;
+    let img: ImageData | null = null;
+    let off: HTMLCanvasElement | null = null;
+    let offCtx: CanvasRenderingContext2D | null = null;
+    let wordMask: Uint8Array<ArrayBuffer> = new Uint8Array(1);
+    let active = false;
+    let destroyed = false;
+    let raf = 0;
+    let lastDraw = 0;
+    const startTime = performance.now();
+
+    let wave = { x: 0.5, y: 0.08, start: -1, fromNight: targetTheme === 'dark', toNight: targetTheme === 'dark' };
+    let ripple = { x: -1, y: -1, start: -1 };
+    const prevKey = '__lizHorizonNight';
+    const win = window as unknown as Record<string, boolean | undefined>;
+    const prevNight = win[prevKey];
+    const nowNight = targetTheme === 'dark';
+    if (prevNight !== undefined && prevNight !== nowNight && !motionMq.matches) {
+      wave = { x: 0.5, y: 0.08, start: performance.now(), fromNight: prevNight, toNight: nowNight };
+    }
+    win[prevKey] = nowNight;
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 1 || rect.height < 1) return;
+      cell = rect.width < 640 ? 3 : 4;
+      cw = Math.max(120, Math.round(rect.width / cell));
+      ch = Math.max(64, Math.round(rect.height / cell));
+      canvas.width = Math.round(rect.width);
+      canvas.height = Math.round(rect.height);
+      off = document.createElement('canvas');
+      off.width = cw;
+      off.height = ch;
+      offCtx = off.getContext('2d');
+      if (!offCtx) return;
+      img = offCtx.createImageData(cw, ch);
+      wordMask = renderWordMask(cw, ch, 'LizLiz');
+      drawFrame(performance.now());
+    };
+
+    const put = (buf: Uint8ClampedArray, x: number, y: number, rgb: Rgb, alpha = 255) => {
+      if (x < 0 || x >= cw || y < 0 || y >= ch) return;
+      const i = (y * cw + x) * 4;
+      buf[i] = rgb[0];
+      buf[i + 1] = rgb[1];
+      buf[i + 2] = rgb[2];
+      buf[i + 3] = alpha;
+    };
+
+    const drawFrame = (now: number) => {
+      if (!img || !off || !offCtx) return;
+      const buf = img.data;
+      const t = (now - startTime) * 0.001;
+      const horizonY = ch * 0.62;
+      const aspect = cw / ch;
+      const waveElapsed = wave.start >= 0 ? (now - wave.start) / 950 : 2;
+      const waveRadius = waveElapsed * 1.45;
+      const rippleElapsed = ripple.start >= 0 ? (now - ripple.start) / 1400 : 2;
+      const lighthouseX = 0.84;
+      const lighthouseBase = horizonY - ch * 0.04;
+      const beaconY = (lighthouseBase - 14) / ch;
+
+      for (let y = 0; y < ch; y++) {
+        const ny = y / ch;
+        const inSea = y >= horizonY;
+        const skyFade = Math.min(1, Math.max(0, (ny - 0.02) / 0.22));
+
+        for (let x = 0; x < cw; x++) {
+          const nx = x / cw;
+          const bayer = BAYER4[(y & 3) * 4 + (x & 3)];
+          const idx = (y * cw + x) * 4;
+
+          let isNight = nowNight;
+          if (wave.start >= 0 && waveElapsed < 1.15) {
+            const d = Math.hypot((nx - wave.x) * aspect, ny - wave.y);
+            isNight = d > waveRadius + (bayer - 0.5) * 0.14 ? wave.fromNight : wave.toNight;
+          }
+
+          if (!inSea && ny < 0.24 && bayer > skyFade) {
+            buf[idx + 3] = 0;
+            continue;
+          }
+
+          let rgb: Rgb;
+          if (!inSea) {
+            const skyT = Math.min(1, Math.max(0, (ny - 0.04) / 0.58));
+            rgb = pick(isNight ? NIGHT_SKY : DAY_SKY, skyT, bayer);
+
+            // Soft crisp stars in clear upper night sky
+            if (isNight && ny > 0.14 && ny < 0.56) {
+              const s = hash2(x, y);
+              if (s > 0.9925 && Math.sin(t * (1.2 + (s - 0.9925) * 320) + s * 999) > -0.25) {
+                rgb = [235, 245, 255];
+              }
+            }
+
+            // Clean crescent moon (kept free of clouds)
+            const mx = (nx - 0.17) * aspect;
+            const my = ny - 0.28;
+            const md = Math.hypot(mx, my);
+            if (isNight) {
+              const cd = Math.hypot(mx - 0.036, my + 0.018);
+              if (md < 0.085 && cd > 0.072) rgb = [250, 246, 224];
+              else if (md < 0.2 && bayer < (1 - md / 0.2) * 0.18) rgb = [104, 144, 186];
+            }
+
+            // Airy cumulus clouds drifting gently along the lower sky band (below moon)
+            if (ny > 0.36 && ny < 0.61) {
+              const cVal = fbm(nx * 4.2 + t * 0.018, ny * 6.2) - Math.abs(ny - 0.51) * 1.15;
+              if (cVal > 0.29) {
+                const shade = Math.min(1, (cVal - 0.29) * 3.0);
+                rgb = pick(isNight ? NIGHT_CLOUD : DAY_CLOUD, isNight ? 1 - shade * 0.65 : 1 - shade, bayer);
+              }
+            }
+
+            // Bold crisp LizLiz wordmark with 1-cell coastal-blue drop shadow for clear Day & Night legibility
+            const wm = wordMask[y * cw + x];
+            const shX = Math.max(0, x - 1);
+            const shY = Math.max(0, y - 1);
+            const ws = wordMask[shY * cw + shX];
+            const wFade = 1 - Math.max(0, (ny - 0.51) / 0.12) * 0.62;
+            if (ws > 110 && wm <= 110 && ny > 0.2 && ny < horizonY / ch && bayer < wFade * 0.68) {
+              rgb = isNight ? NIGHT_WORD_SHADE : DAY_WORD_SHADE;
+            }
+            if (wm > 110 && ny > 0.2 && ny < horizonY / ch && bayer < wFade * (wm / 255)) {
+              rgb = isNight ? NIGHT_WORD : DAY_WORD;
+            }
+
+            // Smooth diagonal lighthouse beacon cone at night (no horizontal dotted line)
+            if (isNight) {
+              const dx = (nx - lighthouseX) * aspect;
+              const dy = ny - beaconY;
+              if (dx < -0.02 && dx > -0.82) {
+                const slope = -0.14 + Math.sin(t * 0.7) * 0.05;
+                const centerDy = dx * slope;
+                const spread = Math.abs(dx) * 0.16;
+                const dist = Math.abs(dy - centerDy);
+                if (dist < spread && bayer < (1 - dist / spread) * (1 + dx / 0.82) * 0.52) {
+                  rgb = NIGHT_BEAM;
+                }
+              }
+            }
+          } else {
+            const seaT = Math.min(1, (y - horizonY) / (ch - horizonY));
+            const rippleWave = Math.sin(seaT * 24 - t * 1.45 + noise2(nx * 10 + t * 0.14, ny * 6) * 2.4);
+            let sVal = seaT * 0.7 + (rippleWave > 0.55 ? 0.2 : 0);
+
+            // Sunlit / moonlit sparkle path
+            const sunX = isNight ? 0.17 : 0.6;
+            const colDist = Math.abs(nx - sunX) / (0.045 + seaT * 0.17);
+            if (colDist < 1.15 && rippleWave > 0.12 + colDist * 0.5) {
+              sVal = Math.max(sVal, 0.8 + (1 - colDist) * 0.28);
+            }
+
+            // Interactive click shimmer ripple
+            if (ripple.start >= 0 && rippleElapsed < 1) {
+              const rd = Math.hypot((nx - ripple.x) * aspect, ny - ripple.y);
+              if (Math.abs(rd - rippleElapsed * 0.52) < 0.026 && bayer < (1 - rippleElapsed) * 0.85) sVal = 1;
+            }
+            rgb = pick(isNight ? NIGHT_SEA : DAY_SEA, sVal, bayer);
+          }
+
+          // Smooth headland curving into sea with delicate seafoam shoreline
+          const landStart = 0.72;
+          if (nx > landStart) {
+            const u = Math.min(1, (nx - landStart) / (1 - landStart));
+            const hillH = Math.pow(Math.sin(u * Math.PI * 0.5), 0.78) * (ch * 0.15);
+            const hillTop = horizonY + ch * 0.08 - hillH;
+            const shoreBottom = horizonY + ch * 0.17 + Math.sin(u * 6) * 1.2;
+            if (y >= hillTop && y < shoreBottom) {
+              if (y >= shoreBottom - 1.3 && bayer < 0.72) {
+                rgb = isNight ? [96, 138, 164] : [234, 248, 248];
+              } else {
+                const lt = Math.min(1, Math.max(0, (y - hillTop) / (ch * 0.16)));
+                rgb = pick(isNight ? NIGHT_LAND : DAY_LAND, lt * 0.65 + (noise2(nx * 14, ny * 14) - 0.5) * 0.35, bayer);
+              }
+            }
+          }
+
+          buf[idx] = rgb[0];
+          buf[idx + 1] = rgb[1];
+          buf[idx + 2] = rgb[2];
+          buf[idx + 3] = 255;
+        }
+      }
+
+      // Coastal coral-striped lighthouse on right headland
+      const lx = Math.round(cw * lighthouseX);
+      const lBase = Math.round(lighthouseBase);
+      for (let dy = 0; dy < 14; dy++) {
+        const half = dy > 10 ? 1 : 2;
+        const stripe = (dy >= 3 && dy <= 5) || (dy >= 9 && dy <= 11);
+        const col: Rgb = nowNight ? (stripe ? [152, 68, 60] : [188, 206, 222]) : (stripe ? DAY_CORAL : DAY_WHITE);
+        for (let dx = -half; dx <= half; dx++) put(buf, lx + dx, lBase - dy, col);
+      }
+      put(buf, lx, lBase - 15, nowNight ? NIGHT_BEAM : DAY_CORAL);
+      put(buf, lx - 1, lBase - 14, nowNight ? NIGHT_BEAM : DAY_CORAL);
+      put(buf, lx + 1, lBase - 14, nowNight ? NIGHT_BEAM : DAY_CORAL);
+      if (nowNight) {
+        put(buf, lx - 1, lBase - 15, NIGHT_BEAM, 190);
+        put(buf, lx + 1, lBase - 15, NIGHT_BEAM, 190);
+        put(buf, lx, lBase - 16, NIGHT_BEAM, 180);
+      }
+
+      // Tiny bobbing sailboat on horizon
+      const bx = Math.round(cw * (0.29 + Math.sin(t * 0.08) * 0.014));
+      const by = Math.round(horizonY + 2 + Math.sin(t * 1.4) * 0.5);
+      for (let dx = -4; dx <= 4; dx++) put(buf, bx + dx, by, nowNight ? [126, 152, 174] : DAY_WHITE);
+      for (let dx = -3; dx <= 3; dx++) put(buf, bx + dx, by + 1, nowNight ? [74, 98, 122] : DAY_CORAL);
+      for (let dy = 1; dy <= 7; dy++) {
+        const w = Math.max(0, Math.round((1 - dy / 8) * 3));
+        for (let dx = 0; dx <= w; dx++) put(buf, bx + dx, by - dy, nowNight ? [190, 212, 230] : DAY_WHITE);
+      }
+
+      // 3 delicate soaring V-gulls (thin 1px wing strokes)
+      const birdCol = nowNight ? NIGHT_BIRD : DAY_BIRD;
+      for (let i = 0; i < 3; i++) {
+        const fx = ((0.14 + i * 0.25 + t * (0.011 + i * 0.002)) % 1.0) * cw;
+        const fy = horizonY * (0.26 + (i % 2) * 0.14) + Math.sin(t * 1.7 + i * 2.2) * 1.8;
+        const lift = Math.sin(t * 4.2 + i * 1.8) > 0 ? -1 : 0;
+        const ix = Math.round(fx), iy = Math.round(fy);
+        put(buf, ix, iy, birdCol);
+        put(buf, ix - 1, iy + lift, birdCol);
+        put(buf, ix + 1, iy + lift, birdCol);
+      }
+
+      offCtx.putImageData(img, 0, 0);
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
+    };
+
+    const loop = (now: number) => {
+      if (destroyed || !active || document.hidden || motionMq.matches) { raf = 0; return; }
+      const minGap = wave.start >= 0 && now - wave.start < 1100 ? 16 : 95;
+      if (now - lastDraw >= minGap) {
+        lastDraw = now;
+        drawFrame(now);
+      }
+      raf = requestAnimationFrame(loop);
+    };
+
+    const refresh = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      if (motionMq.matches) { drawFrame(performance.now()); return; }
+      if (active && !document.hidden) raf = requestAnimationFrame(loop);
+    };
+
+    const onClick = (ev: MouseEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      ripple = {
+        x: (ev.clientX - rect.left) / Math.max(1, rect.width),
+        y: (ev.clientY - rect.top) / Math.max(1, rect.height),
+        start: performance.now(),
+      };
+      if (!active || motionMq.matches) drawFrame(performance.now());
+      else refresh();
+    };
+
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+    const io = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver(entries => { active = entries[0]?.isIntersecting ?? false; refresh(); })
+      : null;
+    if (io) io.observe(host);
+    else active = true;
+
+    canvas.addEventListener('click', onClick);
+    motionMq.addEventListener('change', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    resize();
+    refresh();
+
+    return () => {
+      destroyed = true;
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      io?.disconnect();
+      canvas.removeEventListener('click', onClick);
+      motionMq.removeEventListener('change', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  });
+
+  return (
+    <footer ref={hostRef} class="horizon-footer" data-koi-block aria-label={props.isZh ? '页脚' : 'Footer'}>
+      <div class="horizon-bar">
+        <span class="horizon-brand">© 2026 lizliz.xyz</span>
+        <nav class="horizon-links" aria-label={props.isZh ? '联系与链接' : 'Links'}>
+          <CopyButton
+            value="https://lizliz.xyz"
+            label={props.isZh ? '复制站点链接' : 'Copy site link'}
+            copiedLabel={props.isZh ? '已复制' : 'Copied'}
+            text={props.isZh ? '复制链接' : 'Share'}
+          />
+          <a href="https://github.com/lizliz404" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://x.com/lizliz404" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://okjk.co/znTaA1" target="_blank" rel="noopener noreferrer">{props.isZh ? '即刻' : 'Jike'}</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </div>
+      <div class="horizon-stage" aria-hidden="true">
+        <canvas ref={canvasRef} class="horizon-canvas" />
+      </div>
+    </footer>
+  );
+}

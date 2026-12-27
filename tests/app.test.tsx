@@ -24,7 +24,7 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(root.querySelector('h1')?.textContent).toBe('LizLiz');
     expect(root.textContent?.match(/LizLiz/g)).toHaveLength(1);
     expect(root.querySelectorAll('.projects-marquee-lane')).toHaveLength(1);
-    expect(root.querySelectorAll('.projects-marquee-tile')).toHaveLength(5);
+    expect(root.querySelectorAll('.projects-marquee-tile')).toHaveLength(6);
     expect(root.querySelectorAll('.projects-marquee-tile[aria-hidden]')).toHaveLength(0);
     const pond = root.querySelector<HTMLElement>('[data-koi-pond]');
     expect(pond).not.toBeNull();
@@ -39,8 +39,10 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     const firstDate = root.querySelector('#writing ul > li time');
     expect(firstDate?.textContent).toMatch(/^\d{2}-\d{2}-\d{2}$/);
     expect(firstDate?.getAttribute('datetime')).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(root.querySelector('#projects a[href="/pausey/"]')?.textContent).toContain('Pausey');
-    expect(root.querySelectorAll('.projects-marquee-tile[href="/pausey/"]')).toHaveLength(0);
+    expect(root.querySelectorAll('.projects-marquee-tile[href="/pausey/"]')).toHaveLength(1);
+    expect(root.querySelector('#activity svg')).not.toBeNull();
+    expect(root.querySelector('#activity [data-snake-play]')).not.toBeNull();
+    expect(root.querySelector('footer canvas')).not.toBeNull();
     expect(root.querySelector('header nav a[href="https://github.com/lizliz404/agent-skills"]')).not.toBeNull();
     expect(root.querySelector('header nav a[href="https://brainrush.run/"]')?.textContent).toBe('brainrush.run');
     expect(root.querySelector('header a[href="https://github.com/lizliz404"] svg')).not.toBeNull();
@@ -85,11 +87,16 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(new URLSearchParams(window.location.search).get('q')).toBe('Loop');
     expect(new URLSearchParams(window.location.search).has('c')).toBe(false);
   });
-  it('switches language with a persisted preference and keeps a single dark theme', async () => {
+  it('switches language and light/dark theme with persisted preferences', async () => {
     const root = await mount('/');
     clickNamed(root, 'Switch to English'); await settle(); expect(document.documentElement.lang).toBe('en');
     expect(localStorage.getItem('liz-frontier-language')).toBe('en');
-    expect(document.documentElement.hasAttribute('data-theme')).toBe(false);
+    expect(document.documentElement.dataset.theme).toBeUndefined();
+    clickNamed(root, 'Switch to dark theme'); await settle();
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(localStorage.getItem('liz-theme')).toBe('dark');
+    clickNamed(root, 'Switch to light theme'); await settle();
+    expect(document.documentElement.dataset.theme).toBeUndefined();
   });
   it('returns missing-page state for removed /skills/ and /templates/ routes', async () => {
     const skillsRoot = await mount('/skills/');

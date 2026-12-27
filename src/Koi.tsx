@@ -36,26 +36,50 @@ type KoiState = {
   fleeY: number;
 };
 
-// Combines DESIGN.md (#1c1a16, #e8e4dd, #efa478) with 023's crimson-scarlet jewel accents and darker pond grid.
-const PALETTE = {
-  bg: [28, 26, 22] as Rgb,
-  pondDark: [16, 13, 11] as Rgb,
-  pearl: [232, 228, 221] as Rgb,
-  glowText: [255, 240, 224] as Rgb,
-  darkInk: [44, 24, 20] as Rgb,
+// Bright daylight palette (#f7faf9 sea-air paper, vivid coral-vermilion koi) + cool ocean-slate night variant.
+const DAY_PALETTE = {
+  bg: [247, 250, 249] as Rgb,
+  haloFill: [34, 121, 181] as Rgb,
+  haloStroke: 'rgb(34,121,181)',
+  haloAlpha: 0.08,
+  pearl: [255, 249, 244] as Rgb,
+  glowText: [255, 252, 248] as Rgb,
+  darkInk: [92, 34, 20] as Rgb,
   crimson: [
-    [118, 26, 26],
-    [168, 36, 30],
-    [206, 52, 36],
-    [228, 78, 48],
+    [223, 91, 54],
+    [232, 108, 66],
+    [240, 128, 86],
+    [246, 152, 112],
   ] as Rgb[],
   amber: [
-    [172, 76, 42],
-    [214, 114, 62],
-    [239, 152, 98],
-    [244, 178, 130],
+    [232, 134, 72],
+    [240, 158, 96],
+    [246, 184, 128],
+    [252, 212, 174],
   ] as Rgb[],
 };
+const NIGHT_PALETTE = {
+  bg: [14, 22, 33] as Rgb,
+  haloFill: [10, 18, 28] as Rgb,
+  haloStroke: 'rgb(200,224,244)',
+  haloAlpha: 0.42,
+  pearl: [226, 238, 248] as Rgb,
+  glowText: [255, 242, 228] as Rgb,
+  darkInk: [30, 22, 20] as Rgb,
+  crimson: [
+    [138, 42, 40],
+    [186, 56, 46],
+    [222, 82, 58],
+    [248, 122, 84],
+  ] as Rgb[],
+  amber: [
+    [176, 86, 48],
+    [216, 126, 72],
+    [244, 162, 108],
+    [252, 198, 152],
+  ] as Rgb[],
+};
+const activePalette = () => (typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark' ? NIGHT_PALETTE : DAY_PALETTE);
 
 const styles = stylex.create({
   pond: { position: 'fixed', inset: 0, width: '100vw', height: '100vh', pointerEvents: 'none', zIndex: 0, overflow: 'hidden' },
@@ -233,6 +257,7 @@ export function Koi() {
     const pointer = { x: 0, y: 0, speed: 0, active: false };
     let blockBoxes: Box[] = [];
     let riverBoxes: Box[] = [];
+    let boundsDirty = true;
     const ripples: Ripple[] = [];
     let kois: KoiState[] = [];
 
@@ -288,31 +313,48 @@ export function Koi() {
     }
 
     function measureContent() {
+      boundsDirty = false;
       blockBoxes = measureRects('[data-koi-block]');
       riverBoxes = measureRects('[data-koi-river]');
       cellDim.fill(1);
       const wide = width >= DESKTOP_GUTTER_MIN_W;
-      // On desktop, strictly mask text blocks (masthead + writing) to 0 so koi stay in side gutters and project river.
-      // On narrow mobile screens without side gutters, keep subtle misty visibility so the pond still lives behind content.
-      const blockFloor = wide ? 0 : 0.34;
-      const blockPad = wide ? cw * 2.5 : cw * 2;
-      for (const b of blockBoxes) {
-        const c0 = Math.max(0, Math.floor((b.left - blockPad) / cw));
-        const c1 = Math.min(cols - 1, Math.floor((b.right + blockPad) / cw));
-        const r0 = Math.max(0, Math.floor((b.top - blockPad) / ch));
-        const r1 = Math.min(rows - 1, Math.floor((b.bottom + blockPad) / ch));
-        for (let r = r0; r <= r1; r++) {
-          for (let c = c0; c <= c1; c++) {
-            const x = c * cw + cw / 2;
-            const y = r * ch + ch / 2;
-            const d = Math.hypot(Math.max(b.left - x, 0, x - b.right), Math.max(b.top - y, 0, y - b.bottom));
-            const idx = r * cols + c;
-            cellDim[idx] = Math.min(cellDim[idx], blockFloor + (1 - blockFloor) * smoothstep(0, blockPad, d));
+      // On narrow screens (no side gutters), zero out the ENTIRE viewport band starting at the first non-river block (#writing onward)
+      // so koi never squeeze into the narrow 20px outer padding beside reading text.
+      if (!wide) {
+        const writingEl = document.getElementById('writing');
+        const writingTop = writingEl ? writingEl.getBoundingClientRect().top : height;
+        const cutRow = Math.max(0, Math.floor((writingTop - ch * 1.5) / ch));
+        for (let r = cutRow; r < rows; r++) {
+          for (let c = 0; c < cols; c++) cellDim[r * cols + c] = 0;
+        }
+        for (const b of blockBoxes) {
+          const r0 = Math.max(0, Math.floor((b.top - ch) / ch));
+          const r1 = Math.min(rows - 1, Math.floor((b.bottom + ch) / ch));
+          for (let r = r0; r <= r1; r++) {
+            for (let c = 0; c < cols; c++) cellDim[r * cols + c] = 0;
+          }
+        }
+      } else {
+        // On desktop, strictly mask all content blocks to 0 with generous breathing padding so koi stay in sunlit side gutters.
+        const blockPad = cw * 3.0;
+        for (const b of blockBoxes) {
+          const c0 = Math.max(0, Math.floor((b.left - blockPad) / cw));
+          const c1 = Math.min(cols - 1, Math.floor((b.right + blockPad) / cw));
+          const r0 = Math.max(0, Math.floor((b.top - blockPad) / ch));
+          const r1 = Math.min(rows - 1, Math.floor((b.bottom + blockPad) / ch));
+          for (let r = r0; r <= r1; r++) {
+            for (let c = c0; c <= c1; c++) {
+              const x = c * cw + cw / 2;
+              const y = r * ch + ch / 2;
+              const d = Math.hypot(Math.max(b.left - x, 0, x - b.right), Math.max(b.top - y, 0, y - b.bottom));
+              const idx = r * cols + c;
+              cellDim[idx] = Math.min(cellDim[idx], smoothstep(0, blockPad, d));
+            }
           }
         }
       }
-      const riverFloor = 0.54;
-      const riverPad = cw * 3;
+      const riverFloor = 0.58;
+      const riverPad = cw * 2.5;
       for (const b of riverBoxes) {
         const c0 = Math.max(0, Math.floor((b.left - riverPad) / cw));
         const c1 = Math.min(cols - 1, Math.floor((b.right + riverPad) / cw));
@@ -386,9 +428,9 @@ export function Koi() {
         }
       }
 
-      // Strong exclusion steering around writing + masthead on desktop; gentle bias toward river on mobile.
-      const avoidMargin = wide ? L * 0.42 : L * 0.2;
-      const avoidStrength = wide ? 3.2 : 0.7;
+      // Hard exclusion steering around all content blocks on EVERY width.
+      const avoidMargin = wide ? L * 0.48 : L * 0.36;
+      const avoidStrength = wide ? 4.2 : 3.8;
       for (const b of blockBoxes) {
         let ox = hx - clamp(hx, b.left, b.right);
         let oy = hy - clamp(hy, b.top, b.bottom);
@@ -407,18 +449,15 @@ export function Koi() {
         dy += (oy / len) * w;
       }
 
-      const over = Math.max(-hx, hx - width, -hy, hy - height);
-      if (over > -L * 0.2) {
-        const w = clamp((over + L * 0.2) / (L * 0.45), 0, 1) * 3.4;
-        const toX = width / 2 - hx;
-        const toY = height / 2 - hy;
-        const d = Math.hypot(toX, toY) || 1;
-        dx += (toX / d) * w;
-        dy += (toY / d) * w;
-      }
+      // Gently turn inward near screen edges WITHOUT steering across center content blocks.
+      const edgePad = Math.max(24, cw * 3);
+      if (hx < edgePad) dx += ((edgePad - hx) / edgePad) * 3.2;
+      else if (hx > width - edgePad) dx -= ((hx - (width - edgePad)) / edgePad) * 3.2;
+      if (hy < edgePad) dy += ((edgePad - hy) / edgePad) * 3.2;
+      else if (hy > height - edgePad) dy -= ((hy - (height - edgePad)) / edgePad) * 3.2;
 
       const desired = Math.atan2(dy, dx);
-      const agility = Math.min(fleeing ? 2.8 : 0.85, (k.speed / L) * 3.8);
+      const agility = Math.min(fleeing ? 2.8 : 0.9, (k.speed / L) * 3.8);
       const maxTurn = agility * dt;
       const turned = clamp(angleDiff(k.heading, desired), -maxTurn, maxTurn);
       k.heading += turned;
@@ -432,7 +471,7 @@ export function Koi() {
       k.beat += ((bursting ? 1 : 0) - k.beat) * Math.min(1, dt * 3);
 
       const cruise = 13 + L * 0.05;
-      const targetSpeed = fleeing ? cruise * 2.8 : bursting ? cruise * 1.35 : cruise * 0.48;
+      const targetSpeed = fleeing ? cruise * 2.5 : bursting ? cruise * 1.3 : cruise * 0.48;
       k.speed += (targetSpeed - k.speed) * Math.min(1, dt * (bursting ? 1.6 : 0.35));
       k.phase += dt * (0.65 + k.beat * (2.2 + k.speed / 11));
       k.finPhase += dt * 2.3;
@@ -440,8 +479,29 @@ export function Koi() {
       if (time > k.nextDive) { k.depthTarget = rand(0.62, k.depthMax); k.nextDive = time + rand(8, 18); }
       k.depth += (k.depthTarget - k.depth) * Math.min(1, dt * 0.18);
 
-      nodes[0] += Math.cos(k.heading) * k.speed * dt;
-      nodes[1] += Math.sin(k.heading) * k.speed * dt;
+      let nextHx = nodes[0] + Math.cos(k.heading) * k.speed * dt;
+      let nextHy = nodes[1] + Math.sin(k.heading) * k.speed * dt;
+      // Hard positional clamp: never let the koi head penetrate writing/activity/footer blocks even when startled.
+      const hardPad = cw * 3.2;
+      for (const b of blockBoxes) {
+        const l = b.left - hardPad;
+        const r = b.right + hardPad;
+        const t = b.top - hardPad;
+        const bt = b.bottom + hardPad;
+        if (nextHx > l && nextHx < r && nextHy > t && nextHy < bt) {
+          const dl = nextHx - l;
+          const dr = r - nextHx;
+          const dtEdge = nextHy - t;
+          const db = bt - nextHy;
+          const m = Math.min(dl, dr, dtEdge, db);
+          if (m === dl) { nextHx = l; k.heading = Math.atan2(Math.sin(k.heading), -Math.abs(Math.cos(k.heading))); }
+          else if (m === dr) { nextHx = r; k.heading = Math.atan2(Math.sin(k.heading), Math.abs(Math.cos(k.heading))); }
+          else if (m === dtEdge) { nextHy = t; k.heading = Math.atan2(-Math.abs(Math.sin(k.heading)), Math.cos(k.heading)); }
+          else { nextHy = bt; k.heading = Math.atan2(Math.abs(Math.sin(k.heading)), Math.cos(k.heading)); }
+        }
+      }
+      nodes[0] = clamp(nextHx, 8, Math.max(8, width - 8));
+      nodes[1] = clamp(nextHy, 8, Math.max(8, height - 8));
       const seg = L / (NODES - 1);
       let prevAngle = k.heading + Math.PI;
       for (let n = 1; n < NODES; n++) {
@@ -501,7 +561,7 @@ export function Koi() {
       if (cellGlyph[idx] === 0 && cellTileAlpha[idx] === 0 && cellHalo[idx] === 0) touched.push(idx);
     }
 
-    function rasterizeKoi(k: KoiState) {
+    function rasterizeKoi(k: KoiState, pal: typeof DAY_PALETTE) {
       const L = k.length;
       const nodes = k.nodes;
       const swim = 0.25 + 1.0 * k.beat;
@@ -588,8 +648,8 @@ export function Koi() {
             if (edgeDist < haloPad * 0.72 && sk < 0.14) {
               markCell(idx);
               cellGlyph[idx] = (sk < 0.04 ? ':' : sk < 0.09 ? ';' : '.').charCodeAt(0);
-              cellColor[idx] = packRgb(PALETTE.crimson[1]);
-              cellAlpha[idx] = dim * 0.55 * (1 - edgeDist / (haloPad * 0.72));
+              cellColor[idx] = packRgb(pal.crimson[1]);
+              cellAlpha[idx] = dim * 0.48 * (1 - edgeDist / (haloPad * 0.72));
             }
             continue;
           }
@@ -603,8 +663,8 @@ export function Koi() {
             markCell(idx);
             cellTileAlpha[idx] = 0;
             cellGlyph[idx] = GLYPHS[1 + (key % 5)].charCodeAt(0);
-            cellColor[idx] = packRgb(PALETTE.crimson[2]);
-            cellAlpha[idx] = dim * 0.6 * coverage;
+            cellColor[idx] = packRgb(pal.crimson[2]);
+            cellAlpha[idx] = dim * 0.56 * coverage;
             continue;
           }
 
@@ -617,11 +677,11 @@ export function Koi() {
 
           if (flag === 2) {
             lum = 0.78 - 0.18 * (s > 0.72 ? (s - 0.72) / 0.28 : 0.4);
-            tile = mix(PALETTE.bg, PALETTE.pearl, 0.52 + 0.34 * lum);
-            rim = mix(tile, PALETTE.glowText, 0.35);
+            tile = mix(pal.bg, pal.pearl, 0.52 + 0.34 * lum);
+            rim = mix(tile, pal.glowText, 0.35);
             tileAlpha = dim * (0.44 + 0.28 * coverage);
-            glyphRgb = lum > 0.7 ? PALETTE.darkInk : mix(tile, PALETTE.glowText, 0.55);
-            glyphAlpha = dim * 0.68;
+            glyphRgb = lum > 0.7 ? pal.darkInk : mix(tile, pal.glowText, 0.55);
+            glyphAlpha = dim * 0.62;
           } else {
             const wobble = (valueNoise(s * 12 + k.id, vn * 28, k.id + 5) - 0.5) * 0.45;
             const facing = side * (0.55 * ty - 0.8 * tx) * across;
@@ -638,16 +698,16 @@ export function Koi() {
             }
 
             if (tone === 'pearl' && lum > 0.55) {
-              tile = mix(PALETTE.amber[3], PALETTE.pearl, clamp((lum - 0.45) * 1.4, 0.35, 0.95));
-              rim = mix(tile, PALETTE.glowText, 0.45);
-              glyphRgb = PALETTE.darkInk;
-              glyphAlpha = dim * 0.8;
+              tile = mix(pal.amber[3], pal.pearl, clamp((lum - 0.45) * 1.4, 0.35, 0.95));
+              rim = mix(tile, pal.glowText, 0.45);
+              glyphRgb = pal.darkInk;
+              glyphAlpha = dim * 0.72;
             } else {
-              const baseStops = tone === 'crimson' ? PALETTE.crimson : PALETTE.amber;
+              const baseStops = tone === 'crimson' ? pal.crimson : pal.amber;
               tile = ramp(baseStops, lum);
-              rim = mix(tile, PALETTE.glowText, 0.28);
-              glyphRgb = mix(tile, PALETTE.glowText, 0.56 + 0.16 * lum);
-              glyphAlpha = dim * 0.82;
+              rim = mix(tile, pal.glowText, 0.28);
+              glyphRgb = mix(tile, pal.glowText, 0.56 + 0.16 * lum);
+              glyphAlpha = dim * 0.78;
             }
             tileAlpha = dim * (0.72 + 0.22 * coverage);
           }
@@ -675,8 +735,9 @@ export function Koi() {
       }
       touched.length = 0;
 
+      const pal = activePalette();
       if (opacity > 0.005) {
-        for (const k of [...kois].sort((a, b) => a.depth - b.depth)) rasterizeKoi(k);
+        for (const k of [...kois].sort((a, b) => a.depth - b.depth)) rasterizeKoi(k, pal);
       }
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -688,9 +749,9 @@ export function Koi() {
 
       const gap = Math.max(1.4, cw * 0.16);
       const radius = Math.max(1.8, cw * 0.24);
-      const pondDarkStyle = rgbStyle(packRgb(PALETTE.pondDark));
+      const haloFillStyle = rgbStyle(packRgb(pal.haloFill));
 
-      // Pass 1: darker localized keycap-grid cells immediately wrapping the fish.
+      // Pass 1: subtle translucent keycap-grid cells immediately wrapping the fish.
       ctx.lineWidth = 0.75;
       for (const idx of touched) {
         const hVal = cellHalo[idx];
@@ -698,11 +759,11 @@ export function Koi() {
         if (hVal <= 0.02 || dimVal <= 0.01) continue;
         const gx = (idx % cols) * cw;
         const gy = ((idx / cols) | 0) * ch;
-        ctx.globalAlpha = hVal * 0.5 * dimVal;
-        ctx.fillStyle = pondDarkStyle;
+        ctx.globalAlpha = hVal * pal.haloAlpha * dimVal;
+        ctx.fillStyle = haloFillStyle;
         ctx.fillRect(gx, gy, cw, ch);
-        ctx.globalAlpha = hVal * 0.075 * dimVal;
-        ctx.strokeStyle = 'rgb(232,228,221)';
+        ctx.globalAlpha = hVal * 0.07 * dimVal;
+        ctx.strokeStyle = pal.haloStroke;
         ctx.strokeRect(gx + 0.5, gy + 0.5, cw - 1, ch - 1);
       }
 
@@ -738,7 +799,7 @@ export function Koi() {
       }
 
       // Localized subtle click ripples only.
-      const rippleRgb = packRgb(PALETTE.pearl);
+      const rippleRgb = packRgb(pal === DAY_PALETTE ? pal.haloFill : pal.pearl);
       for (const rp of ripples) {
         const age = time - rp.born;
         const life = 1.3 + rp.strength * 1.0;
@@ -787,7 +848,7 @@ export function Koi() {
         while (acc >= step && steps < 4) { stepWorld(step); acc -= step; steps++; }
         if (steps === 4) acc = 0;
       }
-      if (++frames % 30 === 0) measureContent();
+      if (boundsDirty || ++frames % 15 === 0) measureContent();
       renderFrame();
       if (targetOpacity > 0 || opacity > 0.005 || ripples.length > 0) raf = requestAnimationFrame(tick);
     }
@@ -855,8 +916,10 @@ export function Koi() {
     const onVisibility = () => { if (document.hidden) stop(); else start(); };
     const onMotionChange = () => { if (motionQuery.matches) { stop(); start(); } else start(); };
 
+    const onScroll = () => { boundsDirty = true; };
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
     window.addEventListener('blur', onPointerLeave);
@@ -869,6 +932,7 @@ export function Koi() {
       onToggle = undefined;
       stop();
       resizeObserver.disconnect();
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('pointermove', onPointerMove);
       document.documentElement.removeEventListener('pointerleave', onPointerLeave);
       window.removeEventListener('blur', onPointerLeave);

@@ -8,6 +8,9 @@ import { s } from './styles';
 import { Icon } from './Icon';
 import { Koi } from './Koi';
 import { ProjectsMarquee } from './ProjectsMarquee';
+import { HeatmapSnake } from './HeatmapSnake';
+import { HorizonFooter } from './HorizonFooter';
+import { CopyButton, GreetingCue, ScribbleLink, ThemeToggle } from './Delights';
 
 function ReadingProgress() {
   let bar: HTMLDivElement | undefined;
@@ -28,10 +31,12 @@ const shortDate = (iso: string) => iso.replace(/^\d{2}(\d{2}-\d{2}-\d{2})$/, '$1
 
 export interface AppProps { path: string; article?: Article }
 const catalog = catalogData as ClientCatalog;
+const PAUSEY_CMD = 'omarchy plugin add https://github.com/lizliz404/omarchy-pausey --enable';
 
 export function App(props: AppProps) {
   const route = parseRoute(props.path);
   const [language, setLanguage] = createSignal<Language>('zh');
+  const [theme, setTheme] = createSignal<'light' | 'dark'>('light');
   const [query, setQuery] = createSignal('');
   const [category, setCategory] = createSignal('');
   const t = () => language() === 'zh' ? zh : en;
@@ -48,6 +53,7 @@ export function App(props: AppProps) {
     try {
       const storedLanguage = localStorage.getItem('liz-frontier-language');
       if (storedLanguage === 'en' || storedLanguage === 'zh') setLanguage(storedLanguage);
+      if (localStorage.getItem('liz-theme') === 'dark') setTheme('dark');
     } catch { /* Preferences are optional. */ }
     const sync = () => {
       const params = new URLSearchParams(window.location.search);
@@ -60,6 +66,12 @@ export function App(props: AppProps) {
     return () => window.removeEventListener('popstate', sync);
   });
   createEffect(() => language(), value => { document.documentElement.lang = value; });
+  createEffect(() => theme(), value => {
+    if (value === 'dark') document.documentElement.dataset.theme = 'dark';
+    else delete document.documentElement.dataset.theme;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    metaTheme?.setAttribute('content', value === 'dark' ? '#0e1621' : '#f7faf9');
+  });
 
   function setFilter(value: string, nextCategory = category()) {
     setQuery(value);
@@ -74,6 +86,11 @@ export function App(props: AppProps) {
     const next = isZh() ? 'en' : 'zh';
     setLanguage(next);
     try { localStorage.setItem('liz-frontier-language', next); } catch { /* Preference is optional. */ }
+  }
+  function toggleTheme() {
+    const next = theme() === 'light' ? 'dark' : 'light';
+    setTheme(next);
+    try { localStorage.setItem('liz-theme', next); } catch { /* Preference is optional. */ }
   }
 
   const ArticleRows = (p: { articles: ArticleMeta[] }) => (
@@ -118,15 +135,19 @@ export function App(props: AppProps) {
     <a class="skip" href="#main">{t()['a11y.skip_to_content']}</a>
     <header {...stylex.attrs(s.header)}>
       <div {...stylex.attrs(s.shell, s.headerInner)} data-koi-block>
-        <Show when={isHome} fallback={<a href="/" {...stylex.attrs(s.brand)} aria-label="LizLiz — Home">LizLiz</a>}>
-          <h1 {...stylex.attrs(s.brandHeading)}><a href="/" {...stylex.attrs(s.brand)}>LizLiz</a></h1>
-        </Show>
+        <div {...stylex.attrs(s.brandCluster)}>
+          <Show when={isHome} fallback={<a href="/" {...stylex.attrs(s.brand)} aria-label="LizLiz — Home">LizLiz</a>}>
+            <h1 {...stylex.attrs(s.brandHeading)}><a href="/" {...stylex.attrs(s.brand)}>LizLiz</a></h1>
+          </Show>
+          <Show when={isHome}><GreetingCue words={isZh() ? ['你好', 'Hello'] : ['Hello', '你好']}/></Show>
+        </div>
         <div {...stylex.attrs(s.navGroup)}>
           <nav aria-label={t()['nav.primary']} {...stylex.attrs(s.nav)}>
             <a href="/articles/" {...stylex.attrs(s.navLink, active === 'articles' && s.navCurrent)} aria-current={active === 'articles' ? 'page' : undefined}>{t()['nav.writing']}</a>
             <a href="https://github.com/lizliz404/agent-skills" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.navLink)}>{t()['nav.skills']}</a>
             <a href="https://brainrush.run/" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.navLink)}>brainrush.run</a>
           </nav>
+          <ThemeToggle theme={theme()} onToggle={toggleTheme} label={theme() === 'light' ? 'Switch to dark theme' : 'Switch to light theme'} title={theme() === 'light' ? say('切换到海夜', 'Switch to Night') : say('切换到日光', 'Switch to Day')}/>
           <button type="button" {...stylex.attrs(s.button, s.quiet)} onClick={changeLanguage} aria-label={isZh() ? 'Switch to English' : '切换中文'}><Icon name="Translate" size="lg"/></button>
         </div>
       </div>
@@ -148,14 +169,24 @@ export function App(props: AppProps) {
             <h2 id="projects-heading" {...stylex.attrs(s.sectionTitle)}>{t()['section.projects']}</h2>
           </div>
           <ProjectsMarquee projects={catalog.projects} label={t()['section.projects']}/>
-          <p {...stylex.attrs(s.projectsNote)}><a href="/pausey/">{t()['projects.pausey']}</a></p>
         </section>
         <section id="writing" aria-labelledby="writing-heading" {...stylex.attrs(s.homeSection)} data-koi-block>
           <div {...stylex.attrs(s.sectionHeader)}>
             <h2 id="writing-heading" {...stylex.attrs(s.sectionTitle)}>{t()['section.writing']}</h2>
-            <a href="/articles/" {...stylex.attrs(s.sectionMore)}>{say('全部文章', 'All writing')}</a>
+            <ScribbleLink href="/articles/" color="sky" note={say(`${catalog.articles.length} 篇`, `${catalog.articles.length} posts`)}>
+              <span {...stylex.attrs(s.sectionMore)}>{say('全部文章', 'All writing')}</span>
+            </ScribbleLink>
           </div>
           <ArticleRows articles={homeArticles}/>
+        </section>
+        <section id="activity" aria-labelledby="activity-heading" {...stylex.attrs(s.homeSection)} data-koi-block>
+          <div {...stylex.attrs(s.sectionHeader)}>
+            <h2 id="activity-heading" {...stylex.attrs(s.sectionTitle)}>{t()['section.activity']}</h2>
+            <ScribbleLink href="https://github.com/lizliz404" color="jade" note="@lizliz404" external>
+              <span {...stylex.attrs(s.sectionMore)}>GitHub</span>
+            </ScribbleLink>
+          </div>
+          <HeatmapSnake isZh={isZh()}/>
         </section>
       </Show>
 
@@ -174,8 +205,11 @@ export function App(props: AppProps) {
           <div class="prose">
             <p>{t()['pausey.status']}</p>
             <p>{t()['pausey.install']}</p>
-            <pre><code>omarchy plugin add https://github.com/lizliz404/omarchy-pausey --enable</code></pre>
-            <p><a href="https://github.com/lizliz404/omarchy-pausey" target="_blank" rel="noopener noreferrer">{t()['pausey.github']}</a></p>
+            <pre><code>{PAUSEY_CMD}</code></pre>
+            <div {...stylex.attrs(s.codeCopyRow)}>
+              <CopyButton value={PAUSEY_CMD} label={say('复制安装命令', 'Copy install command')} copiedLabel={say('已复制命令', 'Command copied')} text={say('复制命令', 'Copy command')}/>
+            </div>
+            <p><ScribbleLink href="https://github.com/lizliz404/omarchy-pausey" color="sky" note="GitHub" external>{t()['pausey.github']}</ScribbleLink></p>
             <p><a href="/">{t()['pausey.back']}</a></p>
           </div>
         </div>
@@ -235,6 +269,6 @@ export function App(props: AppProps) {
         <a href="/" {...stylex.attrs(s.button)}>{t()['not_found.home']}</a>
       </Show>
     </main>
-    <footer {...stylex.attrs(s.shell, s.footer)}><span>lizliz.xyz © 2026</span></footer>
+    <HorizonFooter isZh={isZh()} theme={theme()}/>
   </>;
 }

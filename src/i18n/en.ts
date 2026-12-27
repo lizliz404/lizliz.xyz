@@ -5,8 +5,8 @@ const en = {
   "nav.skills": "Skills",
 
   "section.projects": "Projects",
-  "projects.pausey": "Pausey — break reminder plugin for Omarchy",
   "section.writing": "Writing",
+  "section.activity": "Activity",
 
   "articles.back": "← Articles",
   "articles.min_read": "min read",

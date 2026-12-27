@@ -7,8 +7,8 @@ const zh: Translations = {
   "nav.skills": "Skills",
 
   "section.projects": "项目",
-  "projects.pausey": "Pausey — Omarchy 休息提醒插件",
   "section.writing": "写作",
+  "section.activity": "动态",
 
   "articles.back": "← 文章",
   "articles.min_read": "分钟阅读",

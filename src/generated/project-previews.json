@@ -46,5 +46,13 @@
     "description": "106 位志愿者、4779 条消息、23 天：一个群聊如何临时撑起整场活动。中英双语数据叙事。",
     "iconUrl": "https://lizliz.xyz/favicon.svg",
     "ogImage": "https://lizliz.xyz/adventurex-2026/og.png"
+  },
+  {
+    "kind": "site",
+    "url": "https://lizliz.xyz/pausey/",
+    "title": "Pausey — Break reminder plugin for Omarchy",
+    "description": "Tracks active desktop time on Omarchy and shows a full-screen break when it is time to rest.",
+    "iconUrl": "/assets/icons/pausey.svg",
+    "ogImage": "/og/pausey.png"
   }
 ]
