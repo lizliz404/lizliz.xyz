@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <title>Runway Commerce</title>
-  <rect width="64" height="64" rx="16" fill="#1F2B24"/>
-  <path d="M25 16h14l11 34H14L25 16Z" fill="#F4F2EC" fill-opacity="0.14"/>
-  <path d="M27 16 19 50M37 16l8 34" stroke="#F4F2EC" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M32 24v4M32 33v4M32 42v4" stroke="#F4F2EC" stroke-width="2.5" stroke-linecap="round"/>
-  <circle cx="32" cy="14" r="5" fill="#C85A32"/>
+  <rect width="64" height="64" rx="14" fill="#1F2B24"/>
+  <path d="M23 14H41L50 50H14L23 14Z" stroke="#F4F2EC" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M32 14V50" stroke="#C85A32" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M20.2 36H43.8" stroke="#F4F2EC" stroke-width="1.6" stroke-opacity="0.45"/>
 </svg>

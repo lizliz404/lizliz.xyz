@@ -41,7 +41,15 @@
         "materialNote": "100% Belgian Flax Linen",
         "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
         "rawImage": "raw/pieces/look-01-a.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "care": "Machine wash cold on gentle cycle with mild detergent. Line dry in shade and steam while slightly damp for relaxed architectural drape.",
+        "fitNote": "Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.7,
+          "count": 18
+        }
       },
       {
         "id": "look-01-b",
@@ -62,7 +70,15 @@
         "materialNote": "100% Belgian Flax Linen",
         "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
         "rawImage": "raw/pieces/look-01-b.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "care": "Machine wash cold on gentle cycle with mild detergent. Line dry in shade and steam while slightly damp for relaxed architectural drape.",
+        "fitNote": "Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 29
+        }
       },
       {
         "id": "look-01-c",
@@ -81,7 +97,15 @@
         "materialNote": "Hand-Braided Madagascar Raffia",
         "sizingNote": "One size",
         "rawImage": "raw/pieces/look-01-c.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "care": "Wipe clean with a soft dry cloth after wear. Condition leather lightly once a season and store in the breathable cotton dust bag away from direct heat.",
+        "fitNote": "Relaxed architectural silhouette designed to drape cleanly without clinging (One size). Take your usual size for the editorial fit shown.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 40
+        }
       },
       {
         "id": "look-01-d",
@@ -101,7 +125,15 @@
         "crossStoreLabel": "Shop in Aurelia Stacks",
         "materialNote": "18k Gold Vermeil on Recycled Sterling Silver",
         "sizingNote": "One size",
-        "rawImage": "raw/pieces/look-01-d.png"
+        "rawImage": "raw/pieces/look-01-d.png",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "Curated universal proportion (One size). Pairs effortlessly across seasonal looks.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.7,
+          "count": 51
+        }
       }
     ],
     "indexLabel": "01"
@@ -148,7 +180,15 @@
         "materialNote": "100% 22-Momme Mulberry Silk",
         "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
         "rawImage": "raw/pieces/look-02-a.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "care": "Dry clean recommended, or hand wash cold with pH-neutral silk detergent. Steam lightly on reverse while damp; never wring.",
+        "fitNote": "Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 25
+        }
       },
       {
         "id": "look-02-b",
@@ -169,7 +209,15 @@
         "materialNote": "Italian Tropical Wool Blend",
         "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
         "rawImage": "raw/pieces/look-02-b.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "care": "Hand wash cold with gentle wool wash and reshape flat on a towel to dry. Fold rather than hang to preserve knit structure.",
+        "fitNote": "Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 36
+        }
       },
       {
         "id": "look-02-c",
@@ -189,7 +237,15 @@
         "materialNote": "Full-Grain Italian Calfskin & Brushed Brass",
         "sizingNote": "Sizes S/M · M/L · default S/M",
         "rawImage": "raw/pieces/look-02-c.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "care": "Cold gentle wash or professional dry clean. Steam on low heat to maintain crisp tailoring lines.",
+        "fitNote": "Curated universal proportion (Sizes S/M · M/L · default S/M). Pairs effortlessly across seasonal looks.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.7,
+          "count": 47
+        }
       },
       {
         "id": "look-02-d",
@@ -209,7 +265,15 @@
         "crossStoreLabel": "Shop in Aurelia Stacks",
         "materialNote": "18k Gold Vermeil (Hollow-Core Featherweight)",
         "sizingNote": "One size",
-        "rawImage": "raw/pieces/look-02-d.png"
+        "rawImage": "raw/pieces/look-02-d.png",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "Curated universal proportion (One size). Pairs effortlessly across seasonal looks.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 24
+        }
       }
     ],
     "indexLabel": "02"
@@ -256,7 +320,15 @@
         "materialNote": "100% 30-Momme Heavy Mulberry Silk",
         "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
         "rawImage": "raw/pieces/look-03-a.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "care": "Dry clean recommended, or hand wash cold with pH-neutral silk detergent. Steam lightly on reverse while damp; never wring.",
+        "fitNote": "Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 32
+        }
       },
       {
         "id": "look-03-b",
@@ -275,7 +347,15 @@
         "materialNote": "100% Grade-A Gauze Cashmere",
         "sizingNote": "One size",
         "rawImage": "raw/pieces/look-03-b.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "care": "Hand wash cold with gentle wool wash and reshape flat on a towel to dry. Fold rather than hang to preserve knit structure.",
+        "fitNote": "Relaxed architectural silhouette designed to drape cleanly without clinging (One size). Take your usual size for the editorial fit shown.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.7,
+          "count": 43
+        }
       },
       {
         "id": "look-03-c",
@@ -298,7 +378,15 @@
         "materialNote": "Supple Lambskin Leather",
         "sizingNote": "Sizes 36 · 37 · 38 · 39 · 40 · default 38",
         "rawImage": "raw/pieces/look-03-c.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "care": "Wipe clean with a soft dry cloth after wear. Condition leather lightly once a season and store in the breathable cotton dust bag away from direct heat.",
+        "fitNote": "True to European sizing (Sizes 36 · 37 · 38 · 39 · 40 · default 38). Half sizes should size up for unlined leather comfort.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 20
+        }
       },
       {
         "id": "look-03-d",
@@ -318,7 +406,15 @@
         "crossStoreLabel": "Shop in Aurelia Stacks",
         "materialNote": "Freshwater Baroque Pearls & 18k Gold",
         "sizingNote": "One size",
-        "rawImage": "raw/pieces/look-03-d.png"
+        "rawImage": "raw/pieces/look-03-d.png",
+        "care": "Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.",
+        "fitNote": "Curated universal proportion (One size). Pairs effortlessly across seasonal looks.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 31
+        }
       }
     ],
     "indexLabel": "03"
@@ -365,7 +461,15 @@
         "materialNote": "70% Organic Merino, 30% Mongolian Cashmere",
         "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
         "rawImage": "raw/pieces/look-04-a.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "care": "Hand wash cold with gentle wool wash and reshape flat on a towel to dry. Fold rather than hang to preserve knit structure.",
+        "fitNote": "Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.7,
+          "count": 39
+        }
       },
       {
         "id": "look-04-b",
@@ -386,7 +490,15 @@
         "materialNote": "70% Organic Merino, 30% Mongolian Cashmere",
         "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
         "rawImage": "raw/pieces/look-04-b.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "care": "Hand wash cold with gentle wool wash and reshape flat on a towel to dry. Fold rather than hang to preserve knit structure.",
+        "fitNote": "Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 50
+        }
       },
       {
         "id": "look-04-c",
@@ -407,7 +519,15 @@
         "materialNote": "70% Organic Merino, 30% Mongolian Cashmere",
         "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
         "rawImage": "raw/pieces/look-04-c.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "care": "Hand wash cold with gentle wool wash and reshape flat on a towel to dry. Fold rather than hang to preserve knit structure.",
+        "fitNote": "Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 27
+        }
       },
       {
         "id": "look-04-d",
@@ -427,7 +547,15 @@
         "crossStoreLabel": "Shop in Aurelia Stacks",
         "materialNote": "18k Gold Vermeil on Recycled Sterling Silver",
         "sizingNote": "One size",
-        "rawImage": "raw/pieces/look-04-d.png"
+        "rawImage": "raw/pieces/look-04-d.png",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "Curated universal proportion (One size). Pairs effortlessly across seasonal looks.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.7,
+          "count": 38
+        }
       }
     ],
     "indexLabel": "04"
@@ -474,7 +602,15 @@
         "materialNote": "100% Washed Belgian Linen",
         "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
         "rawImage": "raw/pieces/look-05-a.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "care": "Machine wash cold on gentle cycle with mild detergent. Line dry in shade and steam while slightly damp for relaxed architectural drape.",
+        "fitNote": "Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 46
+        }
       },
       {
         "id": "look-05-b",
@@ -495,7 +631,15 @@
         "materialNote": "100% Crisp Belgian Linen",
         "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
         "rawImage": "raw/pieces/look-05-b.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "care": "Machine wash cold on gentle cycle with mild detergent. Line dry in shade and steam while slightly damp for relaxed architectural drape.",
+        "fitNote": "Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 23
+        }
       },
       {
         "id": "look-05-c",
@@ -514,7 +658,15 @@
         "materialNote": "100% Natural Raffia Palm",
         "sizingNote": "One size",
         "rawImage": "raw/pieces/look-05-c.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "care": "Wipe clean with a soft dry cloth after wear. Condition leather lightly once a season and store in the breathable cotton dust bag away from direct heat.",
+        "fitNote": "Curated universal proportion (One size). Pairs effortlessly across seasonal looks.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.7,
+          "count": 34
+        }
       },
       {
         "id": "look-05-d",
@@ -535,7 +687,15 @@
         "crossStoreLabel": "Shop in Aurelia Stacks",
         "materialNote": "18k Gold Vermeil on Recycled Brass",
         "sizingNote": "Sizes S/M · M/L · default S/M",
-        "rawImage": "raw/pieces/look-05-d.png"
+        "rawImage": "raw/pieces/look-05-d.png",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "Curated universal proportion (Sizes S/M · M/L · default S/M). Pairs effortlessly across seasonal looks.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 45
+        }
       }
     ],
     "indexLabel": "05"
@@ -582,7 +742,15 @@
         "materialNote": "100% Extra-Fine Australian Merino Wool",
         "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
         "rawImage": "raw/pieces/look-06-a.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "care": "Hand wash cold with gentle wool wash and reshape flat on a towel to dry. Fold rather than hang to preserve knit structure.",
+        "fitNote": "Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 19
+        }
       },
       {
         "id": "look-06-b",
@@ -603,7 +771,15 @@
         "materialNote": "100% Organic Long-Staple Cotton Poplin",
         "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
         "rawImage": "raw/pieces/look-06-b.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "care": "Cold gentle wash or professional dry clean. Steam on low heat to maintain crisp tailoring lines.",
+        "fitNote": "Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.7,
+          "count": 30
+        }
       },
       {
         "id": "look-06-c",
@@ -624,7 +800,15 @@
         "materialNote": "Japanese Fluid Crepe Twill",
         "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
         "rawImage": "raw/pieces/look-06-c.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "care": "Cold gentle wash or professional dry clean. Steam on low heat to maintain crisp tailoring lines.",
+        "fitNote": "Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 41
+        }
       },
       {
         "id": "look-06-d",
@@ -646,7 +830,15 @@
         "crossStoreLabel": "Shop in Aurelia Stacks",
         "materialNote": "Recycled 925 Sterling Silver (Rhodium Plated)",
         "sizingNote": "Sizes 6 · 7 · 8 · default 7",
-        "rawImage": "raw/pieces/look-06-d.png"
+        "rawImage": "raw/pieces/look-06-d.png",
+        "care": "Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.",
+        "fitNote": "Curated universal proportion (Sizes 6 · 7 · 8 · default 7). Pairs effortlessly across seasonal looks.",
+        "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 18
+        }
       }
     ],
     "indexLabel": "06"

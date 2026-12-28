@@ -1,131 +1,113 @@
-# Runway Atelier — MAISON VERA & AURELIA STACK
+# Runway Commerce — Motion-First Boutique Demos
 
-> Interactive independent-commerce storefronts by founder Vera Lin (@veralin.atelier). Built on Astro 5 static semantic HTML + React 19 WebGL stacked-alpha runway islands for instant human discovery and zero-JS AI/search crawler legibility.
+> Two standalone motion-first DTC boutique storefronts with transparent-background runway videos, curated bundle pricing, 48 individual SKU detail pages, and AI + human backup concierge.
 
-## Machine-Readable Endpoints
+- Dual-Store Hub: https://lizliz.xyz/runway/
+- Machine-Readable Catalog JSON: https://lizliz.xyz/runway/catalog.json
+- XML Sitemap: https://lizliz.xyz/runway/sitemap.xml
 
-- [Structured Catalog JSON](https://lizliz.xyz/runway/catalog.json): Full machine-readable catalog across all stores, looks, pieces, materials, sizes, and bundle discounts.
-- [XML Sitemap](https://lizliz.xyz/runway/sitemap.xml): Complete index of storefront and per-look editorial landing pages.
-- [Robots Policy](https://lizliz.xyz/runway/robots.txt): Crawler directives welcoming search engines and AI search agents.
+## MAISON VERA
+- Storefront: https://lizliz.xyz/runway/apparel/
+- Tagline: Fluid Silhouettes · Effortless Drape
+- Concierge: Maison Vera Concierge (Human backup: Atelier Client Services · concierge@maisonvera.example · Mon–Sat · 09:00–19:00 CET)
 
-## Storefronts
-
-- [MAISON VERA](https://lizliz.xyz/runway/apparel/): Fluid Silhouettes · Effortless Drape (6 curated looks, 24 pieces, curated by Vera Lin / @veralin.atelier).
-  - Positioning: Built around forgiving drape, natural fibers, and zero-friction dressing. Every Maison Vera silhouette is cut with generous ease—Belgian flax linen, liquid mulberry silk, and brushed cashmere knits that move with the body rather than against it. Each look is styled alongside our sister jewelry studio, Aurelia Stacks, so one wardrobe moves effortlessly from sunlit coastal mornings to quiet gallery dinners.
-  - Optional Gift Presentation: Linen Garment Bag & Note (+$12.00)
-- [AURELIA STACK](https://lizliz.xyz/runway/jewelry/): Sculptural Everyday Jewelry · Curated to Layer (6 curated stacks, 24 pieces, curated by Vera Lin / @veralin.atelier).
-  - Positioning: Aurelia Stack is the jewelry line by Vera Lin, the founder behind Maison Vera. The same eye that cuts forgiving, fluid silhouettes now curates ear, neck, hand and wrist pieces in 18k gold vermeil, recycled sterling silver and freshwater pearls—designed as complete stacks that layer in seconds, need no sizing guesswork, and sit naturally inside an open Maison Vera collar.
-  - Optional Gift Presentation: Velvet Keepsake Box & Gift Card (+$18.00)
-
-## MAISON VERA (https://lizliz.xyz/runway/apparel/)
-
-### [LOOK 01: The Amalfi Linen Set](https://lizliz.xyz/runway/apparel/looks/look-01/) — $730.40 (Bundle Save 12%)
+### LOOK 01 — The Amalfi Linen Set ($730.40, Save 12%)
+- Look Page: https://lizliz.xyz/runway/apparel/looks/look-01/
 - Subtitle: Warm Sand Belgian Linen Overshirt & Fluid Wide Trousers
-- Occasion: RESORT | Material: LINEN | Tags: RESORT, LINEN, RELAXED FIT
-- Pieces:
-  - **Relaxed Belgian Linen Overshirt** (TOPS) — $240.00 | Material: 100% Belgian Flax Linen | Sizing: Sizes XS/S · M/L · XL · default XS/S | Sizes: XS/S, M/L, XL
-  - **Fluid Wide-Leg Linen Trousers** (BOTTOMS) — $260.00 | Material: 100% Belgian Flax Linen | Sizing: Sizes XS/S · M/L · XL · default XS/S | Sizes: XS/S, M/L, XL
-  - **Hand-Woven Natural Raffia Tote** (BAGS) — $185.00 | Material: Hand-Braided Madagascar Raffia | Sizing: One size | Sizes: ONE SIZE
-  - **Aurelia Layered 18k Gold Chain Necklace** (JEWELRY) — $145.00 | Material: 18k Gold Vermeil on Recycled Sterling Silver | Sizing: One size | Sizes: ONE SIZE
+  - [Relaxed Belgian Linen Overshirt](https://lizliz.xyz/runway/apparel/products/look-01-a/) — $240.00 · 100% Belgian Flax Linen
+  - [Fluid Wide-Leg Linen Trousers](https://lizliz.xyz/runway/apparel/products/look-01-b/) — $260.00 · 100% Belgian Flax Linen
+  - [Hand-Woven Natural Raffia Tote](https://lizliz.xyz/runway/apparel/products/look-01-c/) — $185.00 · Hand-Braided Madagascar Raffia
+  - [Aurelia Layered 18k Gold Chain Necklace](https://lizliz.xyz/runway/apparel/products/look-01-d/) — $145.00 · 18k Gold Vermeil on Recycled Sterling Silver
 
-### [LOOK 02: The Gallery Silk Edit](https://lizliz.xyz/runway/apparel/looks/look-02/) — $803.44 (Bundle Save 12%)
+### LOOK 02 — The Gallery Silk Edit ($803.44, Save 12%)
+- Look Page: https://lizliz.xyz/runway/apparel/looks/look-02/
 - Subtitle: Champagne Silk Satin Draped Blouse & Charcoal Tailored Trousers
-- Occasion: WORK | Material: SILK | Tags: WORK, SILK, TAILORED FLUID
-- Pieces:
-  - **Champagne Silk Satin Draped Blouse** (TOPS) — $310.00 | Material: 100% 22-Momme Mulberry Silk | Sizing: Sizes XS/S · M/L · XL · default XS/S | Sizes: XS/S, M/L, XL
-  - **Charcoal Tailored Fluid Wide Trousers** (BOTTOMS) — $340.00 | Material: Italian Tropical Wool Blend | Sizing: Sizes XS/S · M/L · XL · default XS/S | Sizes: XS/S, M/L, XL
-  - **Minimalist Calfskin Leather Belt** (ACCESSORIES) — $135.00 | Material: Full-Grain Italian Calfskin & Brushed Brass | Sizing: Sizes S/M · M/L · default S/M | Sizes: S/M, M/L
-  - **Aurelia Sculptural Gold Dome Hoops** (JEWELRY) — $128.00 | Material: 18k Gold Vermeil (Hollow-Core Featherweight) | Sizing: One size | Sizes: ONE SIZE
+  - [Champagne Silk Satin Draped Blouse](https://lizliz.xyz/runway/apparel/products/look-02-a/) — $310.00 · 100% 22-Momme Mulberry Silk
+  - [Charcoal Tailored Fluid Wide Trousers](https://lizliz.xyz/runway/apparel/products/look-02-b/) — $340.00 · Italian Tropical Wool Blend
+  - [Minimalist Calfskin Leather Belt](https://lizliz.xyz/runway/apparel/products/look-02-c/) — $135.00 · Full-Grain Italian Calfskin & Brushed Brass
+  - [Aurelia Sculptural Gold Dome Hoops](https://lizliz.xyz/runway/apparel/products/look-02-d/) — $128.00 · 18k Gold Vermeil (Hollow-Core Featherweight)
 
-### [LOOK 03: The Evening Bias Slip](https://lizliz.xyz/runway/apparel/looks/look-03/) — $1,047.20 (Bundle Save 12%)
+### LOOK 03 — The Evening Bias Slip ($1,047.20, Save 12%)
+- Look Page: https://lizliz.xyz/runway/apparel/looks/look-03/
 - Subtitle: Espresso Bias-Cut Silk Midi Dress & Sheer Cashmere Shawl
-- Occasion: DINNER | Material: SILK | Tags: DINNER, SILK, BIAS CUT
-- Pieces:
-  - **Espresso Bias-Cut Silk Midi Dress** (DRESSES) — $420.00 | Material: 100% 30-Momme Heavy Mulberry Silk | Sizing: Sizes XS/S · M/L · XL · default XS/S | Sizes: XS/S, M/L, XL
-  - **Sheer Mongolian Cashmere Shawl Wrap** (OUTERWEAR) — $290.00 | Material: 100% Grade-A Gauze Cashmere | Sizing: One size | Sizes: ONE SIZE
-  - **Espresso Strappy Low-Heeled Mules** (FOOTWEAR) — $315.00 | Material: Supple Lambskin Leather | Sizing: Sizes 36 · 37 · 38 · 39 · 40 · default 38 | Sizes: 36, 37, 38, 39, 40
-  - **Aurelia Baroque Pearl Drop Earrings** (JEWELRY) — $165.00 | Material: Freshwater Baroque Pearls & 18k Gold | Sizing: One size | Sizes: ONE SIZE
+  - [Espresso Bias-Cut Silk Midi Dress](https://lizliz.xyz/runway/apparel/products/look-03-a/) — $420.00 · 100% 30-Momme Heavy Mulberry Silk
+  - [Sheer Mongolian Cashmere Shawl Wrap](https://lizliz.xyz/runway/apparel/products/look-03-b/) — $290.00 · 100% Grade-A Gauze Cashmere
+  - [Espresso Strappy Low-Heeled Mules](https://lizliz.xyz/runway/apparel/products/look-03-c/) — $315.00 · Supple Lambskin Leather
+  - [Aurelia Baroque Pearl Drop Earrings](https://lizliz.xyz/runway/apparel/products/look-03-d/) — $165.00 · Freshwater Baroque Pearls & 18k Gold
 
-### [LOOK 04: The Sunday Cashmere Set](https://lizliz.xyz/runway/apparel/looks/look-04/) — $865.04 (Bundle Save 12%)
+### LOOK 04 — The Sunday Cashmere Set ($865.04, Save 12%)
+- Look Page: https://lizliz.xyz/runway/apparel/looks/look-04/
 - Subtitle: Oatmeal Ribbed Cashmere-Blend Cardigan & Wide Lounge Knit
-- Occasion: LOUNGE | Material: KNIT | Tags: LOUNGE, KNIT, THREE-PIECE SET
-- Pieces:
-  - **Oatmeal Ribbed Cashmere-Blend Cardigan** (KNITWEAR) — $380.00 | Material: 70% Organic Merino, 30% Mongolian Cashmere | Sizing: Sizes XS/S · M/L · XL · default XS/S | Sizes: XS/S, M/L, XL
-  - **Ribbed Knit Wide-Leg Lounge Pants** (BOTTOMS) — $320.00 | Material: 70% Organic Merino, 30% Mongolian Cashmere | Sizing: Sizes XS/S · M/L · XL · default XS/S | Sizes: XS/S, M/L, XL
-  - **Fine-Ribbed Cashmere-Blend Tank** (TOPS) — $165.00 | Material: 70% Organic Merino, 30% Mongolian Cashmere | Sizing: Sizes XS/S · M/L · XL · default XS/S | Sizes: XS/S, M/L, XL
-  - **Aurelia Delicate Gold Pendant Chain** (JEWELRY) — $118.00 | Material: 18k Gold Vermeil on Recycled Sterling Silver | Sizing: One size | Sizes: ONE SIZE
+  - [Oatmeal Ribbed Cashmere-Blend Cardigan](https://lizliz.xyz/runway/apparel/products/look-04-a/) — $380.00 · 70% Organic Merino, 30% Mongolian Cashmere
+  - [Ribbed Knit Wide-Leg Lounge Pants](https://lizliz.xyz/runway/apparel/products/look-04-b/) — $320.00 · 70% Organic Merino, 30% Mongolian Cashmere
+  - [Fine-Ribbed Cashmere-Blend Tank](https://lizliz.xyz/runway/apparel/products/look-04-c/) — $165.00 · 70% Organic Merino, 30% Mongolian Cashmere
+  - [Aurelia Delicate Gold Pendant Chain](https://lizliz.xyz/runway/apparel/products/look-04-d/) — $118.00 · 18k Gold Vermeil on Recycled Sterling Silver
 
-### [LOOK 05: The Terracotta Resort Edit](https://lizliz.xyz/runway/apparel/looks/look-05/) — $651.20 (Bundle Save 12%)
+### LOOK 05 — The Terracotta Resort Edit ($651.20, Save 12%)
+- Look Page: https://lizliz.xyz/runway/apparel/looks/look-05/
 - Subtitle: Terracotta Linen Wrap Midi Skirt & Crisp Cropped Linen Tunic
-- Occasion: RESORT | Material: LINEN | Tags: RESORT, LINEN, WRAP SILHOUETTE
-- Pieces:
-  - **Terracotta Rust Linen Wrap Midi Skirt** (BOTTOMS) — $245.00 | Material: 100% Washed Belgian Linen | Sizing: Sizes XS/S · M/L · XL · default XS/S | Sizes: XS/S, M/L, XL
-  - **Crisp Cropped Boxy Linen Tunic** (TOPS) — $195.00 | Material: 100% Crisp Belgian Linen | Sizing: Sizes XS/S · M/L · XL · default XS/S | Sizes: XS/S, M/L, XL
-  - **Wide-Brim Hand-Braided Raffia Sun Hat** (ACCESSORIES) — $125.00 | Material: 100% Natural Raffia Palm | Sizing: One size | Sizes: ONE SIZE
-  - **Aurelia Stacked Sculptural Gold Bangles (Set of 3)** (JEWELRY) — $175.00 | Material: 18k Gold Vermeil on Recycled Brass | Sizing: Sizes S/M · M/L · default S/M | Sizes: S/M, M/L
+  - [Terracotta Rust Linen Wrap Midi Skirt](https://lizliz.xyz/runway/apparel/products/look-05-a/) — $245.00 · 100% Washed Belgian Linen
+  - [Crisp Cropped Boxy Linen Tunic](https://lizliz.xyz/runway/apparel/products/look-05-b/) — $195.00 · 100% Crisp Belgian Linen
+  - [Wide-Brim Hand-Braided Raffia Sun Hat](https://lizliz.xyz/runway/apparel/products/look-05-c/) — $125.00 · 100% Natural Raffia Palm
+  - [Aurelia Stacked Sculptural Gold Bangles (Set of 3)](https://lizliz.xyz/runway/apparel/products/look-05-d/) — $175.00 · 18k Gold Vermeil on Recycled Brass
 
-### [LOOK 06: The Studio Pleat Layer](https://lizliz.xyz/runway/apparel/looks/look-06/) — $777.04 (Bundle Save 12%)
+### LOOK 06 — The Studio Pleat Layer ($777.04, Save 12%)
+- Look Page: https://lizliz.xyz/runway/apparel/looks/look-06/
 - Subtitle: Slate Blue Merino Knit Vest, Oversized Poplin & Pleated Midi
-- Occasion: WORK | Material: KNIT | Tags: WORK, KNIT, ARCHITECTURAL
-- Pieces:
-  - **Slate Blue Fine-Merino Sleeveless Knit Vest** (KNITWEAR) — $235.00 | Material: 100% Extra-Fine Australian Merino Wool | Sizing: Sizes XS/S · M/L · XL · default XS/S | Sizes: XS/S, M/L, XL
-  - **Crisp Oversized White Cotton Poplin Shirt** (TOPS) — $215.00 | Material: 100% Organic Long-Staple Cotton Poplin | Sizing: Sizes XS/S · M/L · XL · default XS/S | Sizes: XS/S, M/L, XL
-  - **Charcoal Fluid Knife-Pleated Midi Skirt** (BOTTOMS) — $295.00 | Material: Japanese Fluid Crepe Twill | Sizing: Sizes XS/S · M/L · XL · default XS/S | Sizes: XS/S, M/L, XL
-  - **Aurelia Minimalist Sterling Silver Ring Stack** (JEWELRY) — $138.00 | Material: Recycled 925 Sterling Silver (Rhodium Plated) | Sizing: Sizes 6 · 7 · 8 · default 7 | Sizes: 6, 7, 8
+  - [Slate Blue Fine-Merino Sleeveless Knit Vest](https://lizliz.xyz/runway/apparel/products/look-06-a/) — $235.00 · 100% Extra-Fine Australian Merino Wool
+  - [Crisp Oversized White Cotton Poplin Shirt](https://lizliz.xyz/runway/apparel/products/look-06-b/) — $215.00 · 100% Organic Long-Staple Cotton Poplin
+  - [Charcoal Fluid Knife-Pleated Midi Skirt](https://lizliz.xyz/runway/apparel/products/look-06-c/) — $295.00 · Japanese Fluid Crepe Twill
+  - [Aurelia Minimalist Sterling Silver Ring Stack](https://lizliz.xyz/runway/apparel/products/look-06-d/) — $138.00 · Recycled 925 Sterling Silver (Rhodium Plated)
 
+## AURELIA STACK
+- Storefront: https://lizliz.xyz/runway/jewelry/
+- Tagline: Sculptural Everyday Jewelry · Curated to Layer
+- Concierge: Aurelia Stack Stylist (Human backup: Jewelry Specialist Desk · stylists@aureliastack.example · Mon–Sat · 10:00–18:00 EST)
 
-## AURELIA STACK (https://lizliz.xyz/runway/jewelry/)
-
-### [STACK 01: The Heirloom Gold Layer](https://lizliz.xyz/runway/jewelry/looks/stack-01/) — $175.10 (Bundle Save 15%)
+### STACK 01 — The Heirloom Gold Layer ($175.10, Save 15%)
+- Look Page: https://lizliz.xyz/runway/jewelry/looks/stack-01/
 - Subtitle: Twisted Hoops, Herringbone Chain & Coin Pendant
-- Occasion: EVERYDAY | Material: GOLD | Tags: EVERYDAY, GOLD, LAYERED
-- Pieces:
-  - **Twisted Gold Hoop Earrings** (EARRINGS) — $48.00 | Material: 18k gold vermeil over recycled 925 sterling silver | Sizing: Approx. 24 mm · hinged closure · sold as a pair | Sizes: One Size
-  - **Flat Herringbone Chain Necklace** (NECKLACE) — $62.00 | Material: 18k gold vermeil, liquid-flat herringbone weave | Sizing: 16 in + 2 in extender | Sizes: 16–18 in
-  - **Antique Coin Medallion Pendant** (PENDANT) — $54.00 | Material: 18k gold vermeil coin with beaded rim on a fine cable chain | Sizing: 18 in chain | Sizes: 18 in
-  - **Oval Signet Ring** (RING) — $42.00 | Material: 18k gold vermeil, smooth oval face | Sizing: US sizes 5–8 | Sizes: 5, 6, 7, 8
+  - [Twisted Gold Hoop Earrings](https://lizliz.xyz/runway/jewelry/products/stack-01-a/) — $48.00 · 18k gold vermeil over recycled 925 sterling silver
+  - [Flat Herringbone Chain Necklace](https://lizliz.xyz/runway/jewelry/products/stack-01-b/) — $62.00 · 18k gold vermeil, liquid-flat herringbone weave
+  - [Antique Coin Medallion Pendant](https://lizliz.xyz/runway/jewelry/products/stack-01-c/) — $54.00 · 18k gold vermeil coin with beaded rim on a fine cable chain
+  - [Oval Signet Ring](https://lizliz.xyz/runway/jewelry/products/stack-01-d/) — $42.00 · 18k gold vermeil, smooth oval face
 
-### [STACK 02: The Sculpted Gold Edit](https://lizliz.xyz/runway/jewelry/looks/stack-02/) — $175.95 (Bundle Save 15%)
+### STACK 02 — The Sculpted Gold Edit ($175.95, Save 15%)
+- Look Page: https://lizliz.xyz/runway/jewelry/looks/stack-02/
 - Subtitle: Dome Hoops, Open Collar, Dome Ring & Flat Cuff
-- Occasion: WORK | Material: GOLD | Tags: WORK, GOLD, SCULPTURAL
-- Pieces:
-  - **Open Flat Collar Necklace** (NECKLACE) — $52.00 | Material: 18k gold vermeil, brushed satin flat band, open front | Sizing: Flexible open fit · approx. 13 cm inner width | Sizes: One Size
-  - **Sculptural Gold Dome Hoop Earrings** (EARRINGS) — $68.00 | Material: 18k gold vermeil, hollow lightweight dome | Sizing: Approx. 28 mm · sold as a pair | Sizes: One Size
-  - **Flat Satin Gold Cuff Bracelet** (BRACELET) — $38.00 | Material: 18k gold vermeil, brushed satin flat profile, open cuff | Sizing: Adjustable open cuff · fits most wrists | Sizes: One Size
-  - **Sculptural Gold Dome Ring** (RING) — $49.00 | Material: 18k gold vermeil, brushed satin sculptural dome | Sizing: Sizes 6–8 · Comfort-fit inner band | Sizes: 6, 7, 8
+  - [Open Flat Collar Necklace](https://lizliz.xyz/runway/jewelry/products/stack-02-a/) — $52.00 · 18k gold vermeil, brushed satin flat band, open front
+  - [Sculptural Gold Dome Hoop Earrings](https://lizliz.xyz/runway/jewelry/products/stack-02-b/) — $68.00 · 18k gold vermeil, hollow lightweight dome
+  - [Flat Satin Gold Cuff Bracelet](https://lizliz.xyz/runway/jewelry/products/stack-02-c/) — $38.00 · 18k gold vermeil, brushed satin flat profile, open cuff
+  - [Sculptural Gold Dome Ring](https://lizliz.xyz/runway/jewelry/products/stack-02-d/) — $49.00 · 18k gold vermeil, brushed satin sculptural dome
 
-### [STACK 03: The Baroque Pearl Romance](https://lizliz.xyz/runway/jewelry/looks/stack-03/) — $185.30 (Bundle Save 15%)
+### STACK 03 — The Baroque Pearl Romance ($185.30, Save 15%)
+- Look Page: https://lizliz.xyz/runway/jewelry/looks/stack-03/
 - Subtitle: Pearl Drops, Station Necklace, Pearl Ring & Pearl Bracelet
-- Occasion: DATE | Material: PEARL | Tags: DATE, EVENING, PEARL, GOLD
-- Pieces:
-  - **Baroque Pearl Drop Earrings** (EARRINGS) — $58.00 | Material: Freshwater baroque pearls on 18k gold vermeil lever hooks | Sizing: Approx. 30 mm drop · sold as a pair | Sizes: One Size
-  - **Pearl Station Necklace with Baroque Drop** (NECKLACE) — $66.00 | Material: Freshwater pearls stationed on a fine 18k gold vermeil chain with a baroque drop | Sizing: 18 in + 2 in extender | Sizes: 18–20 in
-  - **Baroque Pearl Bezel Ring** (RING) — $52.00 | Material: Single freshwater baroque pearl in an 18k gold vermeil bezel | Sizing: US sizes 5–8 · each pearl is unique | Sizes: 5, 6, 7, 8
-  - **Petite Pearl Tennis Bracelet** (BRACELET) — $42.00 | Material: Small freshwater pearls set along an 18k gold vermeil line | Sizing: 6.5 in + 1 in extender | Sizes: 6.5–7.5 in
+  - [Baroque Pearl Drop Earrings](https://lizliz.xyz/runway/jewelry/products/stack-03-a/) — $58.00 · Freshwater baroque pearls on 18k gold vermeil lever hooks
+  - [Pearl Station Necklace with Baroque Drop](https://lizliz.xyz/runway/jewelry/products/stack-03-b/) — $66.00 · Freshwater pearls stationed on a fine 18k gold vermeil chain with a baroque drop
+  - [Baroque Pearl Bezel Ring](https://lizliz.xyz/runway/jewelry/products/stack-03-c/) — $52.00 · Single freshwater baroque pearl in an 18k gold vermeil bezel
+  - [Petite Pearl Tennis Bracelet](https://lizliz.xyz/runway/jewelry/products/stack-03-d/) — $42.00 · Small freshwater pearls set along an 18k gold vermeil line
 
-### [STACK 04: The Liquid Silver Stack](https://lizliz.xyz/runway/jewelry/looks/stack-04/) — $164.90 (Bundle Save 15%)
+### STACK 04 — The Liquid Silver Stack ($164.90, Save 15%)
+- Look Page: https://lizliz.xyz/runway/jewelry/looks/stack-04/
 - Subtitle: Molten Drops, Layered Chains, Triple Band & Wave Cuff
-- Occasion: EVENING | Material: SILVER | Tags: EVENING, WORK, SILVER, SCULPTURAL
-- Pieces:
-  - **Molten Silver Drop Earrings** (EARRINGS) — $46.00 | Material: Recycled 925 sterling silver, mirror-polished organic drop | Sizing: Approx. 32 mm drop · sold as a pair | Sizes: One Size
-  - **Layered Silver Chain Necklace Duo** (NECKLACE) — $58.00 | Material: Recycled 925 sterling silver fine cable chain and paperclip link chain | Sizing: 16 in fine chain + 18 in paperclip chain | Sizes: 16–18 in
-  - **Triple Band Silver Ring** (RING) — $36.00 | Material: Recycled 925 sterling silver, three slim intertwined bands | Sizing: US sizes 5–8 | Sizes: 5, 6, 7, 8
-  - **Sculptural Wave Silver Cuff** (BRACELET) — $54.00 | Material: Recycled 925 sterling silver, undulating liquid-metal cuff | Sizing: Adjustable open cuff · fits most wrists | Sizes: One Size
+  - [Molten Silver Drop Earrings](https://lizliz.xyz/runway/jewelry/products/stack-04-a/) — $46.00 · Recycled 925 sterling silver, mirror-polished organic drop
+  - [Layered Silver Chain Necklace Duo](https://lizliz.xyz/runway/jewelry/products/stack-04-b/) — $58.00 · Recycled 925 sterling silver fine cable chain and paperclip link chain
+  - [Triple Band Silver Ring](https://lizliz.xyz/runway/jewelry/products/stack-04-c/) — $36.00 · Recycled 925 sterling silver, three slim intertwined bands
+  - [Sculptural Wave Silver Cuff](https://lizliz.xyz/runway/jewelry/products/stack-04-d/) — $54.00 · Recycled 925 sterling silver, undulating liquid-metal cuff
 
-### [STACK 05: The Tennis Sparkle Gift Set](https://lizliz.xyz/runway/jewelry/looks/stack-05/) — $187.00 (Bundle Save 15%)
+### STACK 05 — The Tennis Sparkle Gift Set ($187.00, Save 15%)
+- Look Page: https://lizliz.xyz/runway/jewelry/looks/stack-05/
 - Subtitle: Huggies, Tennis Necklace, Solitaire Ring & Tennis Bracelet
-- Occasion: GIFT | Material: GOLD | Tags: GIFT, DATE, GOLD, SPARKLE
-- Pieces:
-  - **Petite Gold Huggie Hoop Earrings** (EARRINGS) — $36.00 | Material: 18k gold vermeil, hinged huggie | Sizing: Approx. 12 mm · sold as a pair | Sizes: One Size
-  - **Gold Tennis Necklace** (NECKLACE) — $74.00 | Material: Round brilliant cubic zirconia in 18k gold vermeil prong settings | Sizing: 16 in + 2 in extender | Sizes: 16–18 in
-  - **Gold Solitaire Ring** (RING) — $48.00 | Material: Round brilliant cubic zirconia in a four-prong 18k gold vermeil setting | Sizing: US sizes 5–8 | Sizes: 5, 6, 7, 8
-  - **Gold Tennis Bracelet** (BRACELET) — $62.00 | Material: Round brilliant cubic zirconia in 18k gold vermeil settings | Sizing: 6.5 in + 1 in extender | Sizes: 6.5–7.5 in
+  - [Petite Gold Huggie Hoop Earrings](https://lizliz.xyz/runway/jewelry/products/stack-05-a/) — $36.00 · 18k gold vermeil, hinged huggie
+  - [Gold Tennis Necklace](https://lizliz.xyz/runway/jewelry/products/stack-05-b/) — $74.00 · Round brilliant cubic zirconia in 18k gold vermeil prong settings
+  - [Gold Solitaire Ring](https://lizliz.xyz/runway/jewelry/products/stack-05-c/) — $48.00 · Round brilliant cubic zirconia in a four-prong 18k gold vermeil setting
+  - [Gold Tennis Bracelet](https://lizliz.xyz/runway/jewelry/products/stack-05-d/) — $62.00 · Round brilliant cubic zirconia in 18k gold vermeil settings
 
-### [STACK 06: The Mixed Metal Chain Stack](https://lizliz.xyz/runway/jewelry/looks/stack-06/) — $171.70 (Bundle Save 15%)
+### STACK 06 — The Mixed Metal Chain Stack ($171.70, Save 15%)
+- Look Page: https://lizliz.xyz/runway/jewelry/looks/stack-06/
 - Subtitle: Two-Tone Double Hoops, Link Chain, Band Ring & Bracelet
-- Occasion: EVERYDAY | Material: MIXED | Tags: EVERYDAY, WORK, MIXED, GOLD, SILVER
-- Pieces:
-  - **Two-Tone Double Hoop Earrings** (EARRINGS) — $52.00 | Material: Recycled 925 sterling silver outer hoop with an 18k gold vermeil inner hoop | Sizing: Approx. 26 mm · sold as a pair | Sizes: One Size
-  - **Mixed Metal Oval Link Chain Necklace** (NECKLACE) — $64.00 | Material: Alternating recycled sterling silver and 18k gold vermeil oval links | Sizing: 18 in + 2 in extender | Sizes: 18–20 in
-  - **Two-Tone Wide Band Ring** (RING) — $38.00 | Material: Recycled 925 sterling silver band joined with an 18k gold vermeil band | Sizing: US sizes 5–8 | Sizes: 5, 6, 7, 8
-  - **Mixed Metal Oval Link Bracelet** (BRACELET) — $48.00 | Material: Alternating recycled sterling silver and 18k gold vermeil oval links | Sizing: 6.5 in + 1 in extender | Sizes: 6.5–7.5 in
+  - [Two-Tone Double Hoop Earrings](https://lizliz.xyz/runway/jewelry/products/stack-06-a/) — $52.00 · Recycled 925 sterling silver outer hoop with an 18k gold vermeil inner hoop
+  - [Mixed Metal Oval Link Chain Necklace](https://lizliz.xyz/runway/jewelry/products/stack-06-b/) — $64.00 · Alternating recycled sterling silver and 18k gold vermeil oval links
+  - [Two-Tone Wide Band Ring](https://lizliz.xyz/runway/jewelry/products/stack-06-c/) — $38.00 · Recycled 925 sterling silver band joined with an 18k gold vermeil band
+  - [Mixed Metal Oval Link Bracelet](https://lizliz.xyz/runway/jewelry/products/stack-06-d/) — $48.00 · Alternating recycled sterling silver and 18k gold vermeil oval links

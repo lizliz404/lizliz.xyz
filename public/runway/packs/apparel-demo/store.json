@@ -64,5 +64,25 @@
       "id": "material"
     }
   ],
-  "aiDisclosure": "Runway motion previews are AI-assisted to illustrate silhouette and drape in motion. Fabric color, weave density, and garment proportions are calibrated directly against physical studio samples."
+  "aiDisclosure": "Runway motion previews are AI-assisted to illustrate silhouette and drape in motion. Fabric color, weave density, and garment proportions are calibrated directly against physical studio samples.",
+  "support": {
+    "enabled": true,
+    "assistantName": "Maison Vera Concierge",
+    "greeting": "Welcome to Maison Vera. Ask about garment drape, Belgian linen & silk care, sizing across looks, or bundle savings—and connect with our atelier team anytime.",
+    "suggestedPrompts": [
+      "How does the Belgian Linen Overshirt fit?",
+      "How much do I save buying a complete look?",
+      "How do I care for mulberry silk and cashmere?",
+      "Shipping speed & 30-day return policy",
+      "Talk to a human stylist"
+    ],
+    "human": {
+      "label": "Atelier Client Services",
+      "email": "concierge@maisonvera.example",
+      "whatsappUrl": "https://wa.me/15550192834",
+      "hours": "Mon–Sat · 09:00–19:00 CET",
+      "sla": "Human stylist replies within 4 business hours",
+      "demoNotice": "Demo sandbox: your handoff summary is recorded locally without transmitting personal data to an external CRM."
+    }
+  }
 }

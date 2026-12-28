@@ -61,5 +61,25 @@
       ]
     }
   ],
-  "aiDisclosure": "Close-up motion previews are AI-assisted to show how each stack catches light and moves. Metal tone, pearl lustre and scale are calibrated against physical studio samples. All metal pieces use nickel-safe, hypoallergenic bases compliant with EU REACH limits for nickel release, lead and cadmium."
+  "aiDisclosure": "Close-up motion previews are AI-assisted to show how each stack catches light and moves. Metal tone, pearl lustre and scale are calibrated against physical studio samples. All metal pieces use nickel-safe, hypoallergenic bases compliant with EU REACH limits for nickel release, lead and cadmium.",
+  "support": {
+    "enabled": true,
+    "assistantName": "Aurelia Stack Stylist",
+    "greeting": "Welcome to Aurelia Stack. Ask about 18k gold vermeil care, necklace layering lengths, ring sizing, or stack savings—our jewelry specialists are behind every conversation.",
+    "suggestedPrompts": [
+      "Is 18k gold vermeil safe for daily wear?",
+      "How do I layer the Heirloom Gold chains?",
+      "How much do I save buying a complete stack?",
+      "Gift wrapping, shipping & 30-day returns",
+      "Talk to a human jeweler"
+    ],
+    "human": {
+      "label": "Jewelry Specialist Desk",
+      "email": "stylists@aureliastack.example",
+      "whatsappUrl": "https://wa.me/15550194412",
+      "hours": "Mon–Sat · 10:00–18:00 EST",
+      "sla": "Human jeweler replies within 4 business hours",
+      "demoNotice": "Demo sandbox: your handoff summary is recorded locally without transmitting personal data to an external CRM."
+    }
+  }
 }

@@ -37,7 +37,16 @@
         "defaultSize": "One Size",
         "image": "media/pieces/stack-01-a.webp",
         "rawImage": "raw/pieces/stack-01-a.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "description": "Sculpted rope-twist hoops crafted in thick 18k gold vermeil over recycled 925 sterling silver. Balanced hollow construction catches warm light from every angle while staying featherlight through long evenings.",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "Featherlight ergonomic balance designed for all-day wear (Approx. 24 mm · hinged closure · sold as a pair). Hypoallergenic nickel-free posts.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 22
+        }
       },
       {
         "id": "stack-01-b",
@@ -54,7 +63,16 @@
         "defaultSize": "16–18 in",
         "image": "media/pieces/stack-01-b.webp",
         "rawImage": "raw/pieces/stack-01-b.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "description": "A fluid, liquid-flat herringbone chain that drapes cleanly along the collarbone without kinking. Designed as the luminous base layer for pendant stacks or worn solo against open linen necklines.",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "Pre-proportioned for effortless stacking (16 in + 2 in extender). Includes a 2-inch extender chain for flexible neckline placement.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 35
+        }
       },
       {
         "id": "stack-01-c",
@@ -71,7 +89,16 @@
         "defaultSize": "18 in",
         "image": "media/pieces/stack-01-c.webp",
         "rawImage": "raw/pieces/stack-01-c.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "description": "Heirloom-inspired hammered medallion pendant framed by a micro-beaded rim and suspended on a fine 18k gold vermeil cable chain. Sits 2 inches below a 16-inch herringbone for effortless V-line proportion.",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "Pre-proportioned for effortless stacking (18 in chain). Includes a 2-inch extender chain for flexible neckline placement.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 48
+        }
       },
       {
         "id": "stack-01-d",
@@ -93,7 +120,16 @@
         "rawImage": "raw/pieces/stack-01-d.png",
         "crossStoreId": "apparel-demo",
         "crossStoreLabel": "Shop Maison Vera Looks",
-        "pairingSuggestion": "Pair with the Maison Vera Amalfi Linen Set"
+        "pairingSuggestion": "Pair with the Maison Vera Amalfi Linen Set",
+        "description": "Smooth-faced oval signet ring with a softly tapered shank in 18k gold vermeil. Polished to a warm mirror sheen for everyday pinky or index wear, solo or stacked alongside slender bands.",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "True to standard US ring sizing (US sizes 5–8). If between sizes or stacking wide bands, size up one half-size.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 61
+        }
       }
     ]
   },
@@ -136,7 +172,15 @@
         "image": "media/pieces/stack-02-a.webp",
         "rawImage": "raw/pieces/stack-02-a.png",
         "crossStoreId": null,
-        "description": "Architectural open collar that sits at the base of the neck."
+        "description": "Architectural open collar that sits at the base of the neck.",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "Pre-proportioned for effortless stacking (Flexible open fit · approx. 13 cm inner width). Includes a 2-inch extender chain for flexible neckline placement.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 31
+        }
       },
       {
         "id": "stack-02-b",
@@ -156,7 +200,15 @@
         "crossStoreId": "apparel-demo",
         "crossStoreLabel": "Shop Maison Vera Looks",
         "pairingSuggestion": "Pair with the Maison Vera Champagne Silk Satin Draped Blouse",
-        "description": "Chunky polished dome hoops with a soft mirror finish."
+        "description": "Chunky polished dome hoops with a soft mirror finish.",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "Featherlight ergonomic balance designed for all-day wear (Approx. 28 mm · sold as a pair). Hypoallergenic nickel-free posts.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 44
+        }
       },
       {
         "id": "stack-02-c",
@@ -174,7 +226,15 @@
         "image": "media/pieces/stack-02-c.webp",
         "rawImage": "raw/pieces/stack-02-c.png",
         "crossStoreId": null,
-        "description": "Slim open cuff with squared ends and a brushed satin finish."
+        "description": "Slim open cuff with squared ends and a brushed satin finish.",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "Balanced drape with smooth clasp articulation (Adjustable open cuff · fits most wrists). Fits wrists 14.5–17.5 cm comfortably.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 57
+        }
       },
       {
         "id": "stack-02-d",
@@ -193,7 +253,16 @@
         "defaultSize": "6",
         "image": "media/pieces/stack-02-d.webp",
         "rawImage": "raw/pieces/stack-02-d.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "description": "Architectural high-crown dome ring finished in brushed satin 18k gold vermeil. Comfort-fit interior balances its bold gallery silhouette so it pairs cleanly with the matching open cuff and collar.",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "True to standard US ring sizing (Sizes 6–8 · Comfort-fit inner band). If between sizes or stacking wide bands, size up one half-size.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 29
+        }
       }
     ]
   },
@@ -236,7 +305,16 @@
         "defaultSize": "One Size",
         "image": "media/pieces/stack-03-a.webp",
         "rawImage": "raw/pieces/stack-03-a.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "description": "Individually matched organic freshwater baroque pearls suspended from articulated 18k gold vermeil lever hooks. Each pearl carries its own luminous nacre ripple so no two pairs are identical.",
+        "care": "Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.",
+        "fitNote": "Featherlight ergonomic balance designed for all-day wear (Approx. 30 mm drop · sold as a pair). Hypoallergenic nickel-free posts.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 40
+        }
       },
       {
         "id": "stack-03-b",
@@ -255,7 +333,16 @@
         "rawImage": "raw/pieces/stack-03-b.png",
         "crossStoreId": "apparel-demo",
         "crossStoreLabel": "Shop Maison Vera Looks",
-        "pairingSuggestion": "Pair with the Maison Vera Espresso Bias-Cut Silk Midi Dress"
+        "pairingSuggestion": "Pair with the Maison Vera Espresso Bias-Cut Silk Midi Dress",
+        "description": "Delicate station chain dotted with petite freshwater seed pearls and anchored by a single freeform baroque drop. Adds gentle movement across boat-neck silk and tailored evening lapels.",
+        "care": "Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.",
+        "fitNote": "Pre-proportioned for effortless stacking (18 in + 2 in extender). Includes a 2-inch extender chain for flexible neckline placement.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 53
+        }
       },
       {
         "id": "stack-03-c",
@@ -275,7 +362,16 @@
         "defaultSize": "5",
         "image": "media/pieces/stack-03-c.webp",
         "rawImage": "raw/pieces/stack-03-c.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "description": "A single lustrous freshwater baroque pearl nestled in a hand-burnished 18k gold vermeil bezel. Low-profile gallery protects the pearl during daily wear while keeping the organic silhouette front and center.",
+        "care": "Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.",
+        "fitNote": "True to standard US ring sizing (US sizes 5–8 · each pearl is unique). If between sizes or stacking wide bands, size up one half-size.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 25
+        }
       },
       {
         "id": "stack-03-d",
@@ -292,7 +388,16 @@
         "defaultSize": "6.5–7.5 in",
         "image": "media/pieces/stack-03-d.webp",
         "rawImage": "raw/pieces/stack-03-d.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "description": "Continuous strand of petite freshwater pearls set along an articulated 18k gold vermeil tennis line with a concealed box clasp. Wraps smoothly around the wrist for understated romantic shine.",
+        "care": "Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.",
+        "fitNote": "Balanced drape with smooth clasp articulation (6.5 in + 1 in extender). Fits wrists 14.5–17.5 cm comfortably.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 38
+        }
       }
     ]
   },
@@ -335,7 +440,16 @@
         "defaultSize": "One Size",
         "image": "media/pieces/stack-04-a.webp",
         "rawImage": "raw/pieces/stack-04-a.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "description": "Liquid-form teardrop earrings cast in recycled 925 sterling silver and hand-polished to a cool mirror finish. Sculpted hollow interior gives dramatic gallery presence without pulling on the lobe.",
+        "care": "Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.",
+        "fitNote": "Featherlight ergonomic balance designed for all-day wear (Approx. 32 mm drop · sold as a pair). Hypoallergenic nickel-free posts.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 49
+        }
       },
       {
         "id": "stack-04-b",
@@ -354,7 +468,16 @@
         "rawImage": "raw/pieces/stack-04-b.png",
         "crossStoreId": "apparel-demo",
         "crossStoreLabel": "Shop Maison Vera Looks",
-        "pairingSuggestion": "Pair with the Maison Vera Slate Blue Fine-Merino Sleeveless Knit Vest"
+        "pairingSuggestion": "Pair with the Maison Vera Slate Blue Fine-Merino Sleeveless Knit Vest",
+        "description": "Pre-proportioned twin chain duo pairing a 16-inch fine sterling cable chain with an 18-inch elongated paperclip link. Engineered to nest cleanly without tangling for instant cool-toned layering.",
+        "care": "Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.",
+        "fitNote": "Pre-proportioned for effortless stacking (16 in fine chain + 18 in paperclip chain). Includes a 2-inch extender chain for flexible neckline placement.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 62
+        }
       },
       {
         "id": "stack-04-c",
@@ -374,7 +497,16 @@
         "defaultSize": "5",
         "image": "media/pieces/stack-04-c.webp",
         "rawImage": "raw/pieces/stack-04-c.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "description": "Three slender interlocking bands in recycled 925 sterling silver that roll fluidly onto the finger. Delivers the visual rhythm of a curated ring stack in a single balanced piece.",
+        "care": "Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.",
+        "fitNote": "True to standard US ring sizing (US sizes 5–8). If between sizes or stacking wide bands, size up one half-size.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 34
+        }
       },
       {
         "id": "stack-04-d",
@@ -391,7 +523,16 @@
         "defaultSize": "One Size",
         "image": "media/pieces/stack-04-d.webp",
         "rawImage": "raw/pieces/stack-04-d.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "description": "Undulating open wave cuff forged in solid recycled 925 sterling silver with gently rounded edges. Slight anatomical flex lets you slip it on over bare skin or a crisp poplin cuff.",
+        "care": "Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.",
+        "fitNote": "Balanced drape with smooth clasp articulation (Adjustable open cuff · fits most wrists). Fits wrists 14.5–17.5 cm comfortably.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 47
+        }
       }
     ]
   },
@@ -436,7 +577,16 @@
         "rawImage": "raw/pieces/stack-05-a.png",
         "crossStoreId": "apparel-demo",
         "crossStoreLabel": "Shop Maison Vera Looks",
-        "pairingSuggestion": "Pair with the Maison Vera Oatmeal Ribbed Cashmere-Blend Cardigan"
+        "pairingSuggestion": "Pair with the Maison Vera Oatmeal Ribbed Cashmere-Blend Cardigan",
+        "description": "Close-hugging 12mm click-top huggie hoops in 18k gold vermeil. Designed as a zero-snag everyday staple that frames tennis drops cleanly in first or second piercings.",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "Featherlight ergonomic balance designed for all-day wear (Approx. 12 mm · sold as a pair). Hypoallergenic nickel-free posts.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 58
+        }
       },
       {
         "id": "stack-05-b",
@@ -453,7 +603,16 @@
         "defaultSize": "16–18 in",
         "image": "media/pieces/stack-05-b.webp",
         "rawImage": "raw/pieces/stack-05-b.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "description": "Continuous collar of 3mm round brilliant cubic zirconia set in low-profile 18k gold vermeil four-prong baskets. Articulated links lay flat against the skin for uninterrupted evening brilliance.",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "Pre-proportioned for effortless stacking (16 in + 2 in extender). Includes a 2-inch extender chain for flexible neckline placement.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 30
+        }
       },
       {
         "id": "stack-05-c",
@@ -473,7 +632,16 @@
         "defaultSize": "5",
         "image": "media/pieces/stack-05-c.webp",
         "rawImage": "raw/pieces/stack-05-c.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "description": "Classic four-prong solitaire ring showcasing a high-dispersion round brilliant stone in warm 18k gold vermeil. Slim 1.8mm band stacks flush with plain gold bands or worn alone as a refined focal point.",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "True to standard US ring sizing (US sizes 5–8). If between sizes or stacking wide bands, size up one half-size.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 43
+        }
       },
       {
         "id": "stack-05-d",
@@ -490,7 +658,16 @@
         "defaultSize": "6.5–7.5 in",
         "image": "media/pieces/stack-05-d.webp",
         "rawImage": "raw/pieces/stack-05-d.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "description": "Supple articulated tennis bracelet lined with precision-cut round brilliant cubic zirconia in 18k gold vermeil settings. Secured with a double-safety box clasp for worry-free celebration wear.",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "Balanced drape with smooth clasp articulation (6.5 in + 1 in extender). Fits wrists 14.5–17.5 cm comfortably.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 56
+        }
       }
     ]
   },
@@ -534,7 +711,16 @@
         "defaultSize": "One Size",
         "image": "media/pieces/stack-06-a.webp",
         "rawImage": "raw/pieces/stack-06-a.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "description": "Interlocking two-tone double hoops uniting a cool recycled 925 sterling silver outer ring with a warm 18k gold vermeil inner ring. Bridges silver and gold wardrobes in one decisive gesture.",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "Featherlight ergonomic balance designed for all-day wear (Approx. 26 mm · sold as a pair). Hypoallergenic nickel-free posts.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 26
+        }
       },
       {
         "id": "stack-06-b",
@@ -553,7 +739,16 @@
         "rawImage": "raw/pieces/stack-06-b.png",
         "crossStoreId": "apparel-demo",
         "crossStoreLabel": "Shop Maison Vera Looks",
-        "pairingSuggestion": "Pair with the Maison Vera Charcoal Fluid Knife-Pleated Midi Skirt"
+        "pairingSuggestion": "Pair with the Maison Vera Charcoal Fluid Knife-Pleated Midi Skirt",
+        "description": "Alternating elongated oval links in recycled 925 sterling silver and 18k gold vermeil with a sculptural front-fastening toggle. Balances cool architectural metal with warm golden highlights.",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "Pre-proportioned for effortless stacking (18 in + 2 in extender). Includes a 2-inch extender chain for flexible neckline placement.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 39
+        }
       },
       {
         "id": "stack-06-c",
@@ -573,7 +768,16 @@
         "defaultSize": "5",
         "image": "media/pieces/stack-06-c.webp",
         "rawImage": "raw/pieces/stack-06-c.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "description": "Twin-profile wide band ring fusing a polished sterling silver ribbon with a warm 18k gold vermeil ribbon. Comfort-curved interior makes this mixed-metal statement effortless for all-day wear.",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "True to standard US ring sizing (US sizes 5–8). If between sizes or stacking wide bands, size up one half-size.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.9,
+          "count": 52
+        }
       },
       {
         "id": "stack-06-d",
@@ -590,7 +794,16 @@
         "defaultSize": "6.5–7.5 in",
         "image": "media/pieces/stack-06-d.webp",
         "rawImage": "raw/pieces/stack-06-d.png",
-        "crossStoreId": null
+        "crossStoreId": null,
+        "description": "Matching alternating sterling silver and 18k gold vermeil oval-link bracelet finished with a secure custom lobster clasp. Pairs seamlessly with watches and cuffs in either metal tone.",
+        "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
+        "fitNote": "Balanced drape with smooth clasp articulation (6.5 in + 1 in extender). Fits wrists 14.5–17.5 cm comfortably.",
+        "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
+        "inStock": true,
+        "reviewSummary": {
+          "rating": 4.8,
+          "count": 24
+        }
       }
     ]
   }

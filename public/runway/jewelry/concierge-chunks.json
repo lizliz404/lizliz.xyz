@@ -1,0 +1,710 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-28T23:59:11.077Z",
+  "siteName": "AURELIA STACK",
+  "chunks": [
+    {
+      "id": "store-jewelry-overview",
+      "title": "AURELIA STACK",
+      "section": "Storefront & Policies",
+      "href": "/runway/jewelry/",
+      "text": "Storefront: AURELIA STACK (6 curated looks). Tagline: Sculptural Everyday Jewelry · Curated to Layer. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges. Returns: Complimentary 30-day returns and size exchanges.",
+      "entityType": "policy",
+      "tags": [
+        "jewelry",
+        "store",
+        "policy",
+        "shipping",
+        "returns",
+        "sizing"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "look-jewelry-stack-01",
+      "title": "The Heirloom Gold Layer",
+      "section": "AURELIA STACK · Complete Look",
+      "href": "/runway/jewelry/looks/stack-01/",
+      "text": "The Heirloom Gold Layer — Twisted Hoops, Herringbone Chain & Coin Pendant. Occasion: EVERYDAY. Material story: GOLD. Full look bundle: $175.10 (pieces total $206, save $30.90). Includes 4 pieces: Twisted Gold Hoop Earrings, Flat Herringbone Chain Necklace, Antique Coin Medallion Pendant, Oval Signet Ring.",
+      "entityType": "look",
+      "tags": [
+        "jewelry",
+        "look",
+        "EVERYDAY",
+        "GOLD",
+        "LAYERED"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "lookId": "stack-01",
+        "currency": "USD",
+        "bundlePriceCents": 17510
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-01-a",
+      "title": "Twisted Gold Hoop Earrings",
+      "section": "AURELIA STACK · EARRINGS",
+      "href": "/runway/jewelry/products/stack-01-a/",
+      "text": "Twisted Gold Hoop Earrings (SKU: AU-EA-011) — EARRINGS, price: $48. Sculpted rope-twist hoops crafted in thick 18k gold vermeil over recycled 925 sterling silver. Balanced hollow construction catches warm light from every angle while staying featherlight through long evenings. Material: 18k gold vermeil over recycled 925 sterling silver. Sizing: Approx. 24 mm · hinged closure · sold as a pair. Fit: Featherlight ergonomic balance designed for all-day wear (Approx. 24 mm · hinged closure · sold as a pair). Hypoallergenic nickel-free posts.. Available sizes: One Size. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Heirloom Gold Layer.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "earrings",
+        "au-ea-011"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-01-a",
+        "sku": "AU-EA-011",
+        "category": "EARRINGS",
+        "priceCents": 4800,
+        "inStock": true,
+        "lookId": "stack-01"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-01-b",
+      "title": "Flat Herringbone Chain Necklace",
+      "section": "AURELIA STACK · NECKLACE",
+      "href": "/runway/jewelry/products/stack-01-b/",
+      "text": "Flat Herringbone Chain Necklace (SKU: AU-NE-012) — NECKLACE, price: $62. A fluid, liquid-flat herringbone chain that drapes cleanly along the collarbone without kinking. Designed as the luminous base layer for pendant stacks or worn solo against open linen necklines. Material: 18k gold vermeil, liquid-flat herringbone weave. Sizing: 16 in + 2 in extender. Fit: Pre-proportioned for effortless stacking (16 in + 2 in extender). Includes a 2-inch extender chain for flexible neckline placement.. Available sizes: 16–18 in. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Heirloom Gold Layer.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "necklace",
+        "au-ne-012"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-01-b",
+        "sku": "AU-NE-012",
+        "category": "NECKLACE",
+        "priceCents": 6200,
+        "inStock": true,
+        "lookId": "stack-01"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-01-c",
+      "title": "Antique Coin Medallion Pendant",
+      "section": "AURELIA STACK · PENDANT",
+      "href": "/runway/jewelry/products/stack-01-c/",
+      "text": "Antique Coin Medallion Pendant (SKU: AU-PE-013) — PENDANT, price: $54. Heirloom-inspired hammered medallion pendant framed by a micro-beaded rim and suspended on a fine 18k gold vermeil cable chain. Sits 2 inches below a 16-inch herringbone for effortless V-line proportion. Material: 18k gold vermeil coin with beaded rim on a fine cable chain. Sizing: 18 in chain. Fit: Pre-proportioned for effortless stacking (18 in chain). Includes a 2-inch extender chain for flexible neckline placement.. Available sizes: 18 in. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Heirloom Gold Layer.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "pendant",
+        "au-pe-013"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-01-c",
+        "sku": "AU-PE-013",
+        "category": "PENDANT",
+        "priceCents": 5400,
+        "inStock": true,
+        "lookId": "stack-01"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-01-d",
+      "title": "Oval Signet Ring",
+      "section": "AURELIA STACK · RING",
+      "href": "/runway/jewelry/products/stack-01-d/",
+      "text": "Oval Signet Ring (SKU: AU-RI-014) — RING, price: $42. Smooth-faced oval signet ring with a softly tapered shank in 18k gold vermeil. Polished to a warm mirror sheen for everyday pinky or index wear, solo or stacked alongside slender bands. Material: 18k gold vermeil, smooth oval face. Sizing: US sizes 5–8. Fit: True to standard US ring sizing (US sizes 5–8). If between sizes or stacking wide bands, size up one half-size.. Available sizes: 5, 6, 7, 8. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Heirloom Gold Layer.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "ring",
+        "au-ri-014"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-01-d",
+        "sku": "AU-RI-014",
+        "category": "RING",
+        "priceCents": 4200,
+        "inStock": true,
+        "lookId": "stack-01"
+      }
+    },
+    {
+      "id": "look-jewelry-stack-02",
+      "title": "The Sculpted Gold Edit",
+      "section": "AURELIA STACK · Complete Look",
+      "href": "/runway/jewelry/looks/stack-02/",
+      "text": "The Sculpted Gold Edit — Dome Hoops, Open Collar, Dome Ring & Flat Cuff. Occasion: WORK. Material story: GOLD. Full look bundle: $175.95 (pieces total $207, save $31.05). Includes 4 pieces: Open Flat Collar Necklace, Sculptural Gold Dome Hoop Earrings, Flat Satin Gold Cuff Bracelet, Sculptural Gold Dome Ring.",
+      "entityType": "look",
+      "tags": [
+        "jewelry",
+        "look",
+        "WORK",
+        "GOLD",
+        "SCULPTURAL"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "lookId": "stack-02",
+        "currency": "USD",
+        "bundlePriceCents": 17595
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-02-a",
+      "title": "Open Flat Collar Necklace",
+      "section": "AURELIA STACK · NECKLACE",
+      "href": "/runway/jewelry/products/stack-02-a/",
+      "text": "Open Flat Collar Necklace (SKU: AU-NE-021) — NECKLACE, price: $52. Architectural open collar that sits at the base of the neck. Material: 18k gold vermeil, brushed satin flat band, open front. Sizing: Flexible open fit · approx. 13 cm inner width. Fit: Pre-proportioned for effortless stacking (Flexible open fit · approx. 13 cm inner width). Includes a 2-inch extender chain for flexible neckline placement.. Available sizes: One Size. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Sculpted Gold Edit.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "necklace",
+        "au-ne-021"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-02-a",
+        "sku": "AU-NE-021",
+        "category": "NECKLACE",
+        "priceCents": 5200,
+        "inStock": true,
+        "lookId": "stack-02"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-02-b",
+      "title": "Sculptural Gold Dome Hoop Earrings",
+      "section": "AURELIA STACK · EARRINGS",
+      "href": "/runway/jewelry/products/stack-02-b/",
+      "text": "Sculptural Gold Dome Hoop Earrings (SKU: AU-EA-022) — EARRINGS, price: $68. Chunky polished dome hoops with a soft mirror finish. Material: 18k gold vermeil, hollow lightweight dome. Sizing: Approx. 28 mm · sold as a pair. Fit: Featherlight ergonomic balance designed for all-day wear (Approx. 28 mm · sold as a pair). Hypoallergenic nickel-free posts.. Available sizes: One Size. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Sculpted Gold Edit.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "earrings",
+        "au-ea-022"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-02-b",
+        "sku": "AU-EA-022",
+        "category": "EARRINGS",
+        "priceCents": 6800,
+        "inStock": true,
+        "lookId": "stack-02"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-02-c",
+      "title": "Flat Satin Gold Cuff Bracelet",
+      "section": "AURELIA STACK · BRACELET",
+      "href": "/runway/jewelry/products/stack-02-c/",
+      "text": "Flat Satin Gold Cuff Bracelet (SKU: AU-BR-023) — BRACELET, price: $38. Slim open cuff with squared ends and a brushed satin finish. Material: 18k gold vermeil, brushed satin flat profile, open cuff. Sizing: Adjustable open cuff · fits most wrists. Fit: Balanced drape with smooth clasp articulation (Adjustable open cuff · fits most wrists). Fits wrists 14.5–17.5 cm comfortably.. Available sizes: One Size. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Sculpted Gold Edit.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "bracelet",
+        "au-br-023"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-02-c",
+        "sku": "AU-BR-023",
+        "category": "BRACELET",
+        "priceCents": 3800,
+        "inStock": true,
+        "lookId": "stack-02"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-02-d",
+      "title": "Sculptural Gold Dome Ring",
+      "section": "AURELIA STACK · RING",
+      "href": "/runway/jewelry/products/stack-02-d/",
+      "text": "Sculptural Gold Dome Ring (SKU: AU-RI-024) — RING, price: $49. Architectural high-crown dome ring finished in brushed satin 18k gold vermeil. Comfort-fit interior balances its bold gallery silhouette so it pairs cleanly with the matching open cuff and collar. Material: 18k gold vermeil, brushed satin sculptural dome. Sizing: Sizes 6–8 · Comfort-fit inner band. Fit: True to standard US ring sizing (Sizes 6–8 · Comfort-fit inner band). If between sizes or stacking wide bands, size up one half-size.. Available sizes: 6, 7, 8. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Sculpted Gold Edit.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "ring",
+        "au-ri-024"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-02-d",
+        "sku": "AU-RI-024",
+        "category": "RING",
+        "priceCents": 4900,
+        "inStock": true,
+        "lookId": "stack-02"
+      }
+    },
+    {
+      "id": "look-jewelry-stack-03",
+      "title": "The Baroque Pearl Romance",
+      "section": "AURELIA STACK · Complete Look",
+      "href": "/runway/jewelry/looks/stack-03/",
+      "text": "The Baroque Pearl Romance — Pearl Drops, Station Necklace, Pearl Ring & Pearl Bracelet. Occasion: DATE. Material story: PEARL. Full look bundle: $185.30 (pieces total $218, save $32.70). Includes 4 pieces: Baroque Pearl Drop Earrings, Pearl Station Necklace with Baroque Drop, Baroque Pearl Bezel Ring, Petite Pearl Tennis Bracelet.",
+      "entityType": "look",
+      "tags": [
+        "jewelry",
+        "look",
+        "DATE",
+        "EVENING",
+        "PEARL",
+        "GOLD"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "lookId": "stack-03",
+        "currency": "USD",
+        "bundlePriceCents": 18530
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-03-a",
+      "title": "Baroque Pearl Drop Earrings",
+      "section": "AURELIA STACK · EARRINGS",
+      "href": "/runway/jewelry/products/stack-03-a/",
+      "text": "Baroque Pearl Drop Earrings (SKU: AU-EA-031) — EARRINGS, price: $58. Individually matched organic freshwater baroque pearls suspended from articulated 18k gold vermeil lever hooks. Each pearl carries its own luminous nacre ripple so no two pairs are identical. Material: Freshwater baroque pearls on 18k gold vermeil lever hooks. Sizing: Approx. 30 mm drop · sold as a pair. Fit: Featherlight ergonomic balance designed for all-day wear (Approx. 30 mm drop · sold as a pair). Hypoallergenic nickel-free posts.. Available sizes: One Size. Care: Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Baroque Pearl Romance.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "earrings",
+        "au-ea-031"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-03-a",
+        "sku": "AU-EA-031",
+        "category": "EARRINGS",
+        "priceCents": 5800,
+        "inStock": true,
+        "lookId": "stack-03"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-03-b",
+      "title": "Pearl Station Necklace with Baroque Drop",
+      "section": "AURELIA STACK · NECKLACE",
+      "href": "/runway/jewelry/products/stack-03-b/",
+      "text": "Pearl Station Necklace with Baroque Drop (SKU: AU-NE-032) — NECKLACE, price: $66. Delicate station chain dotted with petite freshwater seed pearls and anchored by a single freeform baroque drop. Adds gentle movement across boat-neck silk and tailored evening lapels. Material: Freshwater pearls stationed on a fine 18k gold vermeil chain with a baroque drop. Sizing: 18 in + 2 in extender. Fit: Pre-proportioned for effortless stacking (18 in + 2 in extender). Includes a 2-inch extender chain for flexible neckline placement.. Available sizes: 18–20 in. Care: Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Baroque Pearl Romance.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "necklace",
+        "au-ne-032"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-03-b",
+        "sku": "AU-NE-032",
+        "category": "NECKLACE",
+        "priceCents": 6600,
+        "inStock": true,
+        "lookId": "stack-03"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-03-c",
+      "title": "Baroque Pearl Bezel Ring",
+      "section": "AURELIA STACK · RING",
+      "href": "/runway/jewelry/products/stack-03-c/",
+      "text": "Baroque Pearl Bezel Ring (SKU: AU-RI-033) — RING, price: $52. A single lustrous freshwater baroque pearl nestled in a hand-burnished 18k gold vermeil bezel. Low-profile gallery protects the pearl during daily wear while keeping the organic silhouette front and center. Material: Single freshwater baroque pearl in an 18k gold vermeil bezel. Sizing: US sizes 5–8 · each pearl is unique. Fit: True to standard US ring sizing (US sizes 5–8 · each pearl is unique). If between sizes or stacking wide bands, size up one half-size.. Available sizes: 5, 6, 7, 8. Care: Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Baroque Pearl Romance.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "ring",
+        "au-ri-033"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-03-c",
+        "sku": "AU-RI-033",
+        "category": "RING",
+        "priceCents": 5200,
+        "inStock": true,
+        "lookId": "stack-03"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-03-d",
+      "title": "Petite Pearl Tennis Bracelet",
+      "section": "AURELIA STACK · BRACELET",
+      "href": "/runway/jewelry/products/stack-03-d/",
+      "text": "Petite Pearl Tennis Bracelet (SKU: AU-BR-034) — BRACELET, price: $42. Continuous strand of petite freshwater pearls set along an articulated 18k gold vermeil tennis line with a concealed box clasp. Wraps smoothly around the wrist for understated romantic shine. Material: Small freshwater pearls set along an 18k gold vermeil line. Sizing: 6.5 in + 1 in extender. Fit: Balanced drape with smooth clasp articulation (6.5 in + 1 in extender). Fits wrists 14.5–17.5 cm comfortably.. Available sizes: 6.5–7.5 in. Care: Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Baroque Pearl Romance.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "bracelet",
+        "au-br-034"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-03-d",
+        "sku": "AU-BR-034",
+        "category": "BRACELET",
+        "priceCents": 4200,
+        "inStock": true,
+        "lookId": "stack-03"
+      }
+    },
+    {
+      "id": "look-jewelry-stack-04",
+      "title": "The Liquid Silver Stack",
+      "section": "AURELIA STACK · Complete Look",
+      "href": "/runway/jewelry/looks/stack-04/",
+      "text": "The Liquid Silver Stack — Molten Drops, Layered Chains, Triple Band & Wave Cuff. Occasion: EVENING. Material story: SILVER. Full look bundle: $164.90 (pieces total $194, save $29.10). Includes 4 pieces: Molten Silver Drop Earrings, Layered Silver Chain Necklace Duo, Triple Band Silver Ring, Sculptural Wave Silver Cuff.",
+      "entityType": "look",
+      "tags": [
+        "jewelry",
+        "look",
+        "EVENING",
+        "WORK",
+        "SILVER",
+        "SCULPTURAL"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "lookId": "stack-04",
+        "currency": "USD",
+        "bundlePriceCents": 16490
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-04-a",
+      "title": "Molten Silver Drop Earrings",
+      "section": "AURELIA STACK · EARRINGS",
+      "href": "/runway/jewelry/products/stack-04-a/",
+      "text": "Molten Silver Drop Earrings (SKU: AU-EA-041) — EARRINGS, price: $46. Liquid-form teardrop earrings cast in recycled 925 sterling silver and hand-polished to a cool mirror finish. Sculpted hollow interior gives dramatic gallery presence without pulling on the lobe. Material: Recycled 925 sterling silver, mirror-polished organic drop. Sizing: Approx. 32 mm drop · sold as a pair. Fit: Featherlight ergonomic balance designed for all-day wear (Approx. 32 mm drop · sold as a pair). Hypoallergenic nickel-free posts.. Available sizes: One Size. Care: Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Liquid Silver Stack.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "earrings",
+        "au-ea-041"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-04-a",
+        "sku": "AU-EA-041",
+        "category": "EARRINGS",
+        "priceCents": 4600,
+        "inStock": true,
+        "lookId": "stack-04"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-04-b",
+      "title": "Layered Silver Chain Necklace Duo",
+      "section": "AURELIA STACK · NECKLACE",
+      "href": "/runway/jewelry/products/stack-04-b/",
+      "text": "Layered Silver Chain Necklace Duo (SKU: AU-NE-042) — NECKLACE, price: $58. Pre-proportioned twin chain duo pairing a 16-inch fine sterling cable chain with an 18-inch elongated paperclip link. Engineered to nest cleanly without tangling for instant cool-toned layering. Material: Recycled 925 sterling silver fine cable chain and paperclip link chain. Sizing: 16 in fine chain + 18 in paperclip chain. Fit: Pre-proportioned for effortless stacking (16 in fine chain + 18 in paperclip chain). Includes a 2-inch extender chain for flexible neckline placement.. Available sizes: 16–18 in. Care: Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Liquid Silver Stack.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "necklace",
+        "au-ne-042"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-04-b",
+        "sku": "AU-NE-042",
+        "category": "NECKLACE",
+        "priceCents": 5800,
+        "inStock": true,
+        "lookId": "stack-04"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-04-c",
+      "title": "Triple Band Silver Ring",
+      "section": "AURELIA STACK · RING",
+      "href": "/runway/jewelry/products/stack-04-c/",
+      "text": "Triple Band Silver Ring (SKU: AU-RI-043) — RING, price: $36. Three slender interlocking bands in recycled 925 sterling silver that roll fluidly onto the finger. Delivers the visual rhythm of a curated ring stack in a single balanced piece. Material: Recycled 925 sterling silver, three slim intertwined bands. Sizing: US sizes 5–8. Fit: True to standard US ring sizing (US sizes 5–8). If between sizes or stacking wide bands, size up one half-size.. Available sizes: 5, 6, 7, 8. Care: Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Liquid Silver Stack.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "ring",
+        "au-ri-043"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-04-c",
+        "sku": "AU-RI-043",
+        "category": "RING",
+        "priceCents": 3600,
+        "inStock": true,
+        "lookId": "stack-04"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-04-d",
+      "title": "Sculptural Wave Silver Cuff",
+      "section": "AURELIA STACK · BRACELET",
+      "href": "/runway/jewelry/products/stack-04-d/",
+      "text": "Sculptural Wave Silver Cuff (SKU: AU-BR-044) — BRACELET, price: $54. Undulating open wave cuff forged in solid recycled 925 sterling silver with gently rounded edges. Slight anatomical flex lets you slip it on over bare skin or a crisp poplin cuff. Material: Recycled 925 sterling silver, undulating liquid-metal cuff. Sizing: Adjustable open cuff · fits most wrists. Fit: Balanced drape with smooth clasp articulation (Adjustable open cuff · fits most wrists). Fits wrists 14.5–17.5 cm comfortably.. Available sizes: One Size. Care: Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Liquid Silver Stack.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "bracelet",
+        "au-br-044"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-04-d",
+        "sku": "AU-BR-044",
+        "category": "BRACELET",
+        "priceCents": 5400,
+        "inStock": true,
+        "lookId": "stack-04"
+      }
+    },
+    {
+      "id": "look-jewelry-stack-05",
+      "title": "The Tennis Sparkle Gift Set",
+      "section": "AURELIA STACK · Complete Look",
+      "href": "/runway/jewelry/looks/stack-05/",
+      "text": "The Tennis Sparkle Gift Set — Huggies, Tennis Necklace, Solitaire Ring & Tennis Bracelet. Occasion: GIFT. Material story: GOLD. Full look bundle: $187 (pieces total $220, save $33). Includes 4 pieces: Petite Gold Huggie Hoop Earrings, Gold Tennis Necklace, Gold Solitaire Ring, Gold Tennis Bracelet.",
+      "entityType": "look",
+      "tags": [
+        "jewelry",
+        "look",
+        "GIFT",
+        "DATE",
+        "GOLD",
+        "SPARKLE"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "lookId": "stack-05",
+        "currency": "USD",
+        "bundlePriceCents": 18700
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-05-a",
+      "title": "Petite Gold Huggie Hoop Earrings",
+      "section": "AURELIA STACK · EARRINGS",
+      "href": "/runway/jewelry/products/stack-05-a/",
+      "text": "Petite Gold Huggie Hoop Earrings (SKU: AU-EA-051) — EARRINGS, price: $36. Close-hugging 12mm click-top huggie hoops in 18k gold vermeil. Designed as a zero-snag everyday staple that frames tennis drops cleanly in first or second piercings. Material: 18k gold vermeil, hinged huggie. Sizing: Approx. 12 mm · sold as a pair. Fit: Featherlight ergonomic balance designed for all-day wear (Approx. 12 mm · sold as a pair). Hypoallergenic nickel-free posts.. Available sizes: One Size. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Tennis Sparkle Gift Set.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "earrings",
+        "au-ea-051"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-05-a",
+        "sku": "AU-EA-051",
+        "category": "EARRINGS",
+        "priceCents": 3600,
+        "inStock": true,
+        "lookId": "stack-05"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-05-b",
+      "title": "Gold Tennis Necklace",
+      "section": "AURELIA STACK · NECKLACE",
+      "href": "/runway/jewelry/products/stack-05-b/",
+      "text": "Gold Tennis Necklace (SKU: AU-NE-052) — NECKLACE, price: $74. Continuous collar of 3mm round brilliant cubic zirconia set in low-profile 18k gold vermeil four-prong baskets. Articulated links lay flat against the skin for uninterrupted evening brilliance. Material: Round brilliant cubic zirconia in 18k gold vermeil prong settings. Sizing: 16 in + 2 in extender. Fit: Pre-proportioned for effortless stacking (16 in + 2 in extender). Includes a 2-inch extender chain for flexible neckline placement.. Available sizes: 16–18 in. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Tennis Sparkle Gift Set.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "necklace",
+        "au-ne-052"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-05-b",
+        "sku": "AU-NE-052",
+        "category": "NECKLACE",
+        "priceCents": 7400,
+        "inStock": true,
+        "lookId": "stack-05"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-05-c",
+      "title": "Gold Solitaire Ring",
+      "section": "AURELIA STACK · RING",
+      "href": "/runway/jewelry/products/stack-05-c/",
+      "text": "Gold Solitaire Ring (SKU: AU-RI-053) — RING, price: $48. Classic four-prong solitaire ring showcasing a high-dispersion round brilliant stone in warm 18k gold vermeil. Slim 1.8mm band stacks flush with plain gold bands or worn alone as a refined focal point. Material: Round brilliant cubic zirconia in a four-prong 18k gold vermeil setting. Sizing: US sizes 5–8. Fit: True to standard US ring sizing (US sizes 5–8). If between sizes or stacking wide bands, size up one half-size.. Available sizes: 5, 6, 7, 8. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Tennis Sparkle Gift Set.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "ring",
+        "au-ri-053"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-05-c",
+        "sku": "AU-RI-053",
+        "category": "RING",
+        "priceCents": 4800,
+        "inStock": true,
+        "lookId": "stack-05"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-05-d",
+      "title": "Gold Tennis Bracelet",
+      "section": "AURELIA STACK · BRACELET",
+      "href": "/runway/jewelry/products/stack-05-d/",
+      "text": "Gold Tennis Bracelet (SKU: AU-BR-054) — BRACELET, price: $62. Supple articulated tennis bracelet lined with precision-cut round brilliant cubic zirconia in 18k gold vermeil settings. Secured with a double-safety box clasp for worry-free celebration wear. Material: Round brilliant cubic zirconia in 18k gold vermeil settings. Sizing: 6.5 in + 1 in extender. Fit: Balanced drape with smooth clasp articulation (6.5 in + 1 in extender). Fits wrists 14.5–17.5 cm comfortably.. Available sizes: 6.5–7.5 in. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Tennis Sparkle Gift Set.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "bracelet",
+        "au-br-054"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-05-d",
+        "sku": "AU-BR-054",
+        "category": "BRACELET",
+        "priceCents": 6200,
+        "inStock": true,
+        "lookId": "stack-05"
+      }
+    },
+    {
+      "id": "look-jewelry-stack-06",
+      "title": "The Mixed Metal Chain Stack",
+      "section": "AURELIA STACK · Complete Look",
+      "href": "/runway/jewelry/looks/stack-06/",
+      "text": "The Mixed Metal Chain Stack — Two-Tone Double Hoops, Link Chain, Band Ring & Bracelet. Occasion: EVERYDAY. Material story: MIXED. Full look bundle: $171.70 (pieces total $202, save $30.30). Includes 4 pieces: Two-Tone Double Hoop Earrings, Mixed Metal Oval Link Chain Necklace, Two-Tone Wide Band Ring, Mixed Metal Oval Link Bracelet.",
+      "entityType": "look",
+      "tags": [
+        "jewelry",
+        "look",
+        "EVERYDAY",
+        "WORK",
+        "MIXED",
+        "GOLD",
+        "SILVER"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "lookId": "stack-06",
+        "currency": "USD",
+        "bundlePriceCents": 17170
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-06-a",
+      "title": "Two-Tone Double Hoop Earrings",
+      "section": "AURELIA STACK · EARRINGS",
+      "href": "/runway/jewelry/products/stack-06-a/",
+      "text": "Two-Tone Double Hoop Earrings (SKU: AU-EA-061) — EARRINGS, price: $52. Interlocking two-tone double hoops uniting a cool recycled 925 sterling silver outer ring with a warm 18k gold vermeil inner ring. Bridges silver and gold wardrobes in one decisive gesture. Material: Recycled 925 sterling silver outer hoop with an 18k gold vermeil inner hoop. Sizing: Approx. 26 mm · sold as a pair. Fit: Featherlight ergonomic balance designed for all-day wear (Approx. 26 mm · sold as a pair). Hypoallergenic nickel-free posts.. Available sizes: One Size. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Mixed Metal Chain Stack.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "earrings",
+        "au-ea-061"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-06-a",
+        "sku": "AU-EA-061",
+        "category": "EARRINGS",
+        "priceCents": 5200,
+        "inStock": true,
+        "lookId": "stack-06"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-06-b",
+      "title": "Mixed Metal Oval Link Chain Necklace",
+      "section": "AURELIA STACK · NECKLACE",
+      "href": "/runway/jewelry/products/stack-06-b/",
+      "text": "Mixed Metal Oval Link Chain Necklace (SKU: AU-NE-062) — NECKLACE, price: $64. Alternating elongated oval links in recycled 925 sterling silver and 18k gold vermeil with a sculptural front-fastening toggle. Balances cool architectural metal with warm golden highlights. Material: Alternating recycled sterling silver and 18k gold vermeil oval links. Sizing: 18 in + 2 in extender. Fit: Pre-proportioned for effortless stacking (18 in + 2 in extender). Includes a 2-inch extender chain for flexible neckline placement.. Available sizes: 18–20 in. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Mixed Metal Chain Stack.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "necklace",
+        "au-ne-062"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-06-b",
+        "sku": "AU-NE-062",
+        "category": "NECKLACE",
+        "priceCents": 6400,
+        "inStock": true,
+        "lookId": "stack-06"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-06-c",
+      "title": "Two-Tone Wide Band Ring",
+      "section": "AURELIA STACK · RING",
+      "href": "/runway/jewelry/products/stack-06-c/",
+      "text": "Two-Tone Wide Band Ring (SKU: AU-RI-063) — RING, price: $38. Twin-profile wide band ring fusing a polished sterling silver ribbon with a warm 18k gold vermeil ribbon. Comfort-curved interior makes this mixed-metal statement effortless for all-day wear. Material: Recycled 925 sterling silver band joined with an 18k gold vermeil band. Sizing: US sizes 5–8. Fit: True to standard US ring sizing (US sizes 5–8). If between sizes or stacking wide bands, size up one half-size.. Available sizes: 5, 6, 7, 8. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Mixed Metal Chain Stack.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "ring",
+        "au-ri-063"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-06-c",
+        "sku": "AU-RI-063",
+        "category": "RING",
+        "priceCents": 3800,
+        "inStock": true,
+        "lookId": "stack-06"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-06-d",
+      "title": "Mixed Metal Oval Link Bracelet",
+      "section": "AURELIA STACK · BRACELET",
+      "href": "/runway/jewelry/products/stack-06-d/",
+      "text": "Mixed Metal Oval Link Bracelet (SKU: AU-BR-064) — BRACELET, price: $48. Matching alternating sterling silver and 18k gold vermeil oval-link bracelet finished with a secure custom lobster clasp. Pairs seamlessly with watches and cuffs in either metal tone. Material: Alternating recycled sterling silver and 18k gold vermeil oval links. Sizing: 6.5 in + 1 in extender. Fit: Balanced drape with smooth clasp articulation (6.5 in + 1 in extender). Fits wrists 14.5–17.5 cm comfortably.. Available sizes: 6.5–7.5 in. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Mixed Metal Chain Stack.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "bracelet",
+        "au-br-064"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-06-d",
+        "sku": "AU-BR-064",
+        "category": "BRACELET",
+        "priceCents": 4800,
+        "inStock": true,
+        "lookId": "stack-06"
+      }
+    }
+  ]
+}
