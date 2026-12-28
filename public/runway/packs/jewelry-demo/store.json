@@ -1,0 +1,65 @@
+{
+  "id": "jewelry-demo",
+  "slug": "jewelry",
+  "brandName": "AURELIA STACK",
+  "tagline": "Sculptural Everyday Jewelry · Curated to Layer",
+  "currency": "USD",
+  "currencySymbol": "$",
+  "locale": "en-US",
+  "unitLabel": "STACK",
+  "bundleCtaLabel": "ADD THE WHOLE STACK",
+  "drawerTitle": "THE STACK",
+  "crossLinkStoreId": "apparel-demo",
+  "crossLinkLabel": "Shop Maison Vera Looks",
+  "ipStory": {
+    "personaName": "Vera Lin",
+    "role": "Founder, Maison Vera & Aurelia Stack",
+    "bio": "Aurelia Stack is the jewelry line by Vera Lin, the founder behind Maison Vera. The same eye that cuts forgiving, fluid silhouettes now curates ear, neck, hand and wrist pieces in 18k gold vermeil, recycled sterling silver and freshwater pearls—designed as complete stacks that layer in seconds, need no sizing guesswork, and sit naturally inside an open Maison Vera collar.",
+    "socialHandle": "@veralin.atelier"
+  },
+  "giftWrapOption": {
+    "enabled": true,
+    "label": "Velvet Keepsake Box & Gift Card",
+    "priceCents": 1800
+  },
+  "theme": {
+    "canvasBg": "#F7F1E5",
+    "ink": "#2B2118",
+    "mutedInk": "#766756",
+    "accent": "#C96E24",
+    "accentInk": "#FFFDF9",
+    "surface": "#FAF6EE",
+    "border": "#E6DAC6",
+    "displayFont": "\"Syne\", \"Space Grotesk\", sans-serif",
+    "bodyFont": "\"DM Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "monoFont": "\"IBM Plex Mono\", ui-monospace, monospace",
+    "radiusCta": "8px",
+    "radiusPill": "6px",
+    "radiusSurface": "10px",
+    "layoutVariant": "gallery-pedestal"
+  },
+  "filterGroups": [
+    {
+      "id": "occasion",
+      "label": "OCCASION",
+      "options": [
+        "EVERYDAY",
+        "WORK",
+        "DATE",
+        "EVENING",
+        "GIFT"
+      ]
+    },
+    {
+      "id": "material",
+      "label": "MATERIAL",
+      "options": [
+        "GOLD",
+        "SILVER",
+        "PEARL",
+        "MIXED"
+      ]
+    }
+  ],
+  "aiDisclosure": "Close-up motion previews are AI-assisted to show how each stack catches light and moves. Metal tone, pearl lustre and scale are calibrated against physical studio samples. All metal pieces use nickel-safe, hypoallergenic bases compliant with EU REACH limits for nickel release, lead and cadmium."
+}

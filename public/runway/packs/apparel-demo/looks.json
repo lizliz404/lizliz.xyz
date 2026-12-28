@@ -1,0 +1,654 @@
+[
+  {
+    "id": "look-01",
+    "code": "LOOK 01",
+    "title": "The Amalfi Linen Set",
+    "subtitle": "Warm Sand Belgian Linen Overshirt & Fluid Wide Trousers",
+    "occasion": "RESORT",
+    "material": "LINEN",
+    "tags": [
+      "RESORT",
+      "LINEN",
+      "RELAXED FIT"
+    ],
+    "stylistNote": "Unstructured tailoring in breathable 190gsm Belgian flax. Leave the top two buttons undone to frame layered gold chains.",
+    "fitNote": "Relaxed, forgiving cut with elasticated back waistband on the trousers—zero rigid sizing anxiety.",
+    "bundleDiscountPct": 12,
+    "media": {
+      "rawImage": "raw/look-01.png",
+      "rawVideo": "raw/look-01.mp4",
+      "stillWebp": "media/look-01-still.webp",
+      "stackedAlphaMp4": "media/look-01-alpha.mp4",
+      "aspectRatio": "3/4"
+    },
+    "pieces": [
+      {
+        "id": "look-01-a",
+        "sku": "MV-LN-101",
+        "name": "Relaxed Belgian Linen Overshirt",
+        "category": "TOPS",
+        "material": "100% Belgian Flax Linen",
+        "color": "Warm Sand",
+        "priceCents": 24000,
+        "sizes": [
+          "XS/S",
+          "M/L",
+          "XL"
+        ],
+        "defaultSize": "XS/S",
+        "image": "media/pieces/look-01-a.webp",
+        "description": "Dropped-shoulder overshirt with a single architectural chest pocket and rolled-cuff ease.",
+        "materialNote": "100% Belgian Flax Linen",
+        "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
+        "rawImage": "raw/pieces/look-01-a.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "look-01-b",
+        "sku": "MV-LN-102",
+        "name": "Fluid Wide-Leg Linen Trousers",
+        "category": "BOTTOMS",
+        "material": "100% Belgian Flax Linen",
+        "color": "Warm Sand",
+        "priceCents": 26000,
+        "sizes": [
+          "XS/S",
+          "M/L",
+          "XL"
+        ],
+        "defaultSize": "XS/S",
+        "image": "media/pieces/look-01-b.webp",
+        "description": "Full-length wide-leg silhouette with concealed side pockets and a forgiving soft-drape rise.",
+        "materialNote": "100% Belgian Flax Linen",
+        "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
+        "rawImage": "raw/pieces/look-01-b.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "look-01-c",
+        "sku": "MV-AC-103",
+        "name": "Hand-Woven Natural Raffia Tote",
+        "category": "BAGS",
+        "material": "Hand-Braided Madagascar Raffia",
+        "color": "Natural Straw",
+        "priceCents": 18500,
+        "sizes": [
+          "ONE SIZE"
+        ],
+        "defaultSize": "ONE SIZE",
+        "image": "media/pieces/look-01-c.webp",
+        "description": "Structured yet supple market tote sized for a 14-inch laptop, linen scarf, and weekend essentials.",
+        "materialNote": "Hand-Braided Madagascar Raffia",
+        "sizingNote": "One size",
+        "rawImage": "raw/pieces/look-01-c.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "look-01-d",
+        "sku": "AU-NK-104",
+        "name": "Aurelia Layered 18k Gold Chain Necklace",
+        "category": "JEWELRY",
+        "material": "18k Gold Vermeil on Recycled Sterling Silver",
+        "color": "Warm Gold",
+        "priceCents": 14500,
+        "sizes": [
+          "ONE SIZE"
+        ],
+        "defaultSize": "ONE SIZE",
+        "image": "media/pieces/look-01-d.webp",
+        "description": "Double-strand fine box and herringbone chain stack engineered to sit cleanly inside an open linen collar.",
+        "crossStoreId": "jewelry-demo",
+        "crossStoreLabel": "Shop in Aurelia Stacks",
+        "materialNote": "18k Gold Vermeil on Recycled Sterling Silver",
+        "sizingNote": "One size",
+        "rawImage": "raw/pieces/look-01-d.png"
+      }
+    ],
+    "indexLabel": "01"
+  },
+  {
+    "id": "look-02",
+    "code": "LOOK 02",
+    "title": "The Gallery Silk Edit",
+    "subtitle": "Champagne Silk Satin Draped Blouse & Charcoal Tailored Trousers",
+    "occasion": "WORK",
+    "material": "SILK",
+    "tags": [
+      "WORK",
+      "SILK",
+      "TAILORED FLUID"
+    ],
+    "stylistNote": "Liquid silk meets crisp menswear-inspired wool drape. Cinch lightly at the natural waist for an elongated studio silhouette.",
+    "fitNote": "Blouse drapes softly off the shoulder with generous sleeve volume; pleated trousers allow effortless movement.",
+    "bundleDiscountPct": 12,
+    "media": {
+      "rawImage": "raw/look-02.png",
+      "rawVideo": "raw/look-02.mp4",
+      "stillWebp": "media/look-02-still.webp",
+      "stackedAlphaMp4": "media/look-02-alpha.mp4",
+      "aspectRatio": "3/4"
+    },
+    "pieces": [
+      {
+        "id": "look-02-a",
+        "sku": "MV-SK-201",
+        "name": "Champagne Silk Satin Draped Blouse",
+        "category": "TOPS",
+        "material": "100% 22-Momme Mulberry Silk",
+        "color": "Champagne",
+        "priceCents": 31000,
+        "sizes": [
+          "XS/S",
+          "M/L",
+          "XL"
+        ],
+        "defaultSize": "XS/S",
+        "image": "media/pieces/look-02-a.webp",
+        "description": "Softly cowled neckline with elongated buttoned cuffs and a luminous liquid-satin finish.",
+        "materialNote": "100% 22-Momme Mulberry Silk",
+        "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
+        "rawImage": "raw/pieces/look-02-a.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "look-02-b",
+        "sku": "MV-TR-202",
+        "name": "Charcoal Tailored Fluid Wide Trousers",
+        "category": "BOTTOMS",
+        "material": "Italian Tropical Wool Blend",
+        "color": "Charcoal",
+        "priceCents": 34000,
+        "sizes": [
+          "XS/S",
+          "M/L",
+          "XL"
+        ],
+        "defaultSize": "XS/S",
+        "image": "media/pieces/look-02-b.webp",
+        "description": "Double-pleated high-rise trousers with a clean pressed crease and fluid pooling hem.",
+        "materialNote": "Italian Tropical Wool Blend",
+        "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
+        "rawImage": "raw/pieces/look-02-b.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "look-02-c",
+        "sku": "MV-AC-203",
+        "name": "Minimalist Calfskin Leather Belt",
+        "category": "ACCESSORIES",
+        "material": "Full-Grain Italian Calfskin & Brushed Brass",
+        "color": "Obsidian / Gold",
+        "priceCents": 13500,
+        "sizes": [
+          "S/M",
+          "M/L"
+        ],
+        "defaultSize": "S/M",
+        "image": "media/pieces/look-02-c.webp",
+        "description": "Slim 22mm leather belt finished with a clean architectural gold-tone frame buckle.",
+        "materialNote": "Full-Grain Italian Calfskin & Brushed Brass",
+        "sizingNote": "Sizes S/M · M/L · default S/M",
+        "rawImage": "raw/pieces/look-02-c.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "look-02-d",
+        "sku": "AU-ER-204",
+        "name": "Aurelia Sculptural Gold Dome Hoops",
+        "category": "JEWELRY",
+        "material": "18k Gold Vermeil (Hollow-Core Featherweight)",
+        "color": "Polished Gold",
+        "priceCents": 12800,
+        "sizes": [
+          "ONE SIZE"
+        ],
+        "defaultSize": "ONE SIZE",
+        "image": "media/pieces/look-02-d.webp",
+        "description": "Bold mirror-finish sculptural hoops weighing under 4 grams per ear for all-day studio wear.",
+        "crossStoreId": "jewelry-demo",
+        "crossStoreLabel": "Shop in Aurelia Stacks",
+        "materialNote": "18k Gold Vermeil (Hollow-Core Featherweight)",
+        "sizingNote": "One size",
+        "rawImage": "raw/pieces/look-02-d.png"
+      }
+    ],
+    "indexLabel": "02"
+  },
+  {
+    "id": "look-03",
+    "code": "LOOK 03",
+    "title": "The Evening Bias Slip",
+    "subtitle": "Espresso Bias-Cut Silk Midi Dress & Sheer Cashmere Shawl",
+    "occasion": "DINNER",
+    "material": "SILK",
+    "tags": [
+      "DINNER",
+      "SILK",
+      "BIAS CUT"
+    ],
+    "stylistNote": "Cut on the true 45-degree bias so the silk skims without clinging. Drape the sheer cashmere wrap loosely over the forearms for evening air.",
+    "fitNote": "True bias-cut naturally adapts to waist and hip curves across half-sizes without zippers or rigid seams.",
+    "bundleDiscountPct": 12,
+    "media": {
+      "rawImage": "raw/look-03.png",
+      "rawVideo": "raw/look-03.mp4",
+      "stillWebp": "media/look-03-still.webp",
+      "stackedAlphaMp4": "media/look-03-alpha.mp4",
+      "aspectRatio": "3/4"
+    },
+    "pieces": [
+      {
+        "id": "look-03-a",
+        "sku": "MV-SK-301",
+        "name": "Espresso Bias-Cut Silk Midi Dress",
+        "category": "DRESSES",
+        "material": "100% 30-Momme Heavy Mulberry Silk",
+        "color": "Espresso",
+        "priceCents": 42000,
+        "sizes": [
+          "XS/S",
+          "M/L",
+          "XL"
+        ],
+        "defaultSize": "XS/S",
+        "image": "media/pieces/look-03-a.webp",
+        "description": "Fluid V-neck bias-cut midi slip with delicate adjustable straps and weighty, non-clinging drape.",
+        "materialNote": "100% 30-Momme Heavy Mulberry Silk",
+        "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
+        "rawImage": "raw/pieces/look-03-a.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "look-03-b",
+        "sku": "MV-KN-302",
+        "name": "Sheer Mongolian Cashmere Shawl Wrap",
+        "category": "OUTERWEAR",
+        "material": "100% Grade-A Gauze Cashmere",
+        "color": "Warm Taupe",
+        "priceCents": 29000,
+        "sizes": [
+          "ONE SIZE"
+        ],
+        "defaultSize": "ONE SIZE",
+        "image": "media/pieces/look-03-b.webp",
+        "description": "Featherlight open-weave cashmere shawl with softly eyelashed edges for effortless evening layering.",
+        "materialNote": "100% Grade-A Gauze Cashmere",
+        "sizingNote": "One size",
+        "rawImage": "raw/pieces/look-03-b.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "look-03-c",
+        "sku": "MV-FW-303",
+        "name": "Espresso Strappy Low-Heeled Mules",
+        "category": "FOOTWEAR",
+        "material": "Supple Lambskin Leather",
+        "color": "Espresso",
+        "priceCents": 31500,
+        "sizes": [
+          "36",
+          "37",
+          "38",
+          "39",
+          "40"
+        ],
+        "defaultSize": "38",
+        "image": "media/pieces/look-03-c.webp",
+        "description": "Architectural 45mm kitten-heel leather mules with cushioned insole and minimalist twin straps.",
+        "materialNote": "Supple Lambskin Leather",
+        "sizingNote": "Sizes 36 · 37 · 38 · 39 · 40 · default 38",
+        "rawImage": "raw/pieces/look-03-c.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "look-03-d",
+        "sku": "AU-ER-304",
+        "name": "Aurelia Baroque Pearl Drop Earrings",
+        "category": "JEWELRY",
+        "material": "Freshwater Baroque Pearls & 18k Gold",
+        "color": "Ivory Pearl / Gold",
+        "priceCents": 16500,
+        "sizes": [
+          "ONE SIZE"
+        ],
+        "defaultSize": "ONE SIZE",
+        "image": "media/pieces/look-03-d.webp",
+        "description": "Luminous double-pearl articulated drops that catch candlelight against dark espresso silk.",
+        "crossStoreId": "jewelry-demo",
+        "crossStoreLabel": "Shop in Aurelia Stacks",
+        "materialNote": "Freshwater Baroque Pearls & 18k Gold",
+        "sizingNote": "One size",
+        "rawImage": "raw/pieces/look-03-d.png"
+      }
+    ],
+    "indexLabel": "03"
+  },
+  {
+    "id": "look-04",
+    "code": "LOOK 04",
+    "title": "The Sunday Cashmere Set",
+    "subtitle": "Oatmeal Ribbed Cashmere-Blend Cardigan & Wide Lounge Knit",
+    "occasion": "LOUNGE",
+    "material": "KNIT",
+    "tags": [
+      "LOUNGE",
+      "KNIT",
+      "THREE-PIECE SET"
+    ],
+    "stylistNote": "Monochrome tonal knitwear elevated enough for long-haul flights, studio mornings, and quiet coffee runs.",
+    "fitNote": "Generous stretch-ribbed knitwear with a soft rollover waistband—engineered for maximum sizing tolerance.",
+    "bundleDiscountPct": 12,
+    "media": {
+      "rawImage": "raw/look-04.png",
+      "rawVideo": "raw/look-04.mp4",
+      "stillWebp": "media/look-04-still.webp",
+      "stackedAlphaMp4": "media/look-04-alpha.mp4",
+      "aspectRatio": "3/4"
+    },
+    "pieces": [
+      {
+        "id": "look-04-a",
+        "sku": "MV-KN-401",
+        "name": "Oatmeal Ribbed Cashmere-Blend Cardigan",
+        "category": "KNITWEAR",
+        "material": "70% Organic Merino, 30% Mongolian Cashmere",
+        "color": "Oatmeal",
+        "priceCents": 38000,
+        "sizes": [
+          "XS/S",
+          "M/L",
+          "XL"
+        ],
+        "defaultSize": "XS/S",
+        "image": "media/pieces/look-04-a.webp",
+        "description": "Open-front relaxed cardigan knitted in plush 7-gauge vertical rib with deep patch pockets.",
+        "materialNote": "70% Organic Merino, 30% Mongolian Cashmere",
+        "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
+        "rawImage": "raw/pieces/look-04-a.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "look-04-b",
+        "sku": "MV-KN-402",
+        "name": "Ribbed Knit Wide-Leg Lounge Pants",
+        "category": "BOTTOMS",
+        "material": "70% Organic Merino, 30% Mongolian Cashmere",
+        "color": "Oatmeal",
+        "priceCents": 32000,
+        "sizes": [
+          "XS/S",
+          "M/L",
+          "XL"
+        ],
+        "defaultSize": "XS/S",
+        "image": "media/pieces/look-04-b.webp",
+        "description": "Weighted vertical-rib trousers that hold their clean straight-wide line without bagging at the knee.",
+        "materialNote": "70% Organic Merino, 30% Mongolian Cashmere",
+        "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
+        "rawImage": "raw/pieces/look-04-b.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "look-04-c",
+        "sku": "MV-KN-403",
+        "name": "Fine-Ribbed Cashmere-Blend Tank",
+        "category": "TOPS",
+        "material": "70% Organic Merino, 30% Mongolian Cashmere",
+        "color": "Oatmeal Cream",
+        "priceCents": 16500,
+        "sizes": [
+          "XS/S",
+          "M/L",
+          "XL"
+        ],
+        "defaultSize": "XS/S",
+        "image": "media/pieces/look-04-c.webp",
+        "description": "Scoop-neck layering tank in matched yarn dye for seamless tonal dressing.",
+        "materialNote": "70% Organic Merino, 30% Mongolian Cashmere",
+        "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
+        "rawImage": "raw/pieces/look-04-c.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "look-04-d",
+        "sku": "AU-NK-404",
+        "name": "Aurelia Delicate Gold Pendant Chain",
+        "category": "JEWELRY",
+        "material": "18k Gold Vermeil on Recycled Sterling Silver",
+        "color": "Warm Gold",
+        "priceCents": 11800,
+        "sizes": [
+          "ONE SIZE"
+        ],
+        "defaultSize": "ONE SIZE",
+        "image": "media/pieces/look-04-d.webp",
+        "description": "Whisper-thin 18-inch cable chain with a hand-hammered 6mm luminous disc charm.",
+        "crossStoreId": "jewelry-demo",
+        "crossStoreLabel": "Shop in Aurelia Stacks",
+        "materialNote": "18k Gold Vermeil on Recycled Sterling Silver",
+        "sizingNote": "One size",
+        "rawImage": "raw/pieces/look-04-d.png"
+      }
+    ],
+    "indexLabel": "04"
+  },
+  {
+    "id": "look-05",
+    "code": "LOOK 05",
+    "title": "The Terracotta Resort Edit",
+    "subtitle": "Terracotta Linen Wrap Midi Skirt & Crisp Cropped Linen Tunic",
+    "occasion": "RESORT",
+    "material": "LINEN",
+    "tags": [
+      "RESORT",
+      "LINEN",
+      "WRAP SILHOUETTE"
+    ],
+    "stylistNote": "Sun-baked terracotta anchored by crisp chalk-white linen. The true wrap tie adjusts cleanly across waistlines.",
+    "fitNote": "Adjustable wrap-skirt tie and boxy cropped tunic offer virtually one-size-fits-many comfort.",
+    "bundleDiscountPct": 12,
+    "media": {
+      "rawImage": "raw/look-05.png",
+      "rawVideo": "raw/look-05.mp4",
+      "stillWebp": "media/look-05-still.webp",
+      "stackedAlphaMp4": "media/look-05-alpha.mp4",
+      "aspectRatio": "3/4"
+    },
+    "pieces": [
+      {
+        "id": "look-05-a",
+        "sku": "MV-LN-501",
+        "name": "Terracotta Rust Linen Wrap Midi Skirt",
+        "category": "BOTTOMS",
+        "material": "100% Washed Belgian Linen",
+        "color": "Terracotta Rust",
+        "priceCents": 24500,
+        "sizes": [
+          "XS/S",
+          "M/L",
+          "XL"
+        ],
+        "defaultSize": "XS/S",
+        "image": "media/pieces/look-05-a.webp",
+        "description": "Asymmetrical overlapping wrap midi skirt with generous interior placket and flowing A-line sweep.",
+        "materialNote": "100% Washed Belgian Linen",
+        "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
+        "rawImage": "raw/pieces/look-05-a.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "look-05-b",
+        "sku": "MV-LN-502",
+        "name": "Crisp Cropped Boxy Linen Tunic",
+        "category": "TOPS",
+        "material": "100% Crisp Belgian Linen",
+        "color": "Chalk Ivory",
+        "priceCents": 19500,
+        "sizes": [
+          "XS/S",
+          "M/L",
+          "XL"
+        ],
+        "defaultSize": "XS/S",
+        "image": "media/pieces/look-05-b.webp",
+        "description": "Clean boat-neck cropped tunic with architectural elbow-length kimono sleeves.",
+        "materialNote": "100% Crisp Belgian Linen",
+        "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
+        "rawImage": "raw/pieces/look-05-b.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "look-05-c",
+        "sku": "MV-AC-503",
+        "name": "Wide-Brim Hand-Braided Raffia Sun Hat",
+        "category": "ACCESSORIES",
+        "material": "100% Natural Raffia Palm",
+        "color": "Natural Sand",
+        "priceCents": 12500,
+        "sizes": [
+          "ONE SIZE"
+        ],
+        "defaultSize": "ONE SIZE",
+        "image": "media/pieces/look-05-c.webp",
+        "description": "Packable wide-brim sun hat with subtle internal grosgrain sizing ribbon.",
+        "materialNote": "100% Natural Raffia Palm",
+        "sizingNote": "One size",
+        "rawImage": "raw/pieces/look-05-c.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "look-05-d",
+        "sku": "AU-BR-504",
+        "name": "Aurelia Stacked Sculptural Gold Bangles (Set of 3)",
+        "category": "JEWELRY",
+        "material": "18k Gold Vermeil on Recycled Brass",
+        "color": "Burnished Gold",
+        "priceCents": 17500,
+        "sizes": [
+          "S/M",
+          "M/L"
+        ],
+        "defaultSize": "S/M",
+        "image": "media/pieces/look-05-d.webp",
+        "description": "Three organic hand-finished cuff bangles designed to chime softly and catch late-afternoon sun.",
+        "crossStoreId": "jewelry-demo",
+        "crossStoreLabel": "Shop in Aurelia Stacks",
+        "materialNote": "18k Gold Vermeil on Recycled Brass",
+        "sizingNote": "Sizes S/M · M/L · default S/M",
+        "rawImage": "raw/pieces/look-05-d.png"
+      }
+    ],
+    "indexLabel": "05"
+  },
+  {
+    "id": "look-06",
+    "code": "LOOK 06",
+    "title": "The Studio Pleat Layer",
+    "subtitle": "Slate Blue Merino Knit Vest, Oversized Poplin & Pleated Midi",
+    "occasion": "WORK",
+    "material": "KNIT",
+    "tags": [
+      "WORK",
+      "KNIT",
+      "ARCHITECTURAL"
+    ],
+    "stylistNote": "Crisp architectural layering with kinetic movement—watch the knife-pleated charcoal skirt fan out with every step.",
+    "fitNote": "Oversized poplin shirt and fine-merino vest layer cleanly without bulk; pleated midi has a forgiving stretch waist.",
+    "bundleDiscountPct": 12,
+    "media": {
+      "rawImage": "raw/look-06.png",
+      "rawVideo": "raw/look-06.mp4",
+      "stillWebp": "media/look-06-still.webp",
+      "stackedAlphaMp4": "media/look-06-alpha.mp4",
+      "aspectRatio": "3/4"
+    },
+    "pieces": [
+      {
+        "id": "look-06-a",
+        "sku": "MV-KN-601",
+        "name": "Slate Blue Fine-Merino Sleeveless Knit Vest",
+        "category": "KNITWEAR",
+        "material": "100% Extra-Fine Australian Merino Wool",
+        "color": "Slate Blue",
+        "priceCents": 23500,
+        "sizes": [
+          "XS/S",
+          "M/L",
+          "XL"
+        ],
+        "defaultSize": "XS/S",
+        "image": "media/pieces/look-06-a.webp",
+        "description": "Clean V-neck sleeveless layering vest with deep armholes engineered for oversized shirting.",
+        "materialNote": "100% Extra-Fine Australian Merino Wool",
+        "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
+        "rawImage": "raw/pieces/look-06-a.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "look-06-b",
+        "sku": "MV-SH-602",
+        "name": "Crisp Oversized White Cotton Poplin Shirt",
+        "category": "TOPS",
+        "material": "100% Organic Long-Staple Cotton Poplin",
+        "color": "Optic White",
+        "priceCents": 21500,
+        "sizes": [
+          "XS/S",
+          "M/L",
+          "XL"
+        ],
+        "defaultSize": "XS/S",
+        "image": "media/pieces/look-06-b.webp",
+        "description": "Architectural shirting with voluminous sleeves, tall structured cuffs, and mother-of-pearl buttons.",
+        "materialNote": "100% Organic Long-Staple Cotton Poplin",
+        "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
+        "rawImage": "raw/pieces/look-06-b.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "look-06-c",
+        "sku": "MV-SK-603",
+        "name": "Charcoal Fluid Knife-Pleated Midi Skirt",
+        "category": "BOTTOMS",
+        "material": "Japanese Fluid Crepe Twill",
+        "color": "Charcoal",
+        "priceCents": 29500,
+        "sizes": [
+          "XS/S",
+          "M/L",
+          "XL"
+        ],
+        "defaultSize": "XS/S",
+        "image": "media/pieces/look-06-c.webp",
+        "description": "Sunburst knife-pleated midi skirt with permanent heat-set pleats and dramatic fluid swing.",
+        "materialNote": "Japanese Fluid Crepe Twill",
+        "sizingNote": "Sizes XS/S · M/L · XL · default XS/S",
+        "rawImage": "raw/pieces/look-06-c.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "look-06-d",
+        "sku": "AU-RG-604",
+        "name": "Aurelia Minimalist Sterling Silver Ring Stack",
+        "category": "JEWELRY",
+        "material": "Recycled 925 Sterling Silver (Rhodium Plated)",
+        "color": "Mirror Silver",
+        "priceCents": 13800,
+        "sizes": [
+          "6",
+          "7",
+          "8"
+        ],
+        "defaultSize": "7",
+        "image": "media/pieces/look-06-d.webp",
+        "description": "Trio of architectural high-polish interlocking silver bands worn stacked or split across fingers.",
+        "crossStoreId": "jewelry-demo",
+        "crossStoreLabel": "Shop in Aurelia Stacks",
+        "materialNote": "Recycled 925 Sterling Silver (Rhodium Plated)",
+        "sizingNote": "Sizes 6 · 7 · 8 · default 7",
+        "rawImage": "raw/pieces/look-06-d.png"
+      }
+    ],
+    "indexLabel": "06"
+  }
+]

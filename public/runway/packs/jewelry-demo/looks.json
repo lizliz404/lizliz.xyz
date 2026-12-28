@@ -1,0 +1,597 @@
+[
+  {
+    "id": "stack-01",
+    "indexLabel": "01",
+    "code": "STACK 01",
+    "title": "The Heirloom Gold Layer",
+    "subtitle": "Twisted Hoops, Herringbone Chain & Coin Pendant",
+    "occasion": "EVERYDAY",
+    "material": "GOLD",
+    "tags": [
+      "EVERYDAY",
+      "GOLD",
+      "LAYERED"
+    ],
+    "stylistNote": "Wear the herringbone high on the collarbone and let the coin pendant drop just below it. Pairs with the Maison Vera Amalfi Linen Set.",
+    "bundleDiscountPct": 15,
+    "media": {
+      "rawImage": "raw/stack-01.png",
+      "rawVideo": "raw/stack-01.mp4",
+      "stillWebp": "media/stack-01-still.webp",
+      "stackedAlphaMp4": "media/stack-01-alpha.mp4",
+      "aspectRatio": "3/4"
+    },
+    "pieces": [
+      {
+        "id": "stack-01-a",
+        "sku": "AU-EA-011",
+        "name": "Twisted Gold Hoop Earrings",
+        "category": "EARRINGS",
+        "priceCents": 4800,
+        "material": "18k gold vermeil over recycled 925 sterling silver",
+        "materialNote": "18k gold vermeil over recycled 925 sterling silver",
+        "sizingNote": "Approx. 24 mm · hinged closure · sold as a pair",
+        "sizes": [
+          "One Size"
+        ],
+        "defaultSize": "One Size",
+        "image": "media/pieces/stack-01-a.webp",
+        "rawImage": "raw/pieces/stack-01-a.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "stack-01-b",
+        "sku": "AU-NE-012",
+        "name": "Flat Herringbone Chain Necklace",
+        "category": "NECKLACE",
+        "priceCents": 6200,
+        "material": "18k gold vermeil, liquid-flat herringbone weave",
+        "materialNote": "18k gold vermeil, liquid-flat herringbone weave",
+        "sizingNote": "16 in + 2 in extender",
+        "sizes": [
+          "16–18 in"
+        ],
+        "defaultSize": "16–18 in",
+        "image": "media/pieces/stack-01-b.webp",
+        "rawImage": "raw/pieces/stack-01-b.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "stack-01-c",
+        "sku": "AU-PE-013",
+        "name": "Antique Coin Medallion Pendant",
+        "category": "PENDANT",
+        "priceCents": 5400,
+        "material": "18k gold vermeil coin with beaded rim on a fine cable chain",
+        "materialNote": "18k gold vermeil coin with beaded rim on a fine cable chain",
+        "sizingNote": "18 in chain",
+        "sizes": [
+          "18 in"
+        ],
+        "defaultSize": "18 in",
+        "image": "media/pieces/stack-01-c.webp",
+        "rawImage": "raw/pieces/stack-01-c.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "stack-01-d",
+        "sku": "AU-RI-014",
+        "name": "Oval Signet Ring",
+        "category": "RING",
+        "priceCents": 4200,
+        "material": "18k gold vermeil, smooth oval face",
+        "materialNote": "18k gold vermeil, smooth oval face",
+        "sizingNote": "US sizes 5–8",
+        "sizes": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "defaultSize": "5",
+        "image": "media/pieces/stack-01-d.webp",
+        "rawImage": "raw/pieces/stack-01-d.png",
+        "crossStoreId": "apparel-demo",
+        "crossStoreLabel": "Shop Maison Vera Looks",
+        "pairingSuggestion": "Pair with the Maison Vera Amalfi Linen Set"
+      }
+    ]
+  },
+  {
+    "id": "stack-02",
+    "indexLabel": "02",
+    "code": "STACK 02",
+    "title": "The Sculpted Gold Edit",
+    "subtitle": "Dome Hoops, Open Collar, Dome Ring & Flat Cuff",
+    "occasion": "WORK",
+    "material": "GOLD",
+    "tags": [
+      "WORK",
+      "GOLD",
+      "SCULPTURAL"
+    ],
+    "stylistNote": "Clean architectural gold that reads polished under a blazer. Pairs with the Maison Vera Champagne Silk Blouse.",
+    "bundleDiscountPct": 15,
+    "media": {
+      "rawImage": "raw/stack-02.png",
+      "rawVideo": "raw/stack-02.mp4",
+      "stillWebp": "media/stack-02-still.webp",
+      "stackedAlphaMp4": "media/stack-02-alpha.mp4",
+      "aspectRatio": "3/4"
+    },
+    "pieces": [
+      {
+        "id": "stack-02-a",
+        "sku": "AU-NE-021",
+        "name": "Open Flat Collar Necklace",
+        "category": "NECKLACE",
+        "priceCents": 5200,
+        "material": "18k gold vermeil, brushed satin flat band, open front",
+        "materialNote": "18k gold vermeil, brushed satin flat band, open front",
+        "sizingNote": "Flexible open fit · approx. 13 cm inner width",
+        "sizes": [
+          "One Size"
+        ],
+        "defaultSize": "One Size",
+        "image": "media/pieces/stack-02-a.webp",
+        "rawImage": "raw/pieces/stack-02-a.png",
+        "crossStoreId": null,
+        "description": "Architectural open collar that sits at the base of the neck."
+      },
+      {
+        "id": "stack-02-b",
+        "sku": "AU-EA-022",
+        "name": "Sculptural Gold Dome Hoop Earrings",
+        "category": "EARRINGS",
+        "priceCents": 6800,
+        "material": "18k gold vermeil, hollow lightweight dome",
+        "materialNote": "18k gold vermeil, hollow lightweight dome",
+        "sizingNote": "Approx. 28 mm · sold as a pair",
+        "sizes": [
+          "One Size"
+        ],
+        "defaultSize": "One Size",
+        "image": "media/pieces/stack-02-b.webp",
+        "rawImage": "raw/pieces/stack-02-b.png",
+        "crossStoreId": "apparel-demo",
+        "crossStoreLabel": "Shop Maison Vera Looks",
+        "pairingSuggestion": "Pair with the Maison Vera Champagne Silk Satin Draped Blouse",
+        "description": "Chunky polished dome hoops with a soft mirror finish."
+      },
+      {
+        "id": "stack-02-c",
+        "sku": "AU-BR-023",
+        "name": "Flat Satin Gold Cuff Bracelet",
+        "category": "BRACELET",
+        "priceCents": 3800,
+        "material": "18k gold vermeil, brushed satin flat profile, open cuff",
+        "materialNote": "18k gold vermeil, brushed satin flat profile, open cuff",
+        "sizingNote": "Adjustable open cuff · fits most wrists",
+        "sizes": [
+          "One Size"
+        ],
+        "defaultSize": "One Size",
+        "image": "media/pieces/stack-02-c.webp",
+        "rawImage": "raw/pieces/stack-02-c.png",
+        "crossStoreId": null,
+        "description": "Slim open cuff with squared ends and a brushed satin finish."
+      },
+      {
+        "id": "stack-02-d",
+        "sku": "AU-RI-024",
+        "name": "Sculptural Gold Dome Ring",
+        "category": "RING",
+        "priceCents": 4900,
+        "material": "18k gold vermeil, brushed satin sculptural dome",
+        "materialNote": "18k gold vermeil, brushed satin sculptural dome",
+        "sizingNote": "Sizes 6–8 · Comfort-fit inner band",
+        "sizes": [
+          "6",
+          "7",
+          "8"
+        ],
+        "defaultSize": "6",
+        "image": "media/pieces/stack-02-d.webp",
+        "rawImage": "raw/pieces/stack-02-d.png",
+        "crossStoreId": null
+      }
+    ]
+  },
+  {
+    "id": "stack-03",
+    "indexLabel": "03",
+    "code": "STACK 03",
+    "title": "The Baroque Pearl Romance",
+    "subtitle": "Pearl Drops, Station Necklace, Pearl Ring & Pearl Bracelet",
+    "occasion": "DATE",
+    "material": "PEARL",
+    "tags": [
+      "DATE",
+      "EVENING",
+      "PEARL",
+      "GOLD"
+    ],
+    "stylistNote": "Irregular baroque pearls keep the romance from feeling formal. Pairs with the Maison Vera Espresso Bias-Cut Silk Midi Dress.",
+    "bundleDiscountPct": 15,
+    "media": {
+      "rawImage": "raw/stack-03.png",
+      "rawVideo": "raw/stack-03.mp4",
+      "stillWebp": "media/stack-03-still.webp",
+      "stackedAlphaMp4": "media/stack-03-alpha.mp4",
+      "aspectRatio": "3/4"
+    },
+    "pieces": [
+      {
+        "id": "stack-03-a",
+        "sku": "AU-EA-031",
+        "name": "Baroque Pearl Drop Earrings",
+        "category": "EARRINGS",
+        "priceCents": 5800,
+        "material": "Freshwater baroque pearls on 18k gold vermeil lever hooks",
+        "materialNote": "Freshwater baroque pearls on 18k gold vermeil lever hooks",
+        "sizingNote": "Approx. 30 mm drop · sold as a pair",
+        "sizes": [
+          "One Size"
+        ],
+        "defaultSize": "One Size",
+        "image": "media/pieces/stack-03-a.webp",
+        "rawImage": "raw/pieces/stack-03-a.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "stack-03-b",
+        "sku": "AU-NE-032",
+        "name": "Pearl Station Necklace with Baroque Drop",
+        "category": "NECKLACE",
+        "priceCents": 6600,
+        "material": "Freshwater pearls stationed on a fine 18k gold vermeil chain with a baroque drop",
+        "materialNote": "Freshwater pearls stationed on a fine 18k gold vermeil chain with a baroque drop",
+        "sizingNote": "18 in + 2 in extender",
+        "sizes": [
+          "18–20 in"
+        ],
+        "defaultSize": "18–20 in",
+        "image": "media/pieces/stack-03-b.webp",
+        "rawImage": "raw/pieces/stack-03-b.png",
+        "crossStoreId": "apparel-demo",
+        "crossStoreLabel": "Shop Maison Vera Looks",
+        "pairingSuggestion": "Pair with the Maison Vera Espresso Bias-Cut Silk Midi Dress"
+      },
+      {
+        "id": "stack-03-c",
+        "sku": "AU-RI-033",
+        "name": "Baroque Pearl Bezel Ring",
+        "category": "RING",
+        "priceCents": 5200,
+        "material": "Single freshwater baroque pearl in an 18k gold vermeil bezel",
+        "materialNote": "Single freshwater baroque pearl in an 18k gold vermeil bezel",
+        "sizingNote": "US sizes 5–8 · each pearl is unique",
+        "sizes": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "defaultSize": "5",
+        "image": "media/pieces/stack-03-c.webp",
+        "rawImage": "raw/pieces/stack-03-c.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "stack-03-d",
+        "sku": "AU-BR-034",
+        "name": "Petite Pearl Tennis Bracelet",
+        "category": "BRACELET",
+        "priceCents": 4200,
+        "material": "Small freshwater pearls set along an 18k gold vermeil line",
+        "materialNote": "Small freshwater pearls set along an 18k gold vermeil line",
+        "sizingNote": "6.5 in + 1 in extender",
+        "sizes": [
+          "6.5–7.5 in"
+        ],
+        "defaultSize": "6.5–7.5 in",
+        "image": "media/pieces/stack-03-d.webp",
+        "rawImage": "raw/pieces/stack-03-d.png",
+        "crossStoreId": null
+      }
+    ]
+  },
+  {
+    "id": "stack-04",
+    "indexLabel": "04",
+    "code": "STACK 04",
+    "title": "The Liquid Silver Stack",
+    "subtitle": "Molten Drops, Layered Chains, Triple Band & Wave Cuff",
+    "occasion": "EVENING",
+    "material": "SILVER",
+    "tags": [
+      "EVENING",
+      "WORK",
+      "SILVER",
+      "SCULPTURAL"
+    ],
+    "stylistNote": "Cool mirror-polished silver with organic, liquid shapes. Pairs with the Maison Vera Slate Blue Merino Vest and white poplin shirt.",
+    "bundleDiscountPct": 15,
+    "media": {
+      "rawImage": "raw/stack-04.png",
+      "rawVideo": "raw/stack-04.mp4",
+      "stillWebp": "media/stack-04-still.webp",
+      "stackedAlphaMp4": "media/stack-04-alpha.mp4",
+      "aspectRatio": "3/4"
+    },
+    "pieces": [
+      {
+        "id": "stack-04-a",
+        "sku": "AU-EA-041",
+        "name": "Molten Silver Drop Earrings",
+        "category": "EARRINGS",
+        "priceCents": 4600,
+        "material": "Recycled 925 sterling silver, mirror-polished organic drop",
+        "materialNote": "Recycled 925 sterling silver, mirror-polished organic drop",
+        "sizingNote": "Approx. 32 mm drop · sold as a pair",
+        "sizes": [
+          "One Size"
+        ],
+        "defaultSize": "One Size",
+        "image": "media/pieces/stack-04-a.webp",
+        "rawImage": "raw/pieces/stack-04-a.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "stack-04-b",
+        "sku": "AU-NE-042",
+        "name": "Layered Silver Chain Necklace Duo",
+        "category": "NECKLACE",
+        "priceCents": 5800,
+        "material": "Recycled 925 sterling silver fine cable chain and paperclip link chain",
+        "materialNote": "Recycled 925 sterling silver fine cable chain and paperclip link chain",
+        "sizingNote": "16 in fine chain + 18 in paperclip chain",
+        "sizes": [
+          "16–18 in"
+        ],
+        "defaultSize": "16–18 in",
+        "image": "media/pieces/stack-04-b.webp",
+        "rawImage": "raw/pieces/stack-04-b.png",
+        "crossStoreId": "apparel-demo",
+        "crossStoreLabel": "Shop Maison Vera Looks",
+        "pairingSuggestion": "Pair with the Maison Vera Slate Blue Fine-Merino Sleeveless Knit Vest"
+      },
+      {
+        "id": "stack-04-c",
+        "sku": "AU-RI-043",
+        "name": "Triple Band Silver Ring",
+        "category": "RING",
+        "priceCents": 3600,
+        "material": "Recycled 925 sterling silver, three slim intertwined bands",
+        "materialNote": "Recycled 925 sterling silver, three slim intertwined bands",
+        "sizingNote": "US sizes 5–8",
+        "sizes": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "defaultSize": "5",
+        "image": "media/pieces/stack-04-c.webp",
+        "rawImage": "raw/pieces/stack-04-c.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "stack-04-d",
+        "sku": "AU-BR-044",
+        "name": "Sculptural Wave Silver Cuff",
+        "category": "BRACELET",
+        "priceCents": 5400,
+        "material": "Recycled 925 sterling silver, undulating liquid-metal cuff",
+        "materialNote": "Recycled 925 sterling silver, undulating liquid-metal cuff",
+        "sizingNote": "Adjustable open cuff · fits most wrists",
+        "sizes": [
+          "One Size"
+        ],
+        "defaultSize": "One Size",
+        "image": "media/pieces/stack-04-d.webp",
+        "rawImage": "raw/pieces/stack-04-d.png",
+        "crossStoreId": null
+      }
+    ]
+  },
+  {
+    "id": "stack-05",
+    "indexLabel": "05",
+    "code": "STACK 05",
+    "title": "The Tennis Sparkle Gift Set",
+    "subtitle": "Huggies, Tennis Necklace, Solitaire Ring & Tennis Bracelet",
+    "occasion": "GIFT",
+    "material": "GOLD",
+    "tags": [
+      "GIFT",
+      "DATE",
+      "GOLD",
+      "SPARKLE"
+    ],
+    "stylistNote": "A ready-to-gift set of classic sparkle. Add the velvet keepsake box at checkout. Pairs with the Maison Vera Oatmeal Cashmere Cardigan.",
+    "bundleDiscountPct": 15,
+    "media": {
+      "rawImage": "raw/stack-05.png",
+      "rawVideo": "raw/stack-05.mp4",
+      "stillWebp": "media/stack-05-still.webp",
+      "stackedAlphaMp4": "media/stack-05-alpha.mp4",
+      "aspectRatio": "3/4"
+    },
+    "pieces": [
+      {
+        "id": "stack-05-a",
+        "sku": "AU-EA-051",
+        "name": "Petite Gold Huggie Hoop Earrings",
+        "category": "EARRINGS",
+        "priceCents": 3600,
+        "material": "18k gold vermeil, hinged huggie",
+        "materialNote": "18k gold vermeil, hinged huggie",
+        "sizingNote": "Approx. 12 mm · sold as a pair",
+        "sizes": [
+          "One Size"
+        ],
+        "defaultSize": "One Size",
+        "image": "media/pieces/stack-05-a.webp",
+        "rawImage": "raw/pieces/stack-05-a.png",
+        "crossStoreId": "apparel-demo",
+        "crossStoreLabel": "Shop Maison Vera Looks",
+        "pairingSuggestion": "Pair with the Maison Vera Oatmeal Ribbed Cashmere-Blend Cardigan"
+      },
+      {
+        "id": "stack-05-b",
+        "sku": "AU-NE-052",
+        "name": "Gold Tennis Necklace",
+        "category": "NECKLACE",
+        "priceCents": 7400,
+        "material": "Round brilliant cubic zirconia in 18k gold vermeil prong settings",
+        "materialNote": "Round brilliant cubic zirconia in 18k gold vermeil prong settings",
+        "sizingNote": "16 in + 2 in extender",
+        "sizes": [
+          "16–18 in"
+        ],
+        "defaultSize": "16–18 in",
+        "image": "media/pieces/stack-05-b.webp",
+        "rawImage": "raw/pieces/stack-05-b.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "stack-05-c",
+        "sku": "AU-RI-053",
+        "name": "Gold Solitaire Ring",
+        "category": "RING",
+        "priceCents": 4800,
+        "material": "Round brilliant cubic zirconia in a four-prong 18k gold vermeil setting",
+        "materialNote": "Round brilliant cubic zirconia in a four-prong 18k gold vermeil setting",
+        "sizingNote": "US sizes 5–8",
+        "sizes": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "defaultSize": "5",
+        "image": "media/pieces/stack-05-c.webp",
+        "rawImage": "raw/pieces/stack-05-c.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "stack-05-d",
+        "sku": "AU-BR-054",
+        "name": "Gold Tennis Bracelet",
+        "category": "BRACELET",
+        "priceCents": 6200,
+        "material": "Round brilliant cubic zirconia in 18k gold vermeil settings",
+        "materialNote": "Round brilliant cubic zirconia in 18k gold vermeil settings",
+        "sizingNote": "6.5 in + 1 in extender",
+        "sizes": [
+          "6.5–7.5 in"
+        ],
+        "defaultSize": "6.5–7.5 in",
+        "image": "media/pieces/stack-05-d.webp",
+        "rawImage": "raw/pieces/stack-05-d.png",
+        "crossStoreId": null
+      }
+    ]
+  },
+  {
+    "id": "stack-06",
+    "indexLabel": "06",
+    "code": "STACK 06",
+    "title": "The Mixed Metal Chain Stack",
+    "subtitle": "Two-Tone Double Hoops, Link Chain, Band Ring & Bracelet",
+    "occasion": "EVERYDAY",
+    "material": "MIXED",
+    "tags": [
+      "EVERYDAY",
+      "WORK",
+      "MIXED",
+      "GOLD",
+      "SILVER"
+    ],
+    "stylistNote": "Two-tone links bridge gold and silver, so the stack works with any wardrobe. Pairs with the Maison Vera Charcoal Fluid Pleated Midi Skirt.",
+    "bundleDiscountPct": 15,
+    "media": {
+      "rawImage": "raw/stack-06.png",
+      "rawVideo": "raw/stack-06.mp4",
+      "stillWebp": "media/stack-06-still.webp",
+      "stackedAlphaMp4": "media/stack-06-alpha.mp4",
+      "aspectRatio": "3/4"
+    },
+    "pieces": [
+      {
+        "id": "stack-06-a",
+        "sku": "AU-EA-061",
+        "name": "Two-Tone Double Hoop Earrings",
+        "category": "EARRINGS",
+        "priceCents": 5200,
+        "material": "Recycled 925 sterling silver outer hoop with an 18k gold vermeil inner hoop",
+        "materialNote": "Recycled 925 sterling silver outer hoop with an 18k gold vermeil inner hoop",
+        "sizingNote": "Approx. 26 mm · sold as a pair",
+        "sizes": [
+          "One Size"
+        ],
+        "defaultSize": "One Size",
+        "image": "media/pieces/stack-06-a.webp",
+        "rawImage": "raw/pieces/stack-06-a.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "stack-06-b",
+        "sku": "AU-NE-062",
+        "name": "Mixed Metal Oval Link Chain Necklace",
+        "category": "NECKLACE",
+        "priceCents": 6400,
+        "material": "Alternating recycled sterling silver and 18k gold vermeil oval links",
+        "materialNote": "Alternating recycled sterling silver and 18k gold vermeil oval links",
+        "sizingNote": "18 in + 2 in extender",
+        "sizes": [
+          "18–20 in"
+        ],
+        "defaultSize": "18–20 in",
+        "image": "media/pieces/stack-06-b.webp",
+        "rawImage": "raw/pieces/stack-06-b.png",
+        "crossStoreId": "apparel-demo",
+        "crossStoreLabel": "Shop Maison Vera Looks",
+        "pairingSuggestion": "Pair with the Maison Vera Charcoal Fluid Knife-Pleated Midi Skirt"
+      },
+      {
+        "id": "stack-06-c",
+        "sku": "AU-RI-063",
+        "name": "Two-Tone Wide Band Ring",
+        "category": "RING",
+        "priceCents": 3800,
+        "material": "Recycled 925 sterling silver band joined with an 18k gold vermeil band",
+        "materialNote": "Recycled 925 sterling silver band joined with an 18k gold vermeil band",
+        "sizingNote": "US sizes 5–8",
+        "sizes": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "defaultSize": "5",
+        "image": "media/pieces/stack-06-c.webp",
+        "rawImage": "raw/pieces/stack-06-c.png",
+        "crossStoreId": null
+      },
+      {
+        "id": "stack-06-d",
+        "sku": "AU-BR-064",
+        "name": "Mixed Metal Oval Link Bracelet",
+        "category": "BRACELET",
+        "priceCents": 4800,
+        "material": "Alternating recycled sterling silver and 18k gold vermeil oval links",
+        "materialNote": "Alternating recycled sterling silver and 18k gold vermeil oval links",
+        "sizingNote": "6.5 in + 1 in extender",
+        "sizes": [
+          "6.5–7.5 in"
+        ],
+        "defaultSize": "6.5–7.5 in",
+        "image": "media/pieces/stack-06-d.webp",
+        "rawImage": "raw/pieces/stack-06-d.png",
+        "crossStoreId": null
+      }
+    ]
+  }
+]

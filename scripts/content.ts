@@ -108,6 +108,7 @@ const sitemapUrls: { url: string; lastModified?: string; changeFrequency: string
   { url: '/adventurex-2026/', changeFrequency: 'yearly', priority: '0.4' },
   { url: '/pausey/', changeFrequency: 'monthly', priority: '0.5' },
   { url: '/leafrest/', changeFrequency: 'monthly', priority: '0.6' },
+  { url: '/runway/', changeFrequency: 'monthly', priority: '0.6' },
   ...catalog.articles.map(article => ({ url: `/articles/${article.slug}/`, lastModified: article.updatedDate, changeFrequency: 'monthly', priority: '0.7' })),
   ...podcasts.map(podcast => ({ url: `/podcast/${podcast.slug}/`, lastModified: podcast.publishedDate, changeFrequency: 'monthly', priority: '0.7' })),
 ];

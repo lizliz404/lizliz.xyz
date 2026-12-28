@@ -62,5 +62,13 @@
     "description": "A calm, native Markdown editor built with Go and MyGo — a stronger Omawrite, not a smaller ArcMD.",
     "iconUrl": "/assets/icons/leafrest.svg",
     "ogImage": "/images/leafrest/paper.png"
+  },
+  {
+    "kind": "site",
+    "url": "https://lizliz.xyz/runway/",
+    "title": "Runway Commerce — Motion-first storefront template",
+    "description": "Stacked-alpha WebGL runway storefront SDK with two live demo boutiques (MAISON VERA apparel & AURELIA STACK jewelry), zero-JS look SEO pages, and /llms.txt.",
+    "iconUrl": "/assets/icons/runway.svg",
+    "ogImage": "/runway/packs/apparel-demo/og-share.jpg"
   }
 ]
