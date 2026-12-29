@@ -20,10 +20,10 @@ interface ThemeSpec {
 }
 
 const THEMES: readonly ThemeSpec[] = [
-  { id: 'birch', name: 'Birch', tone: 'light', swatch: '#F7F7F5', edge: '#D5D4CE', screenshot: 'paper', capturedIn: 'Birch' },
+  { id: 'birch', name: 'Birch', tone: 'light', swatch: '#F2EBDC', edge: '#D6CCB9', screenshot: 'paper', capturedIn: 'Birch' },
   { id: 'dawn', name: 'Dawn', tone: 'light', swatch: '#F4EDE3', edge: '#D4C7B5', screenshot: 'paper', capturedIn: 'Birch' },
   { id: 'porcelain', name: 'Porcelain', tone: 'light', swatch: '#EFF3F6', edge: '#C5CFD8', screenshot: 'paper', capturedIn: 'Birch' },
-  { id: 'onyx', name: 'Onyx', tone: 'dark', swatch: '#161615', edge: '#343431', screenshot: 'paper-dark', capturedIn: 'Onyx' },
+  { id: 'onyx', name: 'Onyx', tone: 'dark', swatch: '#252A2B', edge: '#3E4648', screenshot: 'paper-dark', capturedIn: 'Onyx' },
   { id: 'taiga', name: 'Taiga', tone: 'dark', swatch: '#131A15', edge: '#2B3A2F', screenshot: 'paper-dark', capturedIn: 'Onyx' },
 ];
 
@@ -75,10 +75,10 @@ export function LeafrestPage(props: LeafrestPageProps) {
   createEffect(() => activeTheme().id, id => {
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     const colors: Record<ThemeSpec['id'], string> = {
-      birch: '#F7F7F5',
+      birch: '#F2EBDC',
       dawn: '#F5EFE7',
       porcelain: '#F2F5F8',
-      onyx: '#161615',
+      onyx: '#252A2B',
       taiga: '#131A15',
     };
     metaTheme?.setAttribute('content', colors[id]);

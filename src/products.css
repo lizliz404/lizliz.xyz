@@ -14,8 +14,8 @@ body:has([data-product-shell="pausey"]) {
 
 html:has([data-product-shell="leafrest"]),
 body:has([data-product-shell="leafrest"]) {
-  background: #F7F7F5;
-  color: #171716;
+  background: #F2EBDC;
+  color: #203C32;
   color-scheme: light;
   transition: background-color 220ms ease, color 220ms ease;
 }
@@ -37,8 +37,8 @@ body:has([data-lr-tone="dark"]) {
 
 html:has([data-lr-theme="onyx"]),
 body:has([data-lr-theme="onyx"]) {
-  background: #161615;
-  color: #ECEBE6;
+  background: #252A2B;
+  color: #EAE0CD;
 }
 
 html:has([data-lr-theme="taiga"]),
@@ -52,7 +52,7 @@ body:has([data-lr-theme="taiga"]) {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -197,8 +197,8 @@ body:has([data-lr-theme="taiga"]) {
   --prod-accent: #58C4DC;
   --prod-accent-soft: rgba(88, 196, 220, 0.12);
   --prod-accent-ring: rgba(88, 196, 220, 0.34);
-  --font-ui: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
-  --font-mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-ui: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --font-mono: "IBM Plex Mono", "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   background-color: var(--prod-canvas);
   background-image: radial-gradient(ellipse 64% 48% at 72% 20%, rgba(88, 196, 220, 0.075), transparent 70%);
@@ -664,20 +664,20 @@ body:has([data-lr-theme="taiga"]) {
    ========================================================================== */
 
 .product-shell--leafrest {
-  --prod-canvas: #F7F7F5;
-  --prod-surface: #FFFFFF;
-  --prod-chrome: #ECECE8;
-  --prod-hover: #ECEBE6;
-  --prod-border: #DFDED8;
-  --prod-border-strong: #C6C5BD;
-  --prod-ink: #171716;
-  --prod-muted: #5C5B55;
-  --prod-accent: #2F4A2E;
-  --prod-accent-ink: #FFFFFF;
-  --prod-accent-soft: #E8EFE7;
-  --prod-shadow: 0 24px 56px -28px rgba(23, 23, 22, 0.22), 0 4px 12px -6px rgba(23, 23, 22, 0.08);
-  --font-lr-display: "Instrument Serif", MainDisplayFallback, "Noto Serif SC", Georgia, serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --prod-canvas: #F2EBDC;
+  --prod-surface: #F8F4EA;
+  --prod-chrome: #E6DEC9;
+  --prod-hover: #E7DFCC;
+  --prod-border: #D6CCB9;
+  --prod-border-strong: #BDB19B;
+  --prod-ink: #203C32;
+  --prod-muted: #52675E;
+  --prod-accent: #203C32;
+  --prod-accent-ink: #F2EBDC;
+  --prod-accent-soft: #E1E7DF;
+  --prod-shadow: 0 24px 56px -28px rgba(32, 60, 50, 0.22), 0 4px 12px -6px rgba(32, 60, 50, 0.08);
+  --font-lr-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", "Noto Serif SC", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   background: var(--prod-canvas);
   color: var(--prod-ink);
@@ -712,17 +712,17 @@ body:has([data-lr-theme="taiga"]) {
 }
 
 .product-shell--leafrest[data-lr-theme="onyx"] {
-  --prod-canvas: #161615;
-  --prod-surface: #1F1F1D;
-  --prod-chrome: #232321;
-  --prod-hover: #292926;
-  --prod-border: #32322E;
-  --prod-border-strong: #474742;
-  --prod-ink: #ECEBE6;
-  --prod-muted: #9B9A93;
-  --prod-accent: #D7C18E;
-  --prod-accent-ink: #161615;
-  --prod-accent-soft: rgba(215, 193, 142, 0.14);
+  --prod-canvas: #252A2B;
+  --prod-surface: #2E3436;
+  --prod-chrome: #32393B;
+  --prod-hover: #384042;
+  --prod-border: #40494B;
+  --prod-border-strong: #566164;
+  --prod-ink: #EAE0CD;
+  --prod-muted: #A7BCC7;
+  --prod-accent: #EAE0CD;
+  --prod-accent-ink: #252A2B;
+  --prod-accent-soft: rgba(167, 188, 199, 0.16);
   --prod-shadow: 0 28px 64px -26px rgba(0, 0, 0, 0.65);
   color-scheme: dark;
 }
