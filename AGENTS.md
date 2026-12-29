@@ -21,3 +21,7 @@ This site is served by Cloudflare Worker `lizliz-xyz` through Workers Builds Git
 ## Media and download artifacts
 
 Large distribution media do not belong in git or `dist/`. Article/podcast MP3s live in the `lizliz-site-media` R2 bucket under `audio/...`, served by `worker/index.js` at `/audio/...`. Skill and template packs link directly to their GitHub repos.
+
+## Templates & OSINT Reuse (Mandatory)
+
+Before any UI/IA/landing-page/design task, read `~/dev/repos/design-templates/templates/README.md` and select the matching template/DD doc instead of designing from scratch. After finishing reusable research or OSINT/DD, write it back to `~/dev/repos/design-templates/templates/` (with a routing line in `README.md`) so knowledge compounds across sessions.
