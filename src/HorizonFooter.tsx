@@ -27,26 +27,27 @@ const DAY_WORD: Rgb = [255, 250, 229];
 const DAY_WORD_SHADE: Rgb = [182, 107, 75];
 const DAY_BIRD: Rgb = [68, 108, 142];
 
+// Moonlit coast stays warm (charcoal -> mauve sky, deep teal sea) instead of cold blue.
 const NIGHT_SKY: Rgb[] = [
-  [14, 22, 33], // dissolves into dark --paper
-  [18, 34, 56],
-  [26, 48, 82],
-  [36, 66, 106],
-  [52, 88, 132],
+  [44, 40, 36], // dissolves into dark --paper
+  [48, 46, 50],
+  [60, 60, 70],
+  [82, 78, 88],
+  [112, 96, 94],
 ];
-const NIGHT_CLOUD: Rgb[] = [[64, 94, 132], [44, 68, 104], [30, 48, 76]];
+const NIGHT_CLOUD: Rgb[] = [[122, 108, 104], [86, 82, 88], [60, 60, 70]];
 const NIGHT_SEA: Rgb[] = [
-  [14, 44, 70],
-  [18, 58, 88],
-  [26, 78, 110],
-  [92, 146, 178],
-  [224, 240, 252],
+  [92, 128, 120],
+  [62, 96, 94],
+  [42, 70, 74],
+  [28, 50, 58],
+  [20, 38, 48],
 ];
-const NIGHT_LAND: Rgb[] = [[24, 44, 52], [16, 30, 38], [46, 74, 72]];
-const NIGHT_BEAM: Rgb = [255, 228, 166];
-const NIGHT_WORD: Rgb = [232, 242, 252];
-const NIGHT_WORD_SHADE: Rgb = [14, 26, 46];
-const NIGHT_BIRD: Rgb = [142, 174, 204];
+const NIGHT_LAND: Rgb[] = [[30, 48, 46], [20, 33, 35], [62, 80, 72]];
+const NIGHT_BEAM: Rgb = [255, 220, 158];
+const NIGHT_WORD: Rgb = [246, 236, 214];
+const NIGHT_WORD_SHADE: Rgb = [34, 32, 40];
+const NIGHT_BIRD: Rgb = [168, 176, 186];
 
 function hash2(x: number, y: number) {
   const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
@@ -72,21 +73,35 @@ const pick = (stops: Rgb[], t: number, bayer: number): Rgb => {
 };
 
 function renderWordMask(w: number, h: number, text: string): Uint8Array<ArrayBuffer> {
+  // Supersample 3x and average coverage so the pixel wordmark has clean solid strokes.
+  const scale = 3;
   const off = document.createElement('canvas');
-  off.width = w;
-  off.height = h;
+  off.width = w * scale;
+  off.height = h * scale;
   const c = off.getContext('2d');
   if (!c) return new Uint8Array(w * h);
-  // Bold geometric sans (Poppins) holds thick crisp pixel strokes at 4px cell scale.
-  const fontSize = Math.min(h * 0.58, w * 0.21);
-  c.font = `600 ${fontSize}px "Poppins", system-ui, sans-serif`;
+  // Bold geometric sans (Poppins) holds thick solid strokes at 3-4px cell scale.
+  // Kept compact and above the horizon so the horizon/ridge never clip it.
+  const fontSize = Math.min(h * 0.44, w * 0.185);
+  c.font = `600 ${fontSize * scale}px "Poppins", system-ui, sans-serif`;
   c.textAlign = 'center';
   c.textBaseline = 'alphabetic';
   c.fillStyle = '#fff';
-  c.fillText(text, w * 0.5, h * 0.60);
-  const data = c.getImageData(0, 0, w, h).data;
+  c.fillText(text, w * scale * 0.5, h * scale * 0.53);
+  const data = c.getImageData(0, 0, off.width, off.height).data;
   const mask = new Uint8Array(w * h);
-  for (let i = 0; i < w * h; i++) mask[i] = data[i * 4 + 3];
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let sum = 0;
+      for (let dy = 0; dy < scale; dy++) {
+        for (let dx = 0; dx < scale; dx++) {
+          const i = ((y * scale + dy) * off.width + (x * scale + dx)) * 4;
+          sum += data[i + 3];
+        }
+      }
+      mask[y * w + x] = Math.round(sum / (scale * scale));
+    }
+  }
   return mask;
 }
 
@@ -105,11 +120,14 @@ export function HorizonFooter(props: { isZh: boolean; theme: 'light' | 'dark' })
     const canvas = canvasRef;
     if (!host || !canvas) return;
     if (urban) {
-      const paint = () => drawCity(canvas, targetTheme === 'dark');
+      let disposed = false;
+      const paint = () => { if (!disposed) drawCity(canvas, targetTheme === 'dark'); };
       const observer = new ResizeObserver(paint);
       observer.observe(canvas);
       paint();
-      return () => observer.disconnect();
+      // Poppins may arrive after first paint; repaint once so the wordmark uses it.
+      if (document.fonts) void document.fonts.ready.then(paint);
+      return () => { disposed = true; observer.disconnect(); };
     }
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -170,7 +188,7 @@ export function HorizonFooter(props: { isZh: boolean; theme: 'light' | 'dark' })
       if (!img || !off || !offCtx) return;
       const buf = img.data;
       const t = (now - startTime) * 0.001;
-      const horizonY = ch * 0.62;
+      const horizonY = ch * 0.65;
       const aspect = cw / ch;
       const waveElapsed = wave.start >= 0 ? (now - wave.start) / 950 : 2;
       const waveRadius = waveElapsed * Math.hypot(aspect / 2, 1);
@@ -182,7 +200,8 @@ export function HorizonFooter(props: { isZh: boolean; theme: 'light' | 'dark' })
       for (let y = 0; y < ch; y++) {
         const ny = y / ch;
         const inSea = y >= horizonY;
-        const skyFade = Math.min(1, Math.max(0, (ny - 0.02) / 0.22));
+        const fadeT = Math.min(1, Math.max(0, (ny - 0.005) / 0.14));
+        const rowAlpha = inSea ? 255 : Math.round(fadeT * fadeT * (3 - 2 * fadeT) * 255);
 
         for (let x = 0; x < cw; x++) {
           const nx = x / cw;
@@ -195,11 +214,6 @@ export function HorizonFooter(props: { isZh: boolean; theme: 'light' | 'dark' })
             isNight = d > waveRadius + (bayer - 0.5) * 0.14 ? wave.fromNight : wave.toNight;
           }
 
-          if (!inSea && ny < 0.24 && bayer > skyFade) {
-            buf[idx + 3] = 0;
-            continue;
-          }
-
           let rgb: Rgb;
           if (!inSea) {
             const skyT = Math.min(1, Math.max(0, (ny - 0.01) / 0.51));
@@ -209,7 +223,7 @@ export function HorizonFooter(props: { isZh: boolean; theme: 'light' | 'dark' })
             if (isNight && ny > 0.14 && ny < 0.56) {
               const s = hash2(x, y);
               if (s > 0.9925 && Math.sin(t * (1.2 + (s - 0.9925) * 320) + s * 999) > -0.25) {
-                rgb = [235, 245, 255];
+                rgb = [244, 238, 220];
               }
             }
 
@@ -220,7 +234,7 @@ export function HorizonFooter(props: { isZh: boolean; theme: 'light' | 'dark' })
             if (isNight) {
               const cd = Math.hypot(mx - 0.036, my + 0.018);
               if (md < 0.085 && cd > 0.072) rgb = [250, 246, 224];
-              else if (md < 0.2 && bayer < (1 - md / 0.2) * 0.18) rgb = [104, 144, 186];
+              else if (md < 0.2 && bayer < (1 - md / 0.2) * 0.18) rgb = [142, 132, 140];
             }
 
             // Airy cumulus clouds drifting gently along the lower sky band (below moon)
@@ -238,26 +252,24 @@ export function HorizonFooter(props: { isZh: boolean; theme: 'light' | 'dark' })
               if (radius < 0.074 || (radius < 0.14 && bayer < (0.14 - radius) * 3)) rgb = [255, 247, 190];
             }
 
-            // Keep the lettering solid above the ridge.
+            // Solid crisp lettering with a one-cell drop shadow, clear of the horizon.
             const wm = wordMask[y * cw + x];
             const shX = Math.max(0, x - 1);
             const shY = Math.max(0, y - 1);
             const ws = wordMask[shY * cw + shX];
-            const wFade = 1 - Math.max(0, ny - 0.55) * 4;
-            if (ws > 110 && wm <= 110 && ny > 0.1 && bayer < wFade * 0.72) {
-              rgb = isNight ? NIGHT_WORD_SHADE : DAY_WORD_SHADE;
-            }
-            if (wm > 110 && ny > 0.1 && bayer < wFade * (wm / 255)) {
-              rgb = isNight ? NIGHT_WORD : DAY_WORD;
+            const ink = wm > 140 || (wm > 60 && bayer < ((wm - 60) / 80) * 0.8);
+            if (ny > 0.08) {
+              if (ws > 140 && !ink) rgb = isNight ? NIGHT_WORD_SHADE : DAY_WORD_SHADE;
+              if (ink) rgb = isNight ? NIGHT_WORD : DAY_WORD;
             }
 
             // Two receding coastal ridges frame the open water.
             if (ny > 0.36) {
               const edge = Math.abs(nx - 0.49) * 2;
-              const ridge = 0.63 - edge * (0.08 + noise2(nx * 13, 2) * 0.19) + noise2(nx * 61, 5) * 0.018;
-              if (ny > ridge) rgb = isNight ? [37, 53, 84] : [181, 121, 109];
-              if (ny > 0.66 - edge * (0.06 + noise2(nx * 11, 7) * 0.15)) {
-                rgb = isNight ? [24, 38, 64] : [98, 109, 113];
+              const ridge = 0.66 - edge * (0.08 + noise2(nx * 13, 2) * 0.19) + noise2(nx * 61, 5) * 0.018;
+              if (ny > ridge) rgb = isNight ? [82, 72, 78] : [181, 121, 109];
+              if (ny > 0.69 - edge * (0.06 + noise2(nx * 11, 7) * 0.15)) {
+                rgb = isNight ? [54, 52, 58] : [98, 109, 113];
               }
             }
 
@@ -265,12 +277,12 @@ export function HorizonFooter(props: { isZh: boolean; theme: 'light' | 'dark' })
             if (isNight) {
               const dx = (nx - lighthouseX) * aspect;
               const dy = ny - beaconY;
-              if (dx < -0.02 && dx > -0.82) {
+              if (dx < -0.02 && dx > -0.62) {
                 const slope = -0.14 + Math.sin(t * 0.7) * 0.05;
                 const centerDy = dx * slope;
-                const spread = Math.abs(dx) * 0.16;
+                const spread = Math.abs(dx) * 0.13;
                 const dist = Math.abs(dy - centerDy);
-                if (dist < spread && bayer < (1 - dist / spread) * (1 + dx / 0.82) * 0.52) {
+                if (dist < spread && bayer < (1 - dist / spread) * (1 + dx / 0.62) * 0.42) {
                   rgb = NIGHT_BEAM;
                 }
               }
@@ -283,7 +295,7 @@ export function HorizonFooter(props: { isZh: boolean; theme: 'light' | 'dark' })
             const sunX = isNight ? 0.17 : 0.14;
             const glint = Math.abs(nx - sunX) / (0.025 + seaT * 0.12);
             if (glint < 1 && rippleWave + hash2(x, y) * 0.5 > glint + 0.24) {
-              rgb = isNight ? [153, 193, 214] : [255, 215, 147];
+              rgb = isNight ? [190, 210, 196] : [255, 215, 147];
             }
 
             // Interactive click shimmer ripple
@@ -313,7 +325,7 @@ export function HorizonFooter(props: { isZh: boolean; theme: 'light' | 'dark' })
           buf[idx] = rgb[0];
           buf[idx + 1] = rgb[1];
           buf[idx + 2] = rgb[2];
-          buf[idx + 3] = 255;
+          buf[idx + 3] = rowAlpha;
         }
       }
 
@@ -323,7 +335,7 @@ export function HorizonFooter(props: { isZh: boolean; theme: 'light' | 'dark' })
       for (let dy = 0; dy < 14; dy++) {
         const half = dy > 10 ? 1 : 2;
         const stripe = (dy >= 3 && dy <= 5) || (dy >= 9 && dy <= 11);
-        const col: Rgb = nowNight ? (stripe ? [152, 68, 60] : [188, 206, 222]) : (stripe ? DAY_CORAL : DAY_WHITE);
+        const col: Rgb = nowNight ? (stripe ? [152, 68, 60] : [210, 204, 192]) : (stripe ? DAY_CORAL : DAY_WHITE);
         for (let dx = -half; dx <= half; dx++) put(buf, lx + dx, lBase - dy, col);
       }
       put(buf, lx, lBase - 15, nowNight ? NIGHT_BEAM : DAY_CORAL);
@@ -338,11 +350,11 @@ export function HorizonFooter(props: { isZh: boolean; theme: 'light' | 'dark' })
       // Tiny bobbing sailboat on horizon
       const bx = Math.round(cw * (0.34 + Math.sin(t * 0.08) * 0.014));
       const by = Math.round(horizonY + ch * 0.14 + Math.sin(t * 1.4) * 0.5);
-      for (let dx = -4; dx <= 4; dx++) put(buf, bx + dx, by, nowNight ? [126, 152, 174] : DAY_WHITE);
-      for (let dx = -3; dx <= 3; dx++) put(buf, bx + dx, by + 1, nowNight ? [74, 98, 122] : DAY_CORAL);
+      for (let dx = -4; dx <= 4; dx++) put(buf, bx + dx, by, nowNight ? [178, 166, 154] : DAY_WHITE);
+      for (let dx = -3; dx <= 3; dx++) put(buf, bx + dx, by + 1, nowNight ? [104, 84, 78] : DAY_CORAL);
       for (let dy = 1; dy <= 7; dy++) {
         const w = Math.max(0, Math.round((1 - dy / 8) * 3));
-        for (let dx = 0; dx <= w; dx++) put(buf, bx + dx, by - dy, nowNight ? [190, 212, 230] : DAY_WHITE);
+        for (let dx = 0; dx <= w; dx++) put(buf, bx + dx, by - dy, nowNight ? [226, 218, 200] : DAY_WHITE);
       }
 
       // 3 delicate soaring V-gulls (thin 1px wing strokes)
@@ -393,6 +405,7 @@ export function HorizonFooter(props: { isZh: boolean; theme: 'light' | 'dark' })
 
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
+    if (document.fonts) void document.fonts.ready.then(() => { if (!destroyed) resize(); });
     const io = typeof IntersectionObserver !== 'undefined'
       ? new IntersectionObserver(entries => { active = entries[0]?.isIntersecting ?? false; refresh(); })
       : null;

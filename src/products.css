@@ -15,6 +15,7 @@ main[data-product] {color:var(--secondary);line-height:1.75;font-size:16px}
 .product-notes,.product-install {border-top:1px solid var(--border);margin-top:64px;padding-top:32px}
 .product-notes {display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
 main[data-product] h2 {font:600 19px/1.5 var(--font-ui);color:var(--ink);margin:0}
+main[data-product] small {display:block;margin-top:14px;font:400 13px/1.5 var(--font-ui);color:var(--secondary)}
 .product-notes p {margin:8px 0 0;font-size:15px}
 .product-install pre {padding:20px;overflow:auto;font-size:14px;color:var(--ink);border-radius:8px;background:var(--hover);margin-bottom:8px}
 .product-install summary {cursor:pointer;padding-block:12px}

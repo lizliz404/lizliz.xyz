@@ -19,6 +19,9 @@
     --secondary:oklch(0.47 0.018 60);
     --border:#dcd5c8;
     --hover:#eee8dc;
+    --code-bg:oklch(0.945 0.013 85);
+    --link-underline:color-mix(in oklab,var(--accent-2) 72%,var(--border));
+    --accent-text:oklch(0.52 0.16 35);
     --accent:#df5b36;
     --accent-2:#286c69;
     --green-0:#edeee5;
@@ -39,6 +42,8 @@
     --secondary:oklch(0.75 0.015 85);
     --border:#514b44;
     --hover:#403b35;
+    --code-bg:oklch(0.245 0.008 70);
+    --accent-text:#ff9d7c;
     --accent:#ff8c66;
     --accent-2:#94cfc0;
     --green-0:#3d3932;
@@ -51,7 +56,7 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word;overflow-x:clip;transition:background-color 260ms ease,color 260ms ease}
-  a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--border)}
+  a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--link-underline)}
   a:hover{text-decoration-color:var(--accent)}
   button,input,select{font:inherit}
   button:disabled{opacity:.5;cursor:not-allowed}
@@ -78,15 +83,18 @@
   .prose :is(h1,h2,h3,h4){font-family:var(--font-ui);color:var(--ink);font-weight:600;line-height:1.35;margin-top:2.2em;margin-bottom:.75em;scroll-margin-top:150px}
   .prose h1{font-size:1.75em}.prose h2{font-size:1.28em}.prose h3{font-size:1.08em}
   .prose p{margin:1.15em 0}.prose :is(strong,b){color:var(--ink);font-weight:600}
-  .prose a{color:var(--ink);text-decoration-color:var(--border);text-underline-offset:4px}
-  .prose a:hover{text-decoration-color:var(--accent)}
+  .prose a{color:var(--accent-2);text-decoration-color:var(--link-underline);text-underline-offset:4px}
+  .prose a:hover{color:var(--ink);text-decoration-color:var(--accent)}
   .prose img{display:block;width:auto;max-width:100%;height:auto;margin:2em auto;border-radius:6px}
   .prose :is(video,audio){width:100%;margin-block:24px}
   .prose blockquote{border-left:3px solid var(--accent-2);padding-left:20px;margin:1.6em 0;font-style:italic;color:var(--secondary)}
   .prose :is(ul,ol){padding-left:1.5em}.prose li{margin-bottom:.45em}
-  .prose code{font:.84em/1.8 ui-monospace,monospace;background:var(--hover);padding:2px 6px;border-radius:4px;color:var(--ink)}
-  .prose pre{overflow:auto;background:var(--surface);padding:20px;border:1px solid var(--border);border-radius:10px}.prose pre code{padding:0;background:transparent}
-  .prose table{display:block;overflow:auto;max-width:100%;border-collapse:collapse;font-size:14px}.prose :is(th,td){border:1px solid var(--border);padding:10px 14px;min-width:90px}
+  .prose code{font:.84em/1.75 ui-monospace,monospace;background:var(--hover);padding:2px 6px;border-radius:4px;color:var(--ink)}
+  .prose pre{overflow:auto;overscroll-behavior-x:contain;background:var(--code-bg);padding:20px;border:1px solid var(--border);border-radius:10px;tab-size:2}
+  .prose pre code{padding:0;background:transparent;font-size:.86em;line-height:1.75}
+  .prose table{display:block;overflow:auto;overscroll-behavior-x:contain;max-width:100%;width:max-content;border-collapse:collapse;font-size:14px}
+  .prose :is(th,td){border:1px solid var(--border);padding:10px 14px;min-width:90px;vertical-align:top}
+  .prose th{background:var(--surface);font-weight:600;text-align:left}
   .prose hr{border:0;border-top:1px solid var(--border);margin:2em 0}
   .prose mark{background:color-mix(in oklab,var(--accent) 18%,transparent);color:inherit;padding:0 2px;border-radius:2px}
   .paper-grain{position:fixed;inset:-4%;z-index:-1;pointer-events:none;background-image:url('/textures/cream-fiber.webp');background-size:cover;background-position:center;background-repeat:no-repeat;opacity:.025;mix-blend-mode:multiply}
@@ -177,24 +185,32 @@
   .heatmap-actions{display:flex;align-items:center;gap:8px}
   .heatmap-btn{padding:4px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--secondary);font-family:var(--font-ui);font-size:12px;cursor:pointer;transition:color 140ms ease,border-color 140ms ease,background-color 140ms ease}
   .heatmap-btn:hover{color:var(--ink);background:var(--hover)}
-  .heatmap-btn-accent{color:var(--accent);border-color:color-mix(in oklab,var(--accent) 40%,var(--border))}
-  .heatmap-btn-accent:hover{color:var(--accent);border-color:var(--accent);background:color-mix(in oklab,var(--accent) 8%,var(--surface))}
+  .heatmap-btn-accent{color:var(--accent-text);border-color:color-mix(in oklab,var(--accent) 40%,var(--border))}
+  .heatmap-btn-accent:hover{color:var(--accent-text);border-color:var(--accent);background:color-mix(in oklab,var(--accent) 8%,var(--surface))}
   .heatmap-dpad-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:10px;font-family:var(--font-ui);font-size:12px;color:var(--secondary)}
   .heatmap-dpad{display:flex;gap:6px}
   .heatmap-dpad button{width:32px;height:30px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--ink);font-size:13px;cursor:pointer}
   .heatmap-dpad button:hover{background:var(--hover);border-color:var(--accent-2)}
 
+  /* Collapsible TOC on narrow screens; open by default on desktop. */
+  .toc-details summary{display:inline-flex;align-items:center;gap:8px;min-height:32px;cursor:pointer;list-style:none}
+  .toc-details summary::-webkit-details-marker{display:none}
+  .toc-details summary::marker{content:""}
+  .toc-details summary::after{content:"";width:6px;height:6px;margin-left:2px;border-right:1.5px solid var(--secondary);border-bottom:1.5px solid var(--secondary);transform:rotate(-45deg);transition:transform 160ms ease}
+  .toc-details[open] summary::after{transform:rotate(45deg)}
+  .toc-count{font-family:var(--font-ui);font-size:11px;font-weight:400;color:var(--secondary);font-variant-numeric:tabular-nums}
+
   /* Scenic coastal horizon footer (Pareto-optimal Canvas 2D Bayer dither) */
   .horizon-footer{position:relative;z-index:1;margin-top:16px}
-  .horizon-bar{width:calc(100% - 2 * var(--gutter));max-width:calc(var(--frame) - 2 * var(--gutter));margin-inline:auto;padding:16px 0 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--font-ui);font-size:12px;color:var(--secondary);border-top:1px solid var(--border)}
-  .horizon-brand{display:flex;align-items:center;gap:20px;font-variant-numeric:tabular-nums}
-  .horizon-brand button{font:inherit;color:inherit;min-height:44px;cursor:pointer;background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:4px}
-  .horizon-brand button:hover{color:var(--ink);text-decoration-color:var(--accent)}
+  .horizon-bar{width:calc(100% - 2 * var(--gutter));max-width:calc(var(--frame) - 2 * var(--gutter));margin-inline:auto;padding:16px 0 12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--font-ui);font-size:12px;color:var(--secondary);border-top:1px solid var(--border)}
+  .horizon-brand{display:flex;align-items:center;gap:16px;font-variant-numeric:tabular-nums}
+  .horizon-brand button{font:inherit;color:var(--secondary);min-height:44px;cursor:pointer;background:transparent;border:1px solid var(--border);border-radius:999px;padding:0 14px;transition:color 140ms ease,border-color 140ms ease,background-color 140ms ease}
+  .horizon-brand button:hover{color:var(--ink);border-color:var(--accent-2);background:var(--hover)}
   .horizon-stage[data-scene=city]{cursor:default}
   @media(max-width:540px){.horizon-bar{gap:0}.horizon-brand{width:100%;justify-content:space-between}.horizon-links{width:100%;justify-content:space-between;gap:4px}}
   .horizon-links{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
   .horizon-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--secondary);transition:color 140ms ease}
-  .horizon-links a:hover{color:var(--ink)}
+  .horizon-links a:hover{color:var(--ink);text-decoration-color:var(--accent-2)}
   .horizon-stage{position:relative;width:100%;height:clamp(240px,31vw,480px);overflow:hidden;cursor:pointer}
   .horizon-canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
 

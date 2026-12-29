@@ -32,6 +32,14 @@ export function drawCity(canvas: HTMLCanvasElement, night: boolean) {
     }
   }
   const radius = Math.round(h * .075);
+  // Soft stepped halo gives the moon depth against the dithered stars.
+  ctx.save();
+  ctx.fillStyle = night ? '#ffdfa4' : '#fff2db';
+  ctx.globalAlpha = night ? .06 : .12;
+  ctx.beginPath(); ctx.arc(.82 * w, .23 * h, radius * 2.1, 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = night ? .1 : .18;
+  ctx.beginPath(); ctx.arc(.82 * w, .23 * h, radius * 1.45, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
   for (let y = -radius; y <= radius; y++) {
     const r = Math.round(Math.sqrt(radius ** 2 - y ** 2));
     box(.82 * w - r, .23 * h + y, r * 2 + 1, 1, '#ffdfa4');

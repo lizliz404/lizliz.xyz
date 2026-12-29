@@ -51,7 +51,7 @@
     "kind": "site",
     "url": "https://lizliz.xyz/pausey/",
     "title": "Pausey — Break reminder plugin for Omarchy",
-    "description": "Tracks active desktop time on Omarchy and shows a full-screen break when it is time to rest.",
+    "description": "Beta · Tracks active desktop time on Omarchy and shows a full-screen break when it is time to rest. Install from GitHub.",
     "iconUrl": "/assets/icons/pausey.svg",
     "ogImage": "/og/pausey.png"
   },
@@ -59,7 +59,7 @@
     "kind": "site",
     "url": "https://lizliz.xyz/leafrest/",
     "title": "Leafrest — Calm, native Markdown editor",
-    "description": "A calm, native Markdown editor built with Go and MyGo — a stronger Omawrite, not a smaller ArcMD.",
+    "description": "Private Linux alpha · Calm, native Markdown editor for Obsidian and Git folders, built with Go and MyGo. Five themes, clean diffs.",
     "iconUrl": "/assets/icons/leafrest.svg",
     "ogImage": "/images/leafrest/paper.png"
   },

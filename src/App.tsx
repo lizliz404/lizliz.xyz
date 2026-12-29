@@ -28,6 +28,28 @@ function ReadingProgress() {
   return <div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" ref={bar}/></div>;
 }
 
+function ArticleToc(props: { headings: { id: string; text: string; depth: number }[]; isZh: boolean }) {
+  const [open, setOpen] = createSignal(true);
+  createEffect(() => true, () => {
+    if (window.matchMedia('(max-width: 700px)').matches) setOpen(false);
+  });
+  return (
+    <nav aria-label={props.isZh ? '文章目录' : 'On this page'} {...stylex.attrs(s.toc)}>
+      <details class="toc-details" open={open()} onToggle={event => setOpen(event.currentTarget.open)}>
+        <summary>
+          <span {...stylex.attrs(s.tocHeading)}>{props.isZh ? '本文目录' : 'On this page'}</span>
+          <span class="toc-count">{props.headings.length}</span>
+        </summary>
+        <ul {...stylex.attrs(s.tocList)}>
+          <For each={props.headings}>{heading => (
+            <li {...stylex.attrs(heading.depth > 2 && s.tocIndent)}><a href={`#${heading.id}`}>{heading.text}</a></li>
+          )}</For>
+        </ul>
+      </details>
+    </nav>
+  );
+}
+
 const shortDate = (iso: string) => iso.replace(/^\d{2}(\d{2}-\d{2}-\d{2})$/, '$1');
 
 export interface AppProps { path: string; article?: Article }
@@ -208,6 +230,7 @@ export function App(props: AppProps) {
             <p class="product-pitch">{say('开会时，休息提醒可以等等。', 'Break reminders that wait for your meeting to end.')}</p>
             <p>{t()['pausey.lede']}</p>
             <div class="product-actions"><a href="#install">{say('安装插件', 'Install plugin')}</a><a href="https://github.com/lizliz404/omarchy-pausey">GitHub</a></div>
+            <small>Omarchy · Beta · {say('暂未上架插件市场', 'not in the plugin marketplace yet')}</small>
           </div>
           <img src="/og/pausey.png" width="1200" height="630" alt="Pausey · Omarchy beta"/>
         </section>
@@ -234,16 +257,10 @@ export function App(props: AppProps) {
             <Show when={article().updatedDate !== article().publishedDate}><span>{say('更新', 'Updated')} {article().updatedDate}</span></Show>
           </div>
           <p {...stylex.attrs(s.readerLede)}>{article().description}</p>
-          <Show when={article().headings.filter(h => h.depth <= 3).length > 2}>
-            <nav aria-label={say('文章目录', 'On this page')} {...stylex.attrs(s.toc)}>
-              <h2 {...stylex.attrs(s.tocHeading)}>{say('本文目录', 'On this page')}</h2>
-              <ul {...stylex.attrs(s.tocList)}>
-                <For each={article().headings.filter(h => h.depth <= 3)}>{heading => (
-                  <li {...stylex.attrs(heading.depth > 2 && s.tocIndent)}><a href={`#${heading.id}`}>{heading.text}</a></li>
-                )}</For>
-              </ul>
-            </nav>
-          </Show>
+          {(() => {
+            const headings = article().headings.filter(h => h.depth <= 3);
+            return <Show when={headings.length > 2}><ArticleToc headings={headings} isZh={isZh()}/></Show>;
+          })()}
           <div class="prose" innerHTML={article().html}/>
           <nav aria-label={say('文章导航', 'Article navigation')} {...stylex.attrs(s.articleNav)}>
             {(() => {
