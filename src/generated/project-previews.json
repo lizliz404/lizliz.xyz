@@ -65,10 +65,10 @@
   },
   {
     "kind": "site",
-    "url": "https://lizliz.xyz/runway/",
+    "url": "https://lizliz.xyz/vitrine/",
     "title": "Vitrine — Living motion storefront showcase",
-    "description": "Zero-background transparent motion storefront engine with two live boutiques: MAISON VERA (alabaster gallery) and AURELIA STACK (obsidian vitrine).",
+    "description": "Zero-background transparent motion & 3D storefront engine with two live boutiques: MAISON VERA (forest & linen) and AURELIA STACK (dark steel & linen).",
     "iconUrl": "/assets/icons/runway.svg",
-    "ogImage": "/runway/packs/apparel-demo/og-share.jpg"
+    "ogImage": "/vitrine/packs/apparel-demo/og-share.jpg"
   }
 ]

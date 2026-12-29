@@ -27,7 +27,7 @@ function hash01(seed: string) {
 const INTERNAL_PROJECT_PATHS: Record<string, string> = {
   'https://lizliz.xyz/pausey/': '/pausey/',
   'https://lizliz.xyz/leafrest/': '/leafrest/',
-  'https://lizliz.xyz/runway/': '/runway/',
+  'https://lizliz.xyz/vitrine/': '/vitrine/',
 };
 
 function shortTitle(title: string) {

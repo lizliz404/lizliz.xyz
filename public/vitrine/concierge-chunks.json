@@ -1,0 +1,1432 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-29T21:10:38.612Z",
+  "siteName": "Vitrine",
+  "chunks": [
+    {
+      "id": "store-apparel-overview",
+      "title": "MAISON VERA",
+      "section": "Storefront & Policies",
+      "href": "/vitrine/apparel/",
+      "text": "Storefront: MAISON VERA (6 curated looks). Tagline: Fluid Silhouettes · Effortless Drape. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges. Returns: Complimentary 30-day returns and size exchanges.",
+      "entityType": "policy",
+      "tags": [
+        "apparel",
+        "store",
+        "policy",
+        "shipping",
+        "returns",
+        "sizing"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "look-apparel-look-01",
+      "title": "The Amalfi Linen Set",
+      "section": "MAISON VERA · Complete Look",
+      "href": "/vitrine/apparel/looks/look-01/",
+      "text": "The Amalfi Linen Set — Warm Sand Belgian Linen Overshirt & Fluid Wide Trousers. Occasion: RESORT. Material story: LINEN. Full look bundle: $730.40 (pieces total $830, save $99.60). Includes 4 pieces: Relaxed Belgian Linen Overshirt, Fluid Wide-Leg Linen Trousers, Hand-Woven Natural Raffia Tote, Aurelia Layered 18k Gold Chain Necklace.",
+      "entityType": "look",
+      "tags": [
+        "apparel",
+        "look",
+        "RESORT",
+        "LINEN",
+        "RELAXED FIT"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "lookId": "look-01",
+        "currency": "USD",
+        "bundlePriceCents": 73040
+      }
+    },
+    {
+      "id": "sku-apparel-look-01-a",
+      "title": "Relaxed Belgian Linen Overshirt",
+      "section": "MAISON VERA · TOPS",
+      "href": "/vitrine/apparel/products/look-01-a/",
+      "text": "Relaxed Belgian Linen Overshirt (SKU: MV-LN-101) — TOPS, color: Warm Sand, price: $240. Dropped-shoulder overshirt with a single architectural chest pocket and rolled-cuff ease. Material: 100% Belgian Flax Linen. Sizing: Sizes XS/S · M/L · XL · default XS/S. Fit: Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.. Available sizes: XS/S, M/L, XL. Care: Machine wash cold on gentle cycle with mild detergent. Line dry in shade and steam while slightly damp for relaxed architectural drape.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Amalfi Linen Set.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "tops",
+        "warm sand",
+        "mv-ln-101"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-01-a",
+        "sku": "MV-LN-101",
+        "category": "TOPS",
+        "priceCents": 24000,
+        "inStock": true,
+        "lookId": "look-01"
+      }
+    },
+    {
+      "id": "sku-apparel-look-01-b",
+      "title": "Fluid Wide-Leg Linen Trousers",
+      "section": "MAISON VERA · BOTTOMS",
+      "href": "/vitrine/apparel/products/look-01-b/",
+      "text": "Fluid Wide-Leg Linen Trousers (SKU: MV-LN-102) — BOTTOMS, color: Warm Sand, price: $260. Full-length wide-leg silhouette with concealed side pockets and a forgiving soft-drape rise. Material: 100% Belgian Flax Linen. Sizing: Sizes XS/S · M/L · XL · default XS/S. Fit: Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.. Available sizes: XS/S, M/L, XL. Care: Machine wash cold on gentle cycle with mild detergent. Line dry in shade and steam while slightly damp for relaxed architectural drape.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Amalfi Linen Set.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "bottoms",
+        "warm sand",
+        "mv-ln-102"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-01-b",
+        "sku": "MV-LN-102",
+        "category": "BOTTOMS",
+        "priceCents": 26000,
+        "inStock": true,
+        "lookId": "look-01"
+      }
+    },
+    {
+      "id": "sku-apparel-look-01-c",
+      "title": "Hand-Woven Natural Raffia Tote",
+      "section": "MAISON VERA · BAGS",
+      "href": "/vitrine/apparel/products/look-01-c/",
+      "text": "Hand-Woven Natural Raffia Tote (SKU: MV-AC-103) — BAGS, color: Natural Straw, price: $185. Structured yet supple market tote sized for a 14-inch laptop, linen scarf, and weekend essentials. Material: Hand-Braided Madagascar Raffia. Sizing: One size. Fit: Relaxed architectural silhouette designed to drape cleanly without clinging (One size). Take your usual size for the editorial fit shown.. Available sizes: ONE SIZE. Care: Wipe clean with a soft dry cloth after wear. Condition leather lightly once a season and store in the breathable cotton dust bag away from direct heat.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Amalfi Linen Set.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "bags",
+        "natural straw",
+        "mv-ac-103"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-01-c",
+        "sku": "MV-AC-103",
+        "category": "BAGS",
+        "priceCents": 18500,
+        "inStock": true,
+        "lookId": "look-01"
+      }
+    },
+    {
+      "id": "sku-apparel-look-01-d",
+      "title": "Aurelia Layered 18k Gold Chain Necklace",
+      "section": "MAISON VERA · JEWELRY",
+      "href": "/vitrine/apparel/products/look-01-d/",
+      "text": "Aurelia Layered 18k Gold Chain Necklace (SKU: AU-NK-104) — JEWELRY, color: Warm Gold, price: $145. Double-strand fine box and herringbone chain stack engineered to sit cleanly inside an open linen collar. Material: 18k Gold Vermeil on Recycled Sterling Silver. Sizing: One size. Fit: Curated universal proportion (One size). Pairs effortlessly across seasonal looks.. Available sizes: ONE SIZE. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Amalfi Linen Set.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "jewelry",
+        "warm gold",
+        "au-nk-104"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-01-d",
+        "sku": "AU-NK-104",
+        "category": "JEWELRY",
+        "priceCents": 14500,
+        "inStock": true,
+        "lookId": "look-01"
+      }
+    },
+    {
+      "id": "look-apparel-look-02",
+      "title": "The Gallery Silk Edit",
+      "section": "MAISON VERA · Complete Look",
+      "href": "/vitrine/apparel/looks/look-02/",
+      "text": "The Gallery Silk Edit — Champagne Silk Satin Draped Blouse & Charcoal Tailored Trousers. Occasion: WORK. Material story: SILK. Full look bundle: $803.44 (pieces total $913, save $109.56). Includes 4 pieces: Champagne Silk Satin Draped Blouse, Charcoal Tailored Fluid Wide Trousers, Minimalist Calfskin Leather Belt, Aurelia Sculptural Gold Dome Hoops.",
+      "entityType": "look",
+      "tags": [
+        "apparel",
+        "look",
+        "WORK",
+        "SILK",
+        "TAILORED FLUID"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "lookId": "look-02",
+        "currency": "USD",
+        "bundlePriceCents": 80344
+      }
+    },
+    {
+      "id": "sku-apparel-look-02-a",
+      "title": "Champagne Silk Satin Draped Blouse",
+      "section": "MAISON VERA · TOPS",
+      "href": "/vitrine/apparel/products/look-02-a/",
+      "text": "Champagne Silk Satin Draped Blouse (SKU: MV-SK-201) — TOPS, color: Champagne, price: $310. Softly cowled neckline with elongated buttoned cuffs and a luminous liquid-satin finish. Material: 100% 22-Momme Mulberry Silk. Sizing: Sizes XS/S · M/L · XL · default XS/S. Fit: Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.. Available sizes: XS/S, M/L, XL. Care: Dry clean recommended, or hand wash cold with pH-neutral silk detergent. Steam lightly on reverse while damp; never wring.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Gallery Silk Edit.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "tops",
+        "champagne",
+        "mv-sk-201"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-02-a",
+        "sku": "MV-SK-201",
+        "category": "TOPS",
+        "priceCents": 31000,
+        "inStock": true,
+        "lookId": "look-02"
+      }
+    },
+    {
+      "id": "sku-apparel-look-02-b",
+      "title": "Charcoal Tailored Fluid Wide Trousers",
+      "section": "MAISON VERA · BOTTOMS",
+      "href": "/vitrine/apparel/products/look-02-b/",
+      "text": "Charcoal Tailored Fluid Wide Trousers (SKU: MV-TR-202) — BOTTOMS, color: Charcoal, price: $340. Double-pleated high-rise trousers with a clean pressed crease and fluid pooling hem. Material: Italian Tropical Wool Blend. Sizing: Sizes XS/S · M/L · XL · default XS/S. Fit: Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.. Available sizes: XS/S, M/L, XL. Care: Hand wash cold with gentle wool wash and reshape flat on a towel to dry. Fold rather than hang to preserve knit structure.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Gallery Silk Edit.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "bottoms",
+        "charcoal",
+        "mv-tr-202"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-02-b",
+        "sku": "MV-TR-202",
+        "category": "BOTTOMS",
+        "priceCents": 34000,
+        "inStock": true,
+        "lookId": "look-02"
+      }
+    },
+    {
+      "id": "sku-apparel-look-02-c",
+      "title": "Minimalist Calfskin Leather Belt",
+      "section": "MAISON VERA · ACCESSORIES",
+      "href": "/vitrine/apparel/products/look-02-c/",
+      "text": "Minimalist Calfskin Leather Belt (SKU: MV-AC-203) — ACCESSORIES, color: Obsidian / Gold, price: $135. Slim 22mm leather belt finished with a clean architectural gold-tone frame buckle. Material: Full-Grain Italian Calfskin & Brushed Brass. Sizing: Sizes S/M · M/L · default S/M. Fit: Curated universal proportion (Sizes S/M · M/L · default S/M). Pairs effortlessly across seasonal looks.. Available sizes: S/M, M/L. Care: Cold gentle wash or professional dry clean. Steam on low heat to maintain crisp tailoring lines.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Gallery Silk Edit.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "accessories",
+        "obsidian / gold",
+        "mv-ac-203"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-02-c",
+        "sku": "MV-AC-203",
+        "category": "ACCESSORIES",
+        "priceCents": 13500,
+        "inStock": true,
+        "lookId": "look-02"
+      }
+    },
+    {
+      "id": "sku-apparel-look-02-d",
+      "title": "Aurelia Sculptural Gold Dome Hoops",
+      "section": "MAISON VERA · JEWELRY",
+      "href": "/vitrine/apparel/products/look-02-d/",
+      "text": "Aurelia Sculptural Gold Dome Hoops (SKU: AU-ER-204) — JEWELRY, color: Polished Gold, price: $128. Bold mirror-finish sculptural hoops weighing under 4 grams per ear for all-day studio wear. Material: 18k Gold Vermeil (Hollow-Core Featherweight). Sizing: One size. Fit: Curated universal proportion (One size). Pairs effortlessly across seasonal looks.. Available sizes: ONE SIZE. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Gallery Silk Edit.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "jewelry",
+        "polished gold",
+        "au-er-204"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-02-d",
+        "sku": "AU-ER-204",
+        "category": "JEWELRY",
+        "priceCents": 12800,
+        "inStock": true,
+        "lookId": "look-02"
+      }
+    },
+    {
+      "id": "look-apparel-look-03",
+      "title": "The Evening Bias Slip",
+      "section": "MAISON VERA · Complete Look",
+      "href": "/vitrine/apparel/looks/look-03/",
+      "text": "The Evening Bias Slip — Espresso Bias-Cut Silk Midi Dress & Sheer Cashmere Shawl. Occasion: DINNER. Material story: SILK. Full look bundle: $1047.20 (pieces total $1190, save $142.80). Includes 4 pieces: Espresso Bias-Cut Silk Midi Dress, Sheer Mongolian Cashmere Shawl Wrap, Espresso Strappy Low-Heeled Mules, Aurelia Baroque Pearl Drop Earrings.",
+      "entityType": "look",
+      "tags": [
+        "apparel",
+        "look",
+        "DINNER",
+        "SILK",
+        "BIAS CUT"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "lookId": "look-03",
+        "currency": "USD",
+        "bundlePriceCents": 104720
+      }
+    },
+    {
+      "id": "sku-apparel-look-03-a",
+      "title": "Espresso Bias-Cut Silk Midi Dress",
+      "section": "MAISON VERA · DRESSES",
+      "href": "/vitrine/apparel/products/look-03-a/",
+      "text": "Espresso Bias-Cut Silk Midi Dress (SKU: MV-SK-301) — DRESSES, color: Espresso, price: $420. Fluid V-neck bias-cut midi slip with delicate adjustable straps and weighty, non-clinging drape. Material: 100% 30-Momme Heavy Mulberry Silk. Sizing: Sizes XS/S · M/L · XL · default XS/S. Fit: Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.. Available sizes: XS/S, M/L, XL. Care: Dry clean recommended, or hand wash cold with pH-neutral silk detergent. Steam lightly on reverse while damp; never wring.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Evening Bias Slip.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "dresses",
+        "espresso",
+        "mv-sk-301"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-03-a",
+        "sku": "MV-SK-301",
+        "category": "DRESSES",
+        "priceCents": 42000,
+        "inStock": true,
+        "lookId": "look-03"
+      }
+    },
+    {
+      "id": "sku-apparel-look-03-b",
+      "title": "Sheer Mongolian Cashmere Shawl Wrap",
+      "section": "MAISON VERA · OUTERWEAR",
+      "href": "/vitrine/apparel/products/look-03-b/",
+      "text": "Sheer Mongolian Cashmere Shawl Wrap (SKU: MV-KN-302) — OUTERWEAR, color: Warm Taupe, price: $290. Featherlight open-weave cashmere shawl with softly eyelashed edges for effortless evening layering. Material: 100% Grade-A Gauze Cashmere. Sizing: One size. Fit: Relaxed architectural silhouette designed to drape cleanly without clinging (One size). Take your usual size for the editorial fit shown.. Available sizes: ONE SIZE. Care: Hand wash cold with gentle wool wash and reshape flat on a towel to dry. Fold rather than hang to preserve knit structure.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Evening Bias Slip.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "outerwear",
+        "warm taupe",
+        "mv-kn-302"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-03-b",
+        "sku": "MV-KN-302",
+        "category": "OUTERWEAR",
+        "priceCents": 29000,
+        "inStock": true,
+        "lookId": "look-03"
+      }
+    },
+    {
+      "id": "sku-apparel-look-03-c",
+      "title": "Espresso Strappy Low-Heeled Mules",
+      "section": "MAISON VERA · FOOTWEAR",
+      "href": "/vitrine/apparel/products/look-03-c/",
+      "text": "Espresso Strappy Low-Heeled Mules (SKU: MV-FW-303) — FOOTWEAR, color: Espresso, price: $315. Architectural 45mm kitten-heel leather mules with cushioned insole and minimalist twin straps. Material: Supple Lambskin Leather. Sizing: Sizes 36 · 37 · 38 · 39 · 40 · default 38. Fit: True to European sizing (Sizes 36 · 37 · 38 · 39 · 40 · default 38). Half sizes should size up for unlined leather comfort.. Available sizes: 36, 37, 38, 39, 40. Care: Wipe clean with a soft dry cloth after wear. Condition leather lightly once a season and store in the breathable cotton dust bag away from direct heat.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Evening Bias Slip.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "footwear",
+        "espresso",
+        "mv-fw-303"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-03-c",
+        "sku": "MV-FW-303",
+        "category": "FOOTWEAR",
+        "priceCents": 31500,
+        "inStock": true,
+        "lookId": "look-03"
+      }
+    },
+    {
+      "id": "sku-apparel-look-03-d",
+      "title": "Aurelia Baroque Pearl Drop Earrings",
+      "section": "MAISON VERA · JEWELRY",
+      "href": "/vitrine/apparel/products/look-03-d/",
+      "text": "Aurelia Baroque Pearl Drop Earrings (SKU: AU-ER-304) — JEWELRY, color: Ivory Pearl / Gold, price: $165. Luminous double-pearl articulated drops that catch candlelight against dark espresso silk. Material: Freshwater Baroque Pearls & 18k Gold. Sizing: One size. Fit: Curated universal proportion (One size). Pairs effortlessly across seasonal looks.. Available sizes: ONE SIZE. Care: Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Evening Bias Slip.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "jewelry",
+        "ivory pearl / gold",
+        "au-er-304"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-03-d",
+        "sku": "AU-ER-304",
+        "category": "JEWELRY",
+        "priceCents": 16500,
+        "inStock": true,
+        "lookId": "look-03"
+      }
+    },
+    {
+      "id": "look-apparel-look-04",
+      "title": "The Sunday Cashmere Set",
+      "section": "MAISON VERA · Complete Look",
+      "href": "/vitrine/apparel/looks/look-04/",
+      "text": "The Sunday Cashmere Set — Oatmeal Ribbed Cashmere-Blend Cardigan & Wide Lounge Knit. Occasion: LOUNGE. Material story: KNIT. Full look bundle: $865.04 (pieces total $983, save $117.96). Includes 4 pieces: Oatmeal Ribbed Cashmere-Blend Cardigan, Ribbed Knit Wide-Leg Lounge Pants, Fine-Ribbed Cashmere-Blend Tank, Aurelia Delicate Gold Pendant Chain.",
+      "entityType": "look",
+      "tags": [
+        "apparel",
+        "look",
+        "LOUNGE",
+        "KNIT",
+        "THREE-PIECE SET"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "lookId": "look-04",
+        "currency": "USD",
+        "bundlePriceCents": 86504
+      }
+    },
+    {
+      "id": "sku-apparel-look-04-a",
+      "title": "Oatmeal Ribbed Cashmere-Blend Cardigan",
+      "section": "MAISON VERA · KNITWEAR",
+      "href": "/vitrine/apparel/products/look-04-a/",
+      "text": "Oatmeal Ribbed Cashmere-Blend Cardigan (SKU: MV-KN-401) — KNITWEAR, color: Oatmeal, price: $380. Open-front relaxed cardigan knitted in plush 7-gauge vertical rib with deep patch pockets. Material: 70% Organic Merino, 30% Mongolian Cashmere. Sizing: Sizes XS/S · M/L · XL · default XS/S. Fit: Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.. Available sizes: XS/S, M/L, XL. Care: Hand wash cold with gentle wool wash and reshape flat on a towel to dry. Fold rather than hang to preserve knit structure.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Sunday Cashmere Set.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "knitwear",
+        "oatmeal",
+        "mv-kn-401"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-04-a",
+        "sku": "MV-KN-401",
+        "category": "KNITWEAR",
+        "priceCents": 38000,
+        "inStock": true,
+        "lookId": "look-04"
+      }
+    },
+    {
+      "id": "sku-apparel-look-04-b",
+      "title": "Ribbed Knit Wide-Leg Lounge Pants",
+      "section": "MAISON VERA · BOTTOMS",
+      "href": "/vitrine/apparel/products/look-04-b/",
+      "text": "Ribbed Knit Wide-Leg Lounge Pants (SKU: MV-KN-402) — BOTTOMS, color: Oatmeal, price: $320. Weighted vertical-rib trousers that hold their clean straight-wide line without bagging at the knee. Material: 70% Organic Merino, 30% Mongolian Cashmere. Sizing: Sizes XS/S · M/L · XL · default XS/S. Fit: Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.. Available sizes: XS/S, M/L, XL. Care: Hand wash cold with gentle wool wash and reshape flat on a towel to dry. Fold rather than hang to preserve knit structure.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Sunday Cashmere Set.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "bottoms",
+        "oatmeal",
+        "mv-kn-402"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-04-b",
+        "sku": "MV-KN-402",
+        "category": "BOTTOMS",
+        "priceCents": 32000,
+        "inStock": true,
+        "lookId": "look-04"
+      }
+    },
+    {
+      "id": "sku-apparel-look-04-c",
+      "title": "Fine-Ribbed Cashmere-Blend Tank",
+      "section": "MAISON VERA · TOPS",
+      "href": "/vitrine/apparel/products/look-04-c/",
+      "text": "Fine-Ribbed Cashmere-Blend Tank (SKU: MV-KN-403) — TOPS, color: Oatmeal Cream, price: $165. Scoop-neck layering tank in matched yarn dye for seamless tonal dressing. Material: 70% Organic Merino, 30% Mongolian Cashmere. Sizing: Sizes XS/S · M/L · XL · default XS/S. Fit: Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.. Available sizes: XS/S, M/L, XL. Care: Hand wash cold with gentle wool wash and reshape flat on a towel to dry. Fold rather than hang to preserve knit structure.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Sunday Cashmere Set.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "tops",
+        "oatmeal cream",
+        "mv-kn-403"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-04-c",
+        "sku": "MV-KN-403",
+        "category": "TOPS",
+        "priceCents": 16500,
+        "inStock": true,
+        "lookId": "look-04"
+      }
+    },
+    {
+      "id": "sku-apparel-look-04-d",
+      "title": "Aurelia Delicate Gold Pendant Chain",
+      "section": "MAISON VERA · JEWELRY",
+      "href": "/vitrine/apparel/products/look-04-d/",
+      "text": "Aurelia Delicate Gold Pendant Chain (SKU: AU-NK-404) — JEWELRY, color: Warm Gold, price: $118. Whisper-thin 18-inch cable chain with a hand-hammered 6mm luminous disc charm. Material: 18k Gold Vermeil on Recycled Sterling Silver. Sizing: One size. Fit: Curated universal proportion (One size). Pairs effortlessly across seasonal looks.. Available sizes: ONE SIZE. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Sunday Cashmere Set.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "jewelry",
+        "warm gold",
+        "au-nk-404"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-04-d",
+        "sku": "AU-NK-404",
+        "category": "JEWELRY",
+        "priceCents": 11800,
+        "inStock": true,
+        "lookId": "look-04"
+      }
+    },
+    {
+      "id": "look-apparel-look-05",
+      "title": "The Terracotta Resort Edit",
+      "section": "MAISON VERA · Complete Look",
+      "href": "/vitrine/apparel/looks/look-05/",
+      "text": "The Terracotta Resort Edit — Terracotta Linen Wrap Midi Skirt & Crisp Cropped Linen Tunic. Occasion: RESORT. Material story: LINEN. Full look bundle: $651.20 (pieces total $740, save $88.80). Includes 4 pieces: Terracotta Rust Linen Wrap Midi Skirt, Crisp Cropped Boxy Linen Tunic, Wide-Brim Hand-Braided Raffia Sun Hat, Aurelia Stacked Sculptural Gold Bangles (Set of 3).",
+      "entityType": "look",
+      "tags": [
+        "apparel",
+        "look",
+        "RESORT",
+        "LINEN",
+        "WRAP SILHOUETTE"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "lookId": "look-05",
+        "currency": "USD",
+        "bundlePriceCents": 65120
+      }
+    },
+    {
+      "id": "sku-apparel-look-05-a",
+      "title": "Terracotta Rust Linen Wrap Midi Skirt",
+      "section": "MAISON VERA · BOTTOMS",
+      "href": "/vitrine/apparel/products/look-05-a/",
+      "text": "Terracotta Rust Linen Wrap Midi Skirt (SKU: MV-LN-501) — BOTTOMS, color: Terracotta Rust, price: $245. Asymmetrical overlapping wrap midi skirt with generous interior placket and flowing A-line sweep. Material: 100% Washed Belgian Linen. Sizing: Sizes XS/S · M/L · XL · default XS/S. Fit: Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.. Available sizes: XS/S, M/L, XL. Care: Machine wash cold on gentle cycle with mild detergent. Line dry in shade and steam while slightly damp for relaxed architectural drape.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Terracotta Resort Edit.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "bottoms",
+        "terracotta rust",
+        "mv-ln-501"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-05-a",
+        "sku": "MV-LN-501",
+        "category": "BOTTOMS",
+        "priceCents": 24500,
+        "inStock": true,
+        "lookId": "look-05"
+      }
+    },
+    {
+      "id": "sku-apparel-look-05-b",
+      "title": "Crisp Cropped Boxy Linen Tunic",
+      "section": "MAISON VERA · TOPS",
+      "href": "/vitrine/apparel/products/look-05-b/",
+      "text": "Crisp Cropped Boxy Linen Tunic (SKU: MV-LN-502) — TOPS, color: Chalk Ivory, price: $195. Clean boat-neck cropped tunic with architectural elbow-length kimono sleeves. Material: 100% Crisp Belgian Linen. Sizing: Sizes XS/S · M/L · XL · default XS/S. Fit: Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.. Available sizes: XS/S, M/L, XL. Care: Machine wash cold on gentle cycle with mild detergent. Line dry in shade and steam while slightly damp for relaxed architectural drape.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Terracotta Resort Edit.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "tops",
+        "chalk ivory",
+        "mv-ln-502"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-05-b",
+        "sku": "MV-LN-502",
+        "category": "TOPS",
+        "priceCents": 19500,
+        "inStock": true,
+        "lookId": "look-05"
+      }
+    },
+    {
+      "id": "sku-apparel-look-05-c",
+      "title": "Wide-Brim Hand-Braided Raffia Sun Hat",
+      "section": "MAISON VERA · ACCESSORIES",
+      "href": "/vitrine/apparel/products/look-05-c/",
+      "text": "Wide-Brim Hand-Braided Raffia Sun Hat (SKU: MV-AC-503) — ACCESSORIES, color: Natural Sand, price: $125. Packable wide-brim sun hat with subtle internal grosgrain sizing ribbon. Material: 100% Natural Raffia Palm. Sizing: One size. Fit: Curated universal proportion (One size). Pairs effortlessly across seasonal looks.. Available sizes: ONE SIZE. Care: Wipe clean with a soft dry cloth after wear. Condition leather lightly once a season and store in the breathable cotton dust bag away from direct heat.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Terracotta Resort Edit.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "accessories",
+        "natural sand",
+        "mv-ac-503"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-05-c",
+        "sku": "MV-AC-503",
+        "category": "ACCESSORIES",
+        "priceCents": 12500,
+        "inStock": true,
+        "lookId": "look-05"
+      }
+    },
+    {
+      "id": "sku-apparel-look-05-d",
+      "title": "Aurelia Stacked Sculptural Gold Bangles (Set of 3)",
+      "section": "MAISON VERA · JEWELRY",
+      "href": "/vitrine/apparel/products/look-05-d/",
+      "text": "Aurelia Stacked Sculptural Gold Bangles (Set of 3) (SKU: AU-BR-504) — JEWELRY, color: Burnished Gold, price: $175. Three organic hand-finished cuff bangles designed to chime softly and catch late-afternoon sun. Material: 18k Gold Vermeil on Recycled Brass. Sizing: Sizes S/M · M/L · default S/M. Fit: Curated universal proportion (Sizes S/M · M/L · default S/M). Pairs effortlessly across seasonal looks.. Available sizes: S/M, M/L. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Terracotta Resort Edit.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "jewelry",
+        "burnished gold",
+        "au-br-504"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-05-d",
+        "sku": "AU-BR-504",
+        "category": "JEWELRY",
+        "priceCents": 17500,
+        "inStock": true,
+        "lookId": "look-05"
+      }
+    },
+    {
+      "id": "look-apparel-look-06",
+      "title": "The Studio Pleat Layer",
+      "section": "MAISON VERA · Complete Look",
+      "href": "/vitrine/apparel/looks/look-06/",
+      "text": "The Studio Pleat Layer — Slate Blue Merino Knit Vest, Oversized Poplin & Pleated Midi. Occasion: WORK. Material story: KNIT. Full look bundle: $777.04 (pieces total $883, save $105.96). Includes 4 pieces: Slate Blue Fine-Merino Sleeveless Knit Vest, Crisp Oversized White Cotton Poplin Shirt, Charcoal Fluid Knife-Pleated Midi Skirt, Aurelia Minimalist Sterling Silver Ring Stack.",
+      "entityType": "look",
+      "tags": [
+        "apparel",
+        "look",
+        "WORK",
+        "KNIT",
+        "ARCHITECTURAL"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "lookId": "look-06",
+        "currency": "USD",
+        "bundlePriceCents": 77704
+      }
+    },
+    {
+      "id": "sku-apparel-look-06-a",
+      "title": "Slate Blue Fine-Merino Sleeveless Knit Vest",
+      "section": "MAISON VERA · KNITWEAR",
+      "href": "/vitrine/apparel/products/look-06-a/",
+      "text": "Slate Blue Fine-Merino Sleeveless Knit Vest (SKU: MV-KN-601) — KNITWEAR, color: Slate Blue, price: $235. Clean V-neck sleeveless layering vest with deep armholes engineered for oversized shirting. Material: 100% Extra-Fine Australian Merino Wool. Sizing: Sizes XS/S · M/L · XL · default XS/S. Fit: Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.. Available sizes: XS/S, M/L, XL. Care: Hand wash cold with gentle wool wash and reshape flat on a towel to dry. Fold rather than hang to preserve knit structure.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Studio Pleat Layer.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "knitwear",
+        "slate blue",
+        "mv-kn-601"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-06-a",
+        "sku": "MV-KN-601",
+        "category": "KNITWEAR",
+        "priceCents": 23500,
+        "inStock": true,
+        "lookId": "look-06"
+      }
+    },
+    {
+      "id": "sku-apparel-look-06-b",
+      "title": "Crisp Oversized White Cotton Poplin Shirt",
+      "section": "MAISON VERA · TOPS",
+      "href": "/vitrine/apparel/products/look-06-b/",
+      "text": "Crisp Oversized White Cotton Poplin Shirt (SKU: MV-SH-602) — TOPS, color: Optic White, price: $215. Architectural shirting with voluminous sleeves, tall structured cuffs, and mother-of-pearl buttons. Material: 100% Organic Long-Staple Cotton Poplin. Sizing: Sizes XS/S · M/L · XL · default XS/S. Fit: Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.. Available sizes: XS/S, M/L, XL. Care: Cold gentle wash or professional dry clean. Steam on low heat to maintain crisp tailoring lines.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Studio Pleat Layer.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "tops",
+        "optic white",
+        "mv-sh-602"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-06-b",
+        "sku": "MV-SH-602",
+        "category": "TOPS",
+        "priceCents": 21500,
+        "inStock": true,
+        "lookId": "look-06"
+      }
+    },
+    {
+      "id": "sku-apparel-look-06-c",
+      "title": "Charcoal Fluid Knife-Pleated Midi Skirt",
+      "section": "MAISON VERA · BOTTOMS",
+      "href": "/vitrine/apparel/products/look-06-c/",
+      "text": "Charcoal Fluid Knife-Pleated Midi Skirt (SKU: MV-SK-603) — BOTTOMS, color: Charcoal, price: $295. Sunburst knife-pleated midi skirt with permanent heat-set pleats and dramatic fluid swing. Material: Japanese Fluid Crepe Twill. Sizing: Sizes XS/S · M/L · XL · default XS/S. Fit: Relaxed architectural silhouette designed to drape cleanly without clinging (Sizes XS/S · M/L · XL · default XS/S). Take your usual size for the editorial fit shown.. Available sizes: XS/S, M/L, XL. Care: Cold gentle wash or professional dry clean. Steam on low heat to maintain crisp tailoring lines.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Studio Pleat Layer.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "bottoms",
+        "charcoal",
+        "mv-sk-603"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-06-c",
+        "sku": "MV-SK-603",
+        "category": "BOTTOMS",
+        "priceCents": 29500,
+        "inStock": true,
+        "lookId": "look-06"
+      }
+    },
+    {
+      "id": "sku-apparel-look-06-d",
+      "title": "Aurelia Minimalist Sterling Silver Ring Stack",
+      "section": "MAISON VERA · JEWELRY",
+      "href": "/vitrine/apparel/products/look-06-d/",
+      "text": "Aurelia Minimalist Sterling Silver Ring Stack (SKU: AU-RG-604) — JEWELRY, color: Mirror Silver, price: $138. Trio of architectural high-polish interlocking silver bands worn stacked or split across fingers. Material: Recycled 925 Sterling Silver (Rhodium Plated). Sizing: Sizes 6 · 7 · 8 · default 7. Fit: Curated universal proportion (Sizes 6 · 7 · 8 · default 7). Pairs effortlessly across seasonal looks.. Available sizes: 6, 7, 8. Care: Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.. Shipping: Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.. Availability: In stock. Featured in look: The Studio Pleat Layer.",
+      "entityType": "sku",
+      "tags": [
+        "apparel",
+        "sku",
+        "jewelry",
+        "mirror silver",
+        "au-rg-604"
+      ],
+      "metadata": {
+        "storeSlug": "apparel",
+        "pieceId": "look-06-d",
+        "sku": "AU-RG-604",
+        "category": "JEWELRY",
+        "priceCents": 13800,
+        "inStock": true,
+        "lookId": "look-06"
+      }
+    },
+    {
+      "id": "store-jewelry-overview",
+      "title": "AURELIA STACK",
+      "section": "Storefront & Policies",
+      "href": "/vitrine/jewelry/",
+      "text": "Storefront: AURELIA STACK (6 curated looks). Tagline: Sculptural Everyday Jewelry · Curated to Layer. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges. Returns: Complimentary 30-day returns and size exchanges.",
+      "entityType": "policy",
+      "tags": [
+        "jewelry",
+        "store",
+        "policy",
+        "shipping",
+        "returns",
+        "sizing"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "look-jewelry-stack-01",
+      "title": "The Heirloom Gold Layer",
+      "section": "AURELIA STACK · Complete Look",
+      "href": "/vitrine/jewelry/looks/stack-01/",
+      "text": "The Heirloom Gold Layer — Twisted Hoops, Herringbone Chain & Coin Pendant. Occasion: EVERYDAY. Material story: GOLD. Full look bundle: $175.10 (pieces total $206, save $30.90). Includes 4 pieces: Twisted Gold Hoop Earrings, Flat Herringbone Chain Necklace, Antique Coin Medallion Pendant, Oval Signet Ring.",
+      "entityType": "look",
+      "tags": [
+        "jewelry",
+        "look",
+        "EVERYDAY",
+        "GOLD",
+        "LAYERED"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "lookId": "stack-01",
+        "currency": "USD",
+        "bundlePriceCents": 17510
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-01-a",
+      "title": "Twisted Gold Hoop Earrings",
+      "section": "AURELIA STACK · EARRINGS",
+      "href": "/vitrine/jewelry/products/stack-01-a/",
+      "text": "Twisted Gold Hoop Earrings (SKU: AU-EA-011) — EARRINGS, price: $48. Sculpted rope-twist hoops crafted in thick 18k gold vermeil over recycled 925 sterling silver. Balanced hollow construction catches warm light from every angle while staying featherlight through long evenings. Material: 18k gold vermeil over recycled 925 sterling silver. Sizing: Approx. 24 mm · hinged closure · sold as a pair. Fit: Featherlight ergonomic balance designed for all-day wear (Approx. 24 mm · hinged closure · sold as a pair). Hypoallergenic nickel-free posts.. Available sizes: One Size. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Heirloom Gold Layer.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "earrings",
+        "au-ea-011"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-01-a",
+        "sku": "AU-EA-011",
+        "category": "EARRINGS",
+        "priceCents": 4800,
+        "inStock": true,
+        "lookId": "stack-01"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-01-b",
+      "title": "Flat Herringbone Chain Necklace",
+      "section": "AURELIA STACK · NECKLACE",
+      "href": "/vitrine/jewelry/products/stack-01-b/",
+      "text": "Flat Herringbone Chain Necklace (SKU: AU-NE-012) — NECKLACE, price: $62. A fluid, liquid-flat herringbone chain that drapes cleanly along the collarbone without kinking. Designed as the luminous base layer for pendant stacks or worn solo against open linen necklines. Material: 18k gold vermeil, liquid-flat herringbone weave. Sizing: 16 in + 2 in extender. Fit: Pre-proportioned for effortless stacking (16 in + 2 in extender). Includes a 2-inch extender chain for flexible neckline placement.. Available sizes: 16–18 in. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Heirloom Gold Layer.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "necklace",
+        "au-ne-012"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-01-b",
+        "sku": "AU-NE-012",
+        "category": "NECKLACE",
+        "priceCents": 6200,
+        "inStock": true,
+        "lookId": "stack-01"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-01-c",
+      "title": "Antique Coin Medallion Pendant",
+      "section": "AURELIA STACK · PENDANT",
+      "href": "/vitrine/jewelry/products/stack-01-c/",
+      "text": "Antique Coin Medallion Pendant (SKU: AU-PE-013) — PENDANT, price: $54. Heirloom-inspired hammered medallion pendant framed by a micro-beaded rim and suspended on a fine 18k gold vermeil cable chain. Sits 2 inches below a 16-inch herringbone for effortless V-line proportion. Material: 18k gold vermeil coin with beaded rim on a fine cable chain. Sizing: 18 in chain. Fit: Pre-proportioned for effortless stacking (18 in chain). Includes a 2-inch extender chain for flexible neckline placement.. Available sizes: 18 in. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Heirloom Gold Layer.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "pendant",
+        "au-pe-013"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-01-c",
+        "sku": "AU-PE-013",
+        "category": "PENDANT",
+        "priceCents": 5400,
+        "inStock": true,
+        "lookId": "stack-01"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-01-d",
+      "title": "Oval Signet Ring",
+      "section": "AURELIA STACK · RING",
+      "href": "/vitrine/jewelry/products/stack-01-d/",
+      "text": "Oval Signet Ring (SKU: AU-RI-014) — RING, price: $42. Smooth-faced oval signet ring with a softly tapered shank in 18k gold vermeil. Polished to a warm mirror sheen for everyday pinky or index wear, solo or stacked alongside slender bands. Material: 18k gold vermeil, smooth oval face. Sizing: US sizes 5–8. Fit: True to standard US ring sizing (US sizes 5–8). If between sizes or stacking wide bands, size up one half-size.. Available sizes: 5, 6, 7, 8. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Heirloom Gold Layer.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "ring",
+        "au-ri-014"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-01-d",
+        "sku": "AU-RI-014",
+        "category": "RING",
+        "priceCents": 4200,
+        "inStock": true,
+        "lookId": "stack-01"
+      }
+    },
+    {
+      "id": "look-jewelry-stack-02",
+      "title": "The Sculpted Gold Edit",
+      "section": "AURELIA STACK · Complete Look",
+      "href": "/vitrine/jewelry/looks/stack-02/",
+      "text": "The Sculpted Gold Edit — Dome Hoops, Open Collar, Dome Ring & Flat Cuff. Occasion: WORK. Material story: GOLD. Full look bundle: $175.95 (pieces total $207, save $31.05). Includes 4 pieces: Open Flat Collar Necklace, Sculptural Gold Dome Hoop Earrings, Flat Satin Gold Cuff Bracelet, Sculptural Gold Dome Ring.",
+      "entityType": "look",
+      "tags": [
+        "jewelry",
+        "look",
+        "WORK",
+        "GOLD",
+        "SCULPTURAL"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "lookId": "stack-02",
+        "currency": "USD",
+        "bundlePriceCents": 17595
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-02-a",
+      "title": "Open Flat Collar Necklace",
+      "section": "AURELIA STACK · NECKLACE",
+      "href": "/vitrine/jewelry/products/stack-02-a/",
+      "text": "Open Flat Collar Necklace (SKU: AU-NE-021) — NECKLACE, price: $52. Architectural open collar that sits at the base of the neck. Material: 18k gold vermeil, brushed satin flat band, open front. Sizing: Flexible open fit · approx. 13 cm inner width. Fit: Pre-proportioned for effortless stacking (Flexible open fit · approx. 13 cm inner width). Includes a 2-inch extender chain for flexible neckline placement.. Available sizes: One Size. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Sculpted Gold Edit.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "necklace",
+        "au-ne-021"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-02-a",
+        "sku": "AU-NE-021",
+        "category": "NECKLACE",
+        "priceCents": 5200,
+        "inStock": true,
+        "lookId": "stack-02"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-02-b",
+      "title": "Sculptural Gold Dome Hoop Earrings",
+      "section": "AURELIA STACK · EARRINGS",
+      "href": "/vitrine/jewelry/products/stack-02-b/",
+      "text": "Sculptural Gold Dome Hoop Earrings (SKU: AU-EA-022) — EARRINGS, price: $68. Chunky polished dome hoops with a soft mirror finish. Material: 18k gold vermeil, hollow lightweight dome. Sizing: Approx. 28 mm · sold as a pair. Fit: Featherlight ergonomic balance designed for all-day wear (Approx. 28 mm · sold as a pair). Hypoallergenic nickel-free posts.. Available sizes: One Size. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Sculpted Gold Edit.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "earrings",
+        "au-ea-022"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-02-b",
+        "sku": "AU-EA-022",
+        "category": "EARRINGS",
+        "priceCents": 6800,
+        "inStock": true,
+        "lookId": "stack-02"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-02-c",
+      "title": "Flat Satin Gold Cuff Bracelet",
+      "section": "AURELIA STACK · BRACELET",
+      "href": "/vitrine/jewelry/products/stack-02-c/",
+      "text": "Flat Satin Gold Cuff Bracelet (SKU: AU-BR-023) — BRACELET, price: $38. Slim open cuff with squared ends and a brushed satin finish. Material: 18k gold vermeil, brushed satin flat profile, open cuff. Sizing: Adjustable open cuff · fits most wrists. Fit: Balanced drape with smooth clasp articulation (Adjustable open cuff · fits most wrists). Fits wrists 14.5–17.5 cm comfortably.. Available sizes: One Size. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Sculpted Gold Edit.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "bracelet",
+        "au-br-023"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-02-c",
+        "sku": "AU-BR-023",
+        "category": "BRACELET",
+        "priceCents": 3800,
+        "inStock": true,
+        "lookId": "stack-02"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-02-d",
+      "title": "Sculptural Gold Dome Ring",
+      "section": "AURELIA STACK · RING",
+      "href": "/vitrine/jewelry/products/stack-02-d/",
+      "text": "Sculptural Gold Dome Ring (SKU: AU-RI-024) — RING, price: $49. Architectural high-crown dome ring finished in brushed satin 18k gold vermeil. Comfort-fit interior balances its bold gallery silhouette so it pairs cleanly with the matching open cuff and collar. Material: 18k gold vermeil, brushed satin sculptural dome. Sizing: Sizes 6–8 · Comfort-fit inner band. Fit: True to standard US ring sizing (Sizes 6–8 · Comfort-fit inner band). If between sizes or stacking wide bands, size up one half-size.. Available sizes: 6, 7, 8. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Sculpted Gold Edit.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "ring",
+        "au-ri-024"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-02-d",
+        "sku": "AU-RI-024",
+        "category": "RING",
+        "priceCents": 4900,
+        "inStock": true,
+        "lookId": "stack-02"
+      }
+    },
+    {
+      "id": "look-jewelry-stack-03",
+      "title": "The Baroque Pearl Romance",
+      "section": "AURELIA STACK · Complete Look",
+      "href": "/vitrine/jewelry/looks/stack-03/",
+      "text": "The Baroque Pearl Romance — Pearl Drops, Station Necklace, Pearl Ring & Pearl Bracelet. Occasion: DATE. Material story: PEARL. Full look bundle: $185.30 (pieces total $218, save $32.70). Includes 4 pieces: Baroque Pearl Drop Earrings, Pearl Station Necklace with Baroque Drop, Baroque Pearl Bezel Ring, Petite Pearl Tennis Bracelet.",
+      "entityType": "look",
+      "tags": [
+        "jewelry",
+        "look",
+        "DATE",
+        "EVENING",
+        "PEARL",
+        "GOLD"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "lookId": "stack-03",
+        "currency": "USD",
+        "bundlePriceCents": 18530
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-03-a",
+      "title": "Baroque Pearl Drop Earrings",
+      "section": "AURELIA STACK · EARRINGS",
+      "href": "/vitrine/jewelry/products/stack-03-a/",
+      "text": "Baroque Pearl Drop Earrings (SKU: AU-EA-031) — EARRINGS, price: $58. Individually matched organic freshwater baroque pearls suspended from articulated 18k gold vermeil lever hooks. Each pearl carries its own luminous nacre ripple so no two pairs are identical. Material: Freshwater baroque pearls on 18k gold vermeil lever hooks. Sizing: Approx. 30 mm drop · sold as a pair. Fit: Featherlight ergonomic balance designed for all-day wear (Approx. 30 mm drop · sold as a pair). Hypoallergenic nickel-free posts.. Available sizes: One Size. Care: Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Baroque Pearl Romance.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "earrings",
+        "au-ea-031"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-03-a",
+        "sku": "AU-EA-031",
+        "category": "EARRINGS",
+        "priceCents": 5800,
+        "inStock": true,
+        "lookId": "stack-03"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-03-b",
+      "title": "Pearl Station Necklace with Baroque Drop",
+      "section": "AURELIA STACK · NECKLACE",
+      "href": "/vitrine/jewelry/products/stack-03-b/",
+      "text": "Pearl Station Necklace with Baroque Drop (SKU: AU-NE-032) — NECKLACE, price: $66. Delicate station chain dotted with petite freshwater seed pearls and anchored by a single freeform baroque drop. Adds gentle movement across boat-neck silk and tailored evening lapels. Material: Freshwater pearls stationed on a fine 18k gold vermeil chain with a baroque drop. Sizing: 18 in + 2 in extender. Fit: Pre-proportioned for effortless stacking (18 in + 2 in extender). Includes a 2-inch extender chain for flexible neckline placement.. Available sizes: 18–20 in. Care: Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Baroque Pearl Romance.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "necklace",
+        "au-ne-032"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-03-b",
+        "sku": "AU-NE-032",
+        "category": "NECKLACE",
+        "priceCents": 6600,
+        "inStock": true,
+        "lookId": "stack-03"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-03-c",
+      "title": "Baroque Pearl Bezel Ring",
+      "section": "AURELIA STACK · RING",
+      "href": "/vitrine/jewelry/products/stack-03-c/",
+      "text": "Baroque Pearl Bezel Ring (SKU: AU-RI-033) — RING, price: $52. A single lustrous freshwater baroque pearl nestled in a hand-burnished 18k gold vermeil bezel. Low-profile gallery protects the pearl during daily wear while keeping the organic silhouette front and center. Material: Single freshwater baroque pearl in an 18k gold vermeil bezel. Sizing: US sizes 5–8 · each pearl is unique. Fit: True to standard US ring sizing (US sizes 5–8 · each pearl is unique). If between sizes or stacking wide bands, size up one half-size.. Available sizes: 5, 6, 7, 8. Care: Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Baroque Pearl Romance.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "ring",
+        "au-ri-033"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-03-c",
+        "sku": "AU-RI-033",
+        "category": "RING",
+        "priceCents": 5200,
+        "inStock": true,
+        "lookId": "stack-03"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-03-d",
+      "title": "Petite Pearl Tennis Bracelet",
+      "section": "AURELIA STACK · BRACELET",
+      "href": "/vitrine/jewelry/products/stack-03-d/",
+      "text": "Petite Pearl Tennis Bracelet (SKU: AU-BR-034) — BRACELET, price: $42. Continuous strand of petite freshwater pearls set along an articulated 18k gold vermeil tennis line with a concealed box clasp. Wraps smoothly around the wrist for understated romantic shine. Material: Small freshwater pearls set along an 18k gold vermeil line. Sizing: 6.5 in + 1 in extender. Fit: Balanced drape with smooth clasp articulation (6.5 in + 1 in extender). Fits wrists 14.5–17.5 cm comfortably.. Available sizes: 6.5–7.5 in. Care: Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Baroque Pearl Romance.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "bracelet",
+        "au-br-034"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-03-d",
+        "sku": "AU-BR-034",
+        "category": "BRACELET",
+        "priceCents": 4200,
+        "inStock": true,
+        "lookId": "stack-03"
+      }
+    },
+    {
+      "id": "look-jewelry-stack-04",
+      "title": "The Liquid Silver Stack",
+      "section": "AURELIA STACK · Complete Look",
+      "href": "/vitrine/jewelry/looks/stack-04/",
+      "text": "The Liquid Silver Stack — Molten Drops, Layered Chains, Triple Band & Wave Cuff. Occasion: EVENING. Material story: SILVER. Full look bundle: $164.90 (pieces total $194, save $29.10). Includes 4 pieces: Molten Silver Drop Earrings, Layered Silver Chain Necklace Duo, Triple Band Silver Ring, Sculptural Wave Silver Cuff.",
+      "entityType": "look",
+      "tags": [
+        "jewelry",
+        "look",
+        "EVENING",
+        "WORK",
+        "SILVER",
+        "SCULPTURAL"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "lookId": "stack-04",
+        "currency": "USD",
+        "bundlePriceCents": 16490
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-04-a",
+      "title": "Molten Silver Drop Earrings",
+      "section": "AURELIA STACK · EARRINGS",
+      "href": "/vitrine/jewelry/products/stack-04-a/",
+      "text": "Molten Silver Drop Earrings (SKU: AU-EA-041) — EARRINGS, price: $46. Liquid-form teardrop earrings cast in recycled 925 sterling silver and hand-polished to a cool mirror finish. Sculpted hollow interior gives dramatic gallery presence without pulling on the lobe. Material: Recycled 925 sterling silver, mirror-polished organic drop. Sizing: Approx. 32 mm drop · sold as a pair. Fit: Featherlight ergonomic balance designed for all-day wear (Approx. 32 mm drop · sold as a pair). Hypoallergenic nickel-free posts.. Available sizes: One Size. Care: Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Liquid Silver Stack.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "earrings",
+        "au-ea-041"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-04-a",
+        "sku": "AU-EA-041",
+        "category": "EARRINGS",
+        "priceCents": 4600,
+        "inStock": true,
+        "lookId": "stack-04"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-04-b",
+      "title": "Layered Silver Chain Necklace Duo",
+      "section": "AURELIA STACK · NECKLACE",
+      "href": "/vitrine/jewelry/products/stack-04-b/",
+      "text": "Layered Silver Chain Necklace Duo (SKU: AU-NE-042) — NECKLACE, price: $58. Pre-proportioned twin chain duo pairing a 16-inch fine sterling cable chain with an 18-inch elongated paperclip link. Engineered to nest cleanly without tangling for instant cool-toned layering. Material: Recycled 925 sterling silver fine cable chain and paperclip link chain. Sizing: 16 in fine chain + 18 in paperclip chain. Fit: Pre-proportioned for effortless stacking (16 in fine chain + 18 in paperclip chain). Includes a 2-inch extender chain for flexible neckline placement.. Available sizes: 16–18 in. Care: Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Liquid Silver Stack.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "necklace",
+        "au-ne-042"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-04-b",
+        "sku": "AU-NE-042",
+        "category": "NECKLACE",
+        "priceCents": 5800,
+        "inStock": true,
+        "lookId": "stack-04"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-04-c",
+      "title": "Triple Band Silver Ring",
+      "section": "AURELIA STACK · RING",
+      "href": "/vitrine/jewelry/products/stack-04-c/",
+      "text": "Triple Band Silver Ring (SKU: AU-RI-043) — RING, price: $36. Three slender interlocking bands in recycled 925 sterling silver that roll fluidly onto the finger. Delivers the visual rhythm of a curated ring stack in a single balanced piece. Material: Recycled 925 sterling silver, three slim intertwined bands. Sizing: US sizes 5–8. Fit: True to standard US ring sizing (US sizes 5–8). If between sizes or stacking wide bands, size up one half-size.. Available sizes: 5, 6, 7, 8. Care: Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Liquid Silver Stack.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "ring",
+        "au-ri-043"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-04-c",
+        "sku": "AU-RI-043",
+        "category": "RING",
+        "priceCents": 3600,
+        "inStock": true,
+        "lookId": "stack-04"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-04-d",
+      "title": "Sculptural Wave Silver Cuff",
+      "section": "AURELIA STACK · BRACELET",
+      "href": "/vitrine/jewelry/products/stack-04-d/",
+      "text": "Sculptural Wave Silver Cuff (SKU: AU-BR-044) — BRACELET, price: $54. Undulating open wave cuff forged in solid recycled 925 sterling silver with gently rounded edges. Slight anatomical flex lets you slip it on over bare skin or a crisp poplin cuff. Material: Recycled 925 sterling silver, undulating liquid-metal cuff. Sizing: Adjustable open cuff · fits most wrists. Fit: Balanced drape with smooth clasp articulation (Adjustable open cuff · fits most wrists). Fits wrists 14.5–17.5 cm comfortably.. Available sizes: One Size. Care: Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Liquid Silver Stack.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "bracelet",
+        "au-br-044"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-04-d",
+        "sku": "AU-BR-044",
+        "category": "BRACELET",
+        "priceCents": 5400,
+        "inStock": true,
+        "lookId": "stack-04"
+      }
+    },
+    {
+      "id": "look-jewelry-stack-05",
+      "title": "The Tennis Sparkle Gift Set",
+      "section": "AURELIA STACK · Complete Look",
+      "href": "/vitrine/jewelry/looks/stack-05/",
+      "text": "The Tennis Sparkle Gift Set — Huggies, Tennis Necklace, Solitaire Ring & Tennis Bracelet. Occasion: GIFT. Material story: GOLD. Full look bundle: $187 (pieces total $220, save $33). Includes 4 pieces: Petite Gold Huggie Hoop Earrings, Gold Tennis Necklace, Gold Solitaire Ring, Gold Tennis Bracelet.",
+      "entityType": "look",
+      "tags": [
+        "jewelry",
+        "look",
+        "GIFT",
+        "DATE",
+        "GOLD",
+        "SPARKLE"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "lookId": "stack-05",
+        "currency": "USD",
+        "bundlePriceCents": 18700
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-05-a",
+      "title": "Petite Gold Huggie Hoop Earrings",
+      "section": "AURELIA STACK · EARRINGS",
+      "href": "/vitrine/jewelry/products/stack-05-a/",
+      "text": "Petite Gold Huggie Hoop Earrings (SKU: AU-EA-051) — EARRINGS, price: $36. Close-hugging 12mm click-top huggie hoops in 18k gold vermeil. Designed as a zero-snag everyday staple that frames tennis drops cleanly in first or second piercings. Material: 18k gold vermeil, hinged huggie. Sizing: Approx. 12 mm · sold as a pair. Fit: Featherlight ergonomic balance designed for all-day wear (Approx. 12 mm · sold as a pair). Hypoallergenic nickel-free posts.. Available sizes: One Size. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Tennis Sparkle Gift Set.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "earrings",
+        "au-ea-051"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-05-a",
+        "sku": "AU-EA-051",
+        "category": "EARRINGS",
+        "priceCents": 3600,
+        "inStock": true,
+        "lookId": "stack-05"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-05-b",
+      "title": "Gold Tennis Necklace",
+      "section": "AURELIA STACK · NECKLACE",
+      "href": "/vitrine/jewelry/products/stack-05-b/",
+      "text": "Gold Tennis Necklace (SKU: AU-NE-052) — NECKLACE, price: $74. Continuous collar of 3mm round brilliant cubic zirconia set in low-profile 18k gold vermeil four-prong baskets. Articulated links lay flat against the skin for uninterrupted evening brilliance. Material: Round brilliant cubic zirconia in 18k gold vermeil prong settings. Sizing: 16 in + 2 in extender. Fit: Pre-proportioned for effortless stacking (16 in + 2 in extender). Includes a 2-inch extender chain for flexible neckline placement.. Available sizes: 16–18 in. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Tennis Sparkle Gift Set.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "necklace",
+        "au-ne-052"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-05-b",
+        "sku": "AU-NE-052",
+        "category": "NECKLACE",
+        "priceCents": 7400,
+        "inStock": true,
+        "lookId": "stack-05"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-05-c",
+      "title": "Gold Solitaire Ring",
+      "section": "AURELIA STACK · RING",
+      "href": "/vitrine/jewelry/products/stack-05-c/",
+      "text": "Gold Solitaire Ring (SKU: AU-RI-053) — RING, price: $48. Classic four-prong solitaire ring showcasing a high-dispersion round brilliant stone in warm 18k gold vermeil. Slim 1.8mm band stacks flush with plain gold bands or worn alone as a refined focal point. Material: Round brilliant cubic zirconia in a four-prong 18k gold vermeil setting. Sizing: US sizes 5–8. Fit: True to standard US ring sizing (US sizes 5–8). If between sizes or stacking wide bands, size up one half-size.. Available sizes: 5, 6, 7, 8. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Tennis Sparkle Gift Set.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "ring",
+        "au-ri-053"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-05-c",
+        "sku": "AU-RI-053",
+        "category": "RING",
+        "priceCents": 4800,
+        "inStock": true,
+        "lookId": "stack-05"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-05-d",
+      "title": "Gold Tennis Bracelet",
+      "section": "AURELIA STACK · BRACELET",
+      "href": "/vitrine/jewelry/products/stack-05-d/",
+      "text": "Gold Tennis Bracelet (SKU: AU-BR-054) — BRACELET, price: $62. Supple articulated tennis bracelet lined with precision-cut round brilliant cubic zirconia in 18k gold vermeil settings. Secured with a double-safety box clasp for worry-free celebration wear. Material: Round brilliant cubic zirconia in 18k gold vermeil settings. Sizing: 6.5 in + 1 in extender. Fit: Balanced drape with smooth clasp articulation (6.5 in + 1 in extender). Fits wrists 14.5–17.5 cm comfortably.. Available sizes: 6.5–7.5 in. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Tennis Sparkle Gift Set.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "bracelet",
+        "au-br-054"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-05-d",
+        "sku": "AU-BR-054",
+        "category": "BRACELET",
+        "priceCents": 6200,
+        "inStock": true,
+        "lookId": "stack-05"
+      }
+    },
+    {
+      "id": "look-jewelry-stack-06",
+      "title": "The Mixed Metal Chain Stack",
+      "section": "AURELIA STACK · Complete Look",
+      "href": "/vitrine/jewelry/looks/stack-06/",
+      "text": "The Mixed Metal Chain Stack — Two-Tone Double Hoops, Link Chain, Band Ring & Bracelet. Occasion: EVERYDAY. Material story: MIXED. Full look bundle: $171.70 (pieces total $202, save $30.30). Includes 4 pieces: Two-Tone Double Hoop Earrings, Mixed Metal Oval Link Chain Necklace, Two-Tone Wide Band Ring, Mixed Metal Oval Link Bracelet.",
+      "entityType": "look",
+      "tags": [
+        "jewelry",
+        "look",
+        "EVERYDAY",
+        "WORK",
+        "MIXED",
+        "GOLD",
+        "SILVER"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "lookId": "stack-06",
+        "currency": "USD",
+        "bundlePriceCents": 17170
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-06-a",
+      "title": "Two-Tone Double Hoop Earrings",
+      "section": "AURELIA STACK · EARRINGS",
+      "href": "/vitrine/jewelry/products/stack-06-a/",
+      "text": "Two-Tone Double Hoop Earrings (SKU: AU-EA-061) — EARRINGS, price: $52. Interlocking two-tone double hoops uniting a cool recycled 925 sterling silver outer ring with a warm 18k gold vermeil inner ring. Bridges silver and gold wardrobes in one decisive gesture. Material: Recycled 925 sterling silver outer hoop with an 18k gold vermeil inner hoop. Sizing: Approx. 26 mm · sold as a pair. Fit: Featherlight ergonomic balance designed for all-day wear (Approx. 26 mm · sold as a pair). Hypoallergenic nickel-free posts.. Available sizes: One Size. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Mixed Metal Chain Stack.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "earrings",
+        "au-ea-061"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-06-a",
+        "sku": "AU-EA-061",
+        "category": "EARRINGS",
+        "priceCents": 5200,
+        "inStock": true,
+        "lookId": "stack-06"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-06-b",
+      "title": "Mixed Metal Oval Link Chain Necklace",
+      "section": "AURELIA STACK · NECKLACE",
+      "href": "/vitrine/jewelry/products/stack-06-b/",
+      "text": "Mixed Metal Oval Link Chain Necklace (SKU: AU-NE-062) — NECKLACE, price: $64. Alternating elongated oval links in recycled 925 sterling silver and 18k gold vermeil with a sculptural front-fastening toggle. Balances cool architectural metal with warm golden highlights. Material: Alternating recycled sterling silver and 18k gold vermeil oval links. Sizing: 18 in + 2 in extender. Fit: Pre-proportioned for effortless stacking (18 in + 2 in extender). Includes a 2-inch extender chain for flexible neckline placement.. Available sizes: 18–20 in. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Mixed Metal Chain Stack.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "necklace",
+        "au-ne-062"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-06-b",
+        "sku": "AU-NE-062",
+        "category": "NECKLACE",
+        "priceCents": 6400,
+        "inStock": true,
+        "lookId": "stack-06"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-06-c",
+      "title": "Two-Tone Wide Band Ring",
+      "section": "AURELIA STACK · RING",
+      "href": "/vitrine/jewelry/products/stack-06-c/",
+      "text": "Two-Tone Wide Band Ring (SKU: AU-RI-063) — RING, price: $38. Twin-profile wide band ring fusing a polished sterling silver ribbon with a warm 18k gold vermeil ribbon. Comfort-curved interior makes this mixed-metal statement effortless for all-day wear. Material: Recycled 925 sterling silver band joined with an 18k gold vermeil band. Sizing: US sizes 5–8. Fit: True to standard US ring sizing (US sizes 5–8). If between sizes or stacking wide bands, size up one half-size.. Available sizes: 5, 6, 7, 8. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Mixed Metal Chain Stack.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "ring",
+        "au-ri-063"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-06-c",
+        "sku": "AU-RI-063",
+        "category": "RING",
+        "priceCents": 3800,
+        "inStock": true,
+        "lookId": "stack-06"
+      }
+    },
+    {
+      "id": "sku-jewelry-stack-06-d",
+      "title": "Mixed Metal Oval Link Bracelet",
+      "section": "AURELIA STACK · BRACELET",
+      "href": "/vitrine/jewelry/products/stack-06-d/",
+      "text": "Mixed Metal Oval Link Bracelet (SKU: AU-BR-064) — BRACELET, price: $48. Matching alternating sterling silver and 18k gold vermeil oval-link bracelet finished with a secure custom lobster clasp. Pairs seamlessly with watches and cuffs in either metal tone. Material: Alternating recycled sterling silver and 18k gold vermeil oval links. Sizing: 6.5 in + 1 in extender. Fit: Balanced drape with smooth clasp articulation (6.5 in + 1 in extender). Fits wrists 14.5–17.5 cm comfortably.. Available sizes: 6.5–7.5 in. Care: Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.. Shipping: Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.. Availability: In stock. Featured in look: The Mixed Metal Chain Stack.",
+      "entityType": "sku",
+      "tags": [
+        "jewelry",
+        "sku",
+        "bracelet",
+        "au-br-064"
+      ],
+      "metadata": {
+        "storeSlug": "jewelry",
+        "pieceId": "stack-06-d",
+        "sku": "AU-BR-064",
+        "category": "BRACELET",
+        "priceCents": 4800,
+        "inStock": true,
+        "lookId": "stack-06"
+      }
+    }
+  ]
+}

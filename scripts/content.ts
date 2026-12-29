@@ -101,14 +101,14 @@ const site = 'https://lizliz.xyz';
 const escapeXml = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
 const isoToUtc = (iso: string) => new Date(`${iso}T00:00:00.000Z`).toUTCString();
 const podcasts = (await readdir(path.join(root, 'content/podcast'))).filter(file => file.endsWith('.md')).map(file => ({ slug: file.replace(/\.md$/, ''), publishedDate: dateValue.optional().parse(matter(readFileSync(path.join(root, 'content/podcast', file), 'utf8')).data.published_date) }));
-await writeFile(path.join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\nSitemap: ${site}/runway/sitemap.xml\n`);
+await writeFile(path.join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\nSitemap: ${site}/vitrine/sitemap.xml\n`);
 const sitemapUrls: { url: string; lastModified?: string; changeFrequency: string; priority: string }[] = [
   { url: '/', changeFrequency: 'weekly', priority: '1' },
   { url: '/articles/', changeFrequency: 'weekly', priority: '0.8' },
   { url: '/adventurex-2026/', changeFrequency: 'yearly', priority: '0.4' },
   { url: '/pausey/', changeFrequency: 'monthly', priority: '0.5' },
   { url: '/leafrest/', changeFrequency: 'monthly', priority: '0.6' },
-  { url: '/runway/', changeFrequency: 'monthly', priority: '0.6' },
+  { url: '/vitrine/', changeFrequency: 'monthly', priority: '0.6' },
   ...catalog.articles.map(article => ({ url: `/articles/${article.slug}/`, lastModified: article.updatedDate, changeFrequency: 'monthly', priority: '0.7' })),
   ...podcasts.map(podcast => ({ url: `/podcast/${podcast.slug}/`, lastModified: podcast.publishedDate, changeFrequency: 'monthly', priority: '0.7' })),
 ];

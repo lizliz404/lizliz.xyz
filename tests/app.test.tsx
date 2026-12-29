@@ -41,7 +41,7 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(firstDate?.getAttribute('datetime')).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(root.querySelectorAll('.projects-marquee-tile[href="/pausey/"]')).toHaveLength(1);
     expect(root.querySelectorAll('.projects-marquee-tile[href="/leafrest/"]')).toHaveLength(1);
-    expect(root.querySelectorAll('.projects-marquee-tile[href="/runway/"]')).toHaveLength(1);
+    expect(root.querySelectorAll('.projects-marquee-tile[href="/vitrine/"]')).toHaveLength(1);
     expect(root.querySelector('#activity svg')).not.toBeNull();
     expect(root.querySelector('#activity [data-snake-play]')).not.toBeNull();
     expect(root.querySelector('footer canvas')).not.toBeNull();

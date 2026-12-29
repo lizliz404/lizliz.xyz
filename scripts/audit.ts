@@ -14,7 +14,7 @@ const PUBLIC_DIR_ALLOWLIST = new Set([
   'audio',
   'downloads',
   // TODO: remove after RUNWAY-DECOUPLING.md Plan A cutover
-  'runway',
+  'vitrine',
 ]);
 const PUBLIC_DIR_MAX_BYTES = 2 * 1024 * 1024;
 const LEGACY_PUBLIC_DIR_CAPS: Record<string, number> = {

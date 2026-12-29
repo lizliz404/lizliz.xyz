@@ -1,0 +1,113 @@
+# Vitrine — Motion-First Boutique Showcase
+
+> Two standalone motion-first DTC boutique storefronts with transparent-background showcase videos, curated bundle pricing, 48 individual SKU detail pages, and AI + human backup concierge.
+
+- Flagship Live Stage: https://lizliz.xyz/vitrine/
+- Machine-Readable Catalog JSON: https://lizliz.xyz/vitrine/catalog.json
+- XML Sitemap: https://lizliz.xyz/vitrine/sitemap.xml
+
+## MAISON VERA
+- Storefront: https://lizliz.xyz/vitrine/apparel/
+- Tagline: Fluid Silhouettes · Effortless Drape
+- Concierge: Maison Vera Concierge (Human backup: Atelier Client Services · concierge@maisonvera.example · Mon–Sat · 09:00–19:00 CET)
+
+### LOOK 01 — The Amalfi Linen Set ($730.40, Save 12%)
+- Look Page: https://lizliz.xyz/vitrine/apparel/looks/look-01/
+- Subtitle: Warm Sand Belgian Linen Overshirt & Fluid Wide Trousers
+  - [Relaxed Belgian Linen Overshirt](https://lizliz.xyz/vitrine/apparel/products/look-01-a/) — $240.00 · 100% Belgian Flax Linen
+  - [Fluid Wide-Leg Linen Trousers](https://lizliz.xyz/vitrine/apparel/products/look-01-b/) — $260.00 · 100% Belgian Flax Linen
+  - [Hand-Woven Natural Raffia Tote](https://lizliz.xyz/vitrine/apparel/products/look-01-c/) — $185.00 · Hand-Braided Madagascar Raffia
+  - [Aurelia Layered 18k Gold Chain Necklace](https://lizliz.xyz/vitrine/apparel/products/look-01-d/) — $145.00 · 18k Gold Vermeil on Recycled Sterling Silver
+
+### LOOK 02 — The Gallery Silk Edit ($803.44, Save 12%)
+- Look Page: https://lizliz.xyz/vitrine/apparel/looks/look-02/
+- Subtitle: Champagne Silk Satin Draped Blouse & Charcoal Tailored Trousers
+  - [Champagne Silk Satin Draped Blouse](https://lizliz.xyz/vitrine/apparel/products/look-02-a/) — $310.00 · 100% 22-Momme Mulberry Silk
+  - [Charcoal Tailored Fluid Wide Trousers](https://lizliz.xyz/vitrine/apparel/products/look-02-b/) — $340.00 · Italian Tropical Wool Blend
+  - [Minimalist Calfskin Leather Belt](https://lizliz.xyz/vitrine/apparel/products/look-02-c/) — $135.00 · Full-Grain Italian Calfskin & Brushed Brass
+  - [Aurelia Sculptural Gold Dome Hoops](https://lizliz.xyz/vitrine/apparel/products/look-02-d/) — $128.00 · 18k Gold Vermeil (Hollow-Core Featherweight)
+
+### LOOK 03 — The Evening Bias Slip ($1,047.20, Save 12%)
+- Look Page: https://lizliz.xyz/vitrine/apparel/looks/look-03/
+- Subtitle: Espresso Bias-Cut Silk Midi Dress & Sheer Cashmere Shawl
+  - [Espresso Bias-Cut Silk Midi Dress](https://lizliz.xyz/vitrine/apparel/products/look-03-a/) — $420.00 · 100% 30-Momme Heavy Mulberry Silk
+  - [Sheer Mongolian Cashmere Shawl Wrap](https://lizliz.xyz/vitrine/apparel/products/look-03-b/) — $290.00 · 100% Grade-A Gauze Cashmere
+  - [Espresso Strappy Low-Heeled Mules](https://lizliz.xyz/vitrine/apparel/products/look-03-c/) — $315.00 · Supple Lambskin Leather
+  - [Aurelia Baroque Pearl Drop Earrings](https://lizliz.xyz/vitrine/apparel/products/look-03-d/) — $165.00 · Freshwater Baroque Pearls & 18k Gold
+
+### LOOK 04 — The Sunday Cashmere Set ($865.04, Save 12%)
+- Look Page: https://lizliz.xyz/vitrine/apparel/looks/look-04/
+- Subtitle: Oatmeal Ribbed Cashmere-Blend Cardigan & Wide Lounge Knit
+  - [Oatmeal Ribbed Cashmere-Blend Cardigan](https://lizliz.xyz/vitrine/apparel/products/look-04-a/) — $380.00 · 70% Organic Merino, 30% Mongolian Cashmere
+  - [Ribbed Knit Wide-Leg Lounge Pants](https://lizliz.xyz/vitrine/apparel/products/look-04-b/) — $320.00 · 70% Organic Merino, 30% Mongolian Cashmere
+  - [Fine-Ribbed Cashmere-Blend Tank](https://lizliz.xyz/vitrine/apparel/products/look-04-c/) — $165.00 · 70% Organic Merino, 30% Mongolian Cashmere
+  - [Aurelia Delicate Gold Pendant Chain](https://lizliz.xyz/vitrine/apparel/products/look-04-d/) — $118.00 · 18k Gold Vermeil on Recycled Sterling Silver
+
+### LOOK 05 — The Terracotta Resort Edit ($651.20, Save 12%)
+- Look Page: https://lizliz.xyz/vitrine/apparel/looks/look-05/
+- Subtitle: Terracotta Linen Wrap Midi Skirt & Crisp Cropped Linen Tunic
+  - [Terracotta Rust Linen Wrap Midi Skirt](https://lizliz.xyz/vitrine/apparel/products/look-05-a/) — $245.00 · 100% Washed Belgian Linen
+  - [Crisp Cropped Boxy Linen Tunic](https://lizliz.xyz/vitrine/apparel/products/look-05-b/) — $195.00 · 100% Crisp Belgian Linen
+  - [Wide-Brim Hand-Braided Raffia Sun Hat](https://lizliz.xyz/vitrine/apparel/products/look-05-c/) — $125.00 · 100% Natural Raffia Palm
+  - [Aurelia Stacked Sculptural Gold Bangles (Set of 3)](https://lizliz.xyz/vitrine/apparel/products/look-05-d/) — $175.00 · 18k Gold Vermeil on Recycled Brass
+
+### LOOK 06 — The Studio Pleat Layer ($777.04, Save 12%)
+- Look Page: https://lizliz.xyz/vitrine/apparel/looks/look-06/
+- Subtitle: Slate Blue Merino Knit Vest, Oversized Poplin & Pleated Midi
+  - [Slate Blue Fine-Merino Sleeveless Knit Vest](https://lizliz.xyz/vitrine/apparel/products/look-06-a/) — $235.00 · 100% Extra-Fine Australian Merino Wool
+  - [Crisp Oversized White Cotton Poplin Shirt](https://lizliz.xyz/vitrine/apparel/products/look-06-b/) — $215.00 · 100% Organic Long-Staple Cotton Poplin
+  - [Charcoal Fluid Knife-Pleated Midi Skirt](https://lizliz.xyz/vitrine/apparel/products/look-06-c/) — $295.00 · Japanese Fluid Crepe Twill
+  - [Aurelia Minimalist Sterling Silver Ring Stack](https://lizliz.xyz/vitrine/apparel/products/look-06-d/) — $138.00 · Recycled 925 Sterling Silver (Rhodium Plated)
+
+## AURELIA STACK
+- Storefront: https://lizliz.xyz/vitrine/jewelry/
+- Tagline: Sculptural Everyday Jewelry · Curated to Layer
+- Concierge: Aurelia Stack Stylist (Human backup: Jewelry Specialist Desk · stylists@aureliastack.example · Mon–Sat · 10:00–18:00 EST)
+
+### STACK 01 — The Heirloom Gold Layer ($175.10, Save 15%)
+- Look Page: https://lizliz.xyz/vitrine/jewelry/looks/stack-01/
+- Subtitle: Twisted Hoops, Herringbone Chain & Coin Pendant
+  - [Twisted Gold Hoop Earrings](https://lizliz.xyz/vitrine/jewelry/products/stack-01-a/) — $48.00 · 18k gold vermeil over recycled 925 sterling silver
+  - [Flat Herringbone Chain Necklace](https://lizliz.xyz/vitrine/jewelry/products/stack-01-b/) — $62.00 · 18k gold vermeil, liquid-flat herringbone weave
+  - [Antique Coin Medallion Pendant](https://lizliz.xyz/vitrine/jewelry/products/stack-01-c/) — $54.00 · 18k gold vermeil coin with beaded rim on a fine cable chain
+  - [Oval Signet Ring](https://lizliz.xyz/vitrine/jewelry/products/stack-01-d/) — $42.00 · 18k gold vermeil, smooth oval face
+
+### STACK 02 — The Sculpted Gold Edit ($175.95, Save 15%)
+- Look Page: https://lizliz.xyz/vitrine/jewelry/looks/stack-02/
+- Subtitle: Dome Hoops, Open Collar, Dome Ring & Flat Cuff
+  - [Open Flat Collar Necklace](https://lizliz.xyz/vitrine/jewelry/products/stack-02-a/) — $52.00 · 18k gold vermeil, brushed satin flat band, open front
+  - [Sculptural Gold Dome Hoop Earrings](https://lizliz.xyz/vitrine/jewelry/products/stack-02-b/) — $68.00 · 18k gold vermeil, hollow lightweight dome
+  - [Flat Satin Gold Cuff Bracelet](https://lizliz.xyz/vitrine/jewelry/products/stack-02-c/) — $38.00 · 18k gold vermeil, brushed satin flat profile, open cuff
+  - [Sculptural Gold Dome Ring](https://lizliz.xyz/vitrine/jewelry/products/stack-02-d/) — $49.00 · 18k gold vermeil, brushed satin sculptural dome
+
+### STACK 03 — The Baroque Pearl Romance ($185.30, Save 15%)
+- Look Page: https://lizliz.xyz/vitrine/jewelry/looks/stack-03/
+- Subtitle: Pearl Drops, Station Necklace, Pearl Ring & Pearl Bracelet
+  - [Baroque Pearl Drop Earrings](https://lizliz.xyz/vitrine/jewelry/products/stack-03-a/) — $58.00 · Freshwater baroque pearls on 18k gold vermeil lever hooks
+  - [Pearl Station Necklace with Baroque Drop](https://lizliz.xyz/vitrine/jewelry/products/stack-03-b/) — $66.00 · Freshwater pearls stationed on a fine 18k gold vermeil chain with a baroque drop
+  - [Baroque Pearl Bezel Ring](https://lizliz.xyz/vitrine/jewelry/products/stack-03-c/) — $52.00 · Single freshwater baroque pearl in an 18k gold vermeil bezel
+  - [Petite Pearl Tennis Bracelet](https://lizliz.xyz/vitrine/jewelry/products/stack-03-d/) — $42.00 · Small freshwater pearls set along an 18k gold vermeil line
+
+### STACK 04 — The Liquid Silver Stack ($164.90, Save 15%)
+- Look Page: https://lizliz.xyz/vitrine/jewelry/looks/stack-04/
+- Subtitle: Molten Drops, Layered Chains, Triple Band & Wave Cuff
+  - [Molten Silver Drop Earrings](https://lizliz.xyz/vitrine/jewelry/products/stack-04-a/) — $46.00 · Recycled 925 sterling silver, mirror-polished organic drop
+  - [Layered Silver Chain Necklace Duo](https://lizliz.xyz/vitrine/jewelry/products/stack-04-b/) — $58.00 · Recycled 925 sterling silver fine cable chain and paperclip link chain
+  - [Triple Band Silver Ring](https://lizliz.xyz/vitrine/jewelry/products/stack-04-c/) — $36.00 · Recycled 925 sterling silver, three slim intertwined bands
+  - [Sculptural Wave Silver Cuff](https://lizliz.xyz/vitrine/jewelry/products/stack-04-d/) — $54.00 · Recycled 925 sterling silver, undulating liquid-metal cuff
+
+### STACK 05 — The Tennis Sparkle Gift Set ($187.00, Save 15%)
+- Look Page: https://lizliz.xyz/vitrine/jewelry/looks/stack-05/
+- Subtitle: Huggies, Tennis Necklace, Solitaire Ring & Tennis Bracelet
+  - [Petite Gold Huggie Hoop Earrings](https://lizliz.xyz/vitrine/jewelry/products/stack-05-a/) — $36.00 · 18k gold vermeil, hinged huggie
+  - [Gold Tennis Necklace](https://lizliz.xyz/vitrine/jewelry/products/stack-05-b/) — $74.00 · Round brilliant cubic zirconia in 18k gold vermeil prong settings
+  - [Gold Solitaire Ring](https://lizliz.xyz/vitrine/jewelry/products/stack-05-c/) — $48.00 · Round brilliant cubic zirconia in a four-prong 18k gold vermeil setting
+  - [Gold Tennis Bracelet](https://lizliz.xyz/vitrine/jewelry/products/stack-05-d/) — $62.00 · Round brilliant cubic zirconia in 18k gold vermeil settings
+
+### STACK 06 — The Mixed Metal Chain Stack ($171.70, Save 15%)
+- Look Page: https://lizliz.xyz/vitrine/jewelry/looks/stack-06/
+- Subtitle: Two-Tone Double Hoops, Link Chain, Band Ring & Bracelet
+  - [Two-Tone Double Hoop Earrings](https://lizliz.xyz/vitrine/jewelry/products/stack-06-a/) — $52.00 · Recycled 925 sterling silver outer hoop with an 18k gold vermeil inner hoop
+  - [Mixed Metal Oval Link Chain Necklace](https://lizliz.xyz/vitrine/jewelry/products/stack-06-b/) — $64.00 · Alternating recycled sterling silver and 18k gold vermeil oval links
+  - [Two-Tone Wide Band Ring](https://lizliz.xyz/vitrine/jewelry/products/stack-06-c/) — $38.00 · Recycled 925 sterling silver band joined with an 18k gold vermeil band
+  - [Mixed Metal Oval Link Bracelet](https://lizliz.xyz/vitrine/jewelry/products/stack-06-d/) — $48.00 · Alternating recycled sterling silver and 18k gold vermeil oval links
