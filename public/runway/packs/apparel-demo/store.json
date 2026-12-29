@@ -26,19 +26,19 @@
     "priceCents": 1200
   },
   "theme": {
-    "canvasBg": "#F4F2EC",
-    "ink": "#1F2B24",
-    "mutedInk": "#5A655E",
-    "accent": "#C85A32",
-    "accentInk": "#FFFDF9",
-    "surface": "#FAF8F3",
-    "border": "#E3DFD4",
-    "displayFont": "\"Bricolage Grotesque\", sans-serif",
-    "bodyFont": "\"Plus Jakarta Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
-    "monoFont": "\"IBM Plex Mono\", ui-monospace, monospace",
-    "radiusCta": "6px",
-    "radiusPill": "6px",
-    "radiusSurface": "8px",
+    "canvasBg": "#F7F7F5",
+    "ink": "#111110",
+    "mutedInk": "#6B6B68",
+    "accent": "#111110",
+    "accentInk": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "border": "#E5E5E1",
+    "displayFont": "\"Instrument Serif\", Georgia, serif",
+    "bodyFont": "\"Inter\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "monoFont": "\"Inter\", -apple-system, BlinkMacSystemFont, sans-serif",
+    "radiusCta": "4px",
+    "radiusPill": "4px",
+    "radiusSurface": "6px",
     "layoutVariant": "editorial-rail"
   },
   "filterGroups": [
@@ -64,7 +64,7 @@
       "id": "material"
     }
   ],
-  "aiDisclosure": "Runway motion previews are AI-assisted to illustrate silhouette and drape in motion. Fabric color, weave density, and garment proportions are calibrated directly against physical studio samples.",
+  "aiDisclosure": "Motion previews are AI-assisted to illustrate silhouette and drape in motion. Fabric color, weave density, and garment proportions are calibrated directly against physical studio samples.",
   "demoMode": true,
   "support": {
     "enabled": true,

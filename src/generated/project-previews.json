@@ -66,8 +66,8 @@
   {
     "kind": "site",
     "url": "https://lizliz.xyz/runway/",
-    "title": "Runway Commerce — Motion-first storefront template",
-    "description": "Stacked-alpha WebGL runway storefront SDK with two live demo boutiques (MAISON VERA apparel & AURELIA STACK jewelry), zero-JS look SEO pages, and /llms.txt.",
+    "title": "Vitrine — Living motion storefront showcase",
+    "description": "Zero-background transparent motion storefront engine with two live boutiques: MAISON VERA (alabaster gallery) and AURELIA STACK (obsidian vitrine).",
     "iconUrl": "/assets/icons/runway.svg",
     "ogImage": "/runway/packs/apparel-demo/og-share.jpg"
   }

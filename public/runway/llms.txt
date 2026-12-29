@@ -1,8 +1,8 @@
-# Runway Commerce — Motion-First Boutique Demos
+# Vitrine — Motion-First Boutique Showcase
 
-> Two standalone motion-first DTC boutique storefronts with transparent-background runway videos, curated bundle pricing, 48 individual SKU detail pages, and AI + human backup concierge.
+> Two standalone motion-first DTC boutique storefronts with transparent-background showcase videos, curated bundle pricing, 48 individual SKU detail pages, and AI + human backup concierge.
 
-- Dual-Store Hub: https://lizliz.xyz/runway/
+- Flagship Live Stage: https://lizliz.xyz/runway/
 - Machine-Readable Catalog JSON: https://lizliz.xyz/runway/catalog.json
 - XML Sitemap: https://lizliz.xyz/runway/sitemap.xml
 
