@@ -41,7 +41,7 @@
 ### 1.2 目标形态与现状边界
 
 - **目标：** `/runway/` 由独立仓库 `~/dev/runway-commerce-ops` 构建部署，经 Cloudflare Worker Route 挂到 `lizliz.xyz/runway/*`；个人站只保留项目卡、入口说明、canonical 指向与 `robots.txt` 的 sitemap 引用。
-- **现状（2026-12-29）：** `/runway/` 仍是 `public/runway/` 静态快照，`public/runway/index.html` 的 canonical 是 `https://lizliz.xyz/runway`（无尾斜杠，与路由 `/runway/` 不一致）。本地比较静态快照 vs 独立 Worker 路由是 TODO P1「发布边界」，迁移验收与商店体验由 `~/dev/runway-commerce-ops/TODO.md` 跟进。**本手册不授权直接删除或改写 `public/runway/`。**
+- **现状（2026-12-29）：** `/runway/` 仍是 `public/runway/` 静态快照（16MB，commit `c02a9db`）；本地及线上实测 `public/runway/index.html` 与 `apparel/`、`products/look-01-a/` 的 canonical 均为带尾斜杠的 `https://lizliz.xyz/runway/...`。本地比较静态快照 vs 独立 Worker 路由是 TODO P1「发布边界」，迁移验收与商店体验由 `~/dev/runway-commerce-ops/TODO.md` 跟进。**本手册不授权直接删除或改写 `public/runway/`。**
 - **子域：** `<app>.lizliz.xyz`（如 `pep-words.lizliz.xyz`、`cutting-die.lizliz.xyz`、`shelfplan.lizliz.xyz`、`bitcoin-whitepaper.lizliz.xyz`）属于 lizliz.xyz 域，合法且仍共享域权威；但每个子域要自带 canonical、OG、robots/sitemap。独立品牌域（`brainrush.run`）不共享权威，只在个人站做外链 / 作品关联。
 
 ---
@@ -50,8 +50,8 @@
 
 | 级 | 形态 | 什么时候选 | 站内成本 | 例 |
 |---|---|---|---|---|
-| **T1** | 仅外链（GitHub link only） | 代码/工具/实验；没有可访问 demo，或没有搜索需求、只对开发者有意义 | ≈0：只在文章或项目河外链，不建站内页 | `pig-highway`、`site-concierge`、`wholesale-ops`（均为私有或未上线，开源后才可 T1 外链） |
-| **T2** | 轻量站内 landing（单页） | 有一个真实可理解的动作：安装命令、截图预览、内测申请、试用入口 | 一页 HTML + 一条项目卡 + llms/OG 同步 | `/pausey/`、`/leafrest/`、`/skills/`、`/templates/` |
+| **T1** | 仅外链（GitHub link only） | 代码/工具/实验；没有可访问 demo，或没有搜索需求、只对开发者有意义 | ≈0：只在文章、顶栏外链或项目河外链，不建站内页 | `agent-skills`、`design-templates`（现 Solid 站已无 `/skills/`、`/templates/` 路由，直接链 GitHub）；`pig-highway`（无描述，补描述前不推） |
+| **T2** | 轻量站内 landing（单页） | 有一个真实可理解的动作：安装命令、截图预览、内测申请、试用入口 | 一页 HTML + 一条项目卡 + llms/OG 同步 | `/pausey/`、`/leafrest/` |
 | **T3** | 独立子路径 / 子域应用 | 多页路由、目录、购物车、账号或明显独立于个人站的应用行为 | 独立仓库 + 独立构建；入口卡 + Worker Route 或子域；**不接受静态快照** | `/runway/`（目标形态）、`pep-words.lizliz.xyz` |
 | **T4** | 独立品牌域 | 独立品牌、多产品合集、独立商业模式或独立获客 | 个人站退回外链与 Person/作品关联 | `brainrush.run` |
 
@@ -64,7 +64,7 @@
 
 ### 2.1 活跃仓库分类表（2026-12-29 快照）
 
-来源：`gh repo list lizliz404 --limit 30 --json name,visibility,description,homepageUrl,pushedAt,isArchived`（最近 30 个活跃仓库；全量 100 个仓库中 22 public / 78 private）。`🔒` = PRIVATE：**公开 CTA 不得指向该仓库，除非页面明示需要授权**。
+来源：`gh repo list lizliz404 --limit 30 --json name,visibility,description,homepageUrl,pushedAt,isArchived`（最近 30 个活跃仓库；全量 102 个仓库中 23 public / 79 private，其中 5 archived）。`🔒` = PRIVATE：**公开 CTA 不得指向该仓库，除非页面明示需要授权**。
 
 | 仓库 | 可见性 | 用途（repo desc） | 判级 | 对外入口 | 结论 / 理由 |
 |---|---|---|---|---|---|
@@ -85,10 +85,10 @@
 | `sizzle` | 🔒 PRIVATE | 3D 感官 web toy | T0 | 不公开 | 私有；有公开 demo 后再评 T2/T3。 |
 | `afterbell` | 🔒 PRIVATE | 校园冒险微信小游戏/网页 | 归入 BrainRush | https://brainrush.run/ | 私有设计/源仓；公开游玩入口在 BrainRush。 |
 | `omarchy-pausey` | PUBLIC | Omarchy 休息提醒插件 | **T2** | `/pausey/` + GitHub | 公开源码 + 安装命令 + Beta/未上架状态；卡片、hero、llms 三处一致，是范本。 |
-| `agent-skills` | PUBLIC | Agent skills 包 | **T2（Skills 门）** | `/skills/` + GitHub | 分发仓；按 IA 属 Skills 对象，不进首页项目河。 |
+| `agent-skills` | PUBLIC | Agent skills 包 | **T1（顶栏外链）** | https://github.com/lizliz404/agent-skills | 现 Solid 站已移除 `/skills/`，直接外链 GitHub（`homepageUrl` 仍指向旧 `/skills`，可择机更新）；按 IA 属 Skills 对象，不进首页项目河。 |
 | `renovation-ops` | 🔒 PRIVATE | 装修运营 | 内部 | 不公开 | 运营仓。 |
 | `wholesale-ops` | 🔒 PRIVATE | B2B 批发供应链 SDK/模板 | T1/T2（未来） | 不公开 | 私有；开源后先 T1，有可试动作再 T2。 |
-| `design-templates` | PUBLIC | 设计模板包 | **T2（Skills 近亲）** | `/templates/` + GitHub | 分发仓；不进项目河，不另建薄页。 |
+| `design-templates` | PUBLIC | 设计模板包 | **T1（GitHub 外链）** | https://github.com/lizliz404/design-templates | 现 Solid 站已移除 `/templates/`，直接外链 GitHub（`homepageUrl` 仍指向旧 `/templates`，可择机更新）；不进项目河，不另建薄页。 |
 | `pocket-shell` | 🔒 PRIVATE | 无描述 | T0 | 不公开 | 信息不足，不收录。 |
 | `rewire-city` | 🔒 PRIVATE | 系统性解谜游戏 | 归入 BrainRush | https://brainrush.run/ | 私有源仓；公开入口在 BrainRush。 |
 | `paperbag-party` | 🔒 PRIVATE | 球来疯内核 + sprite 美术 | T0 | 不公开 | 设计优先，未上线。 |
@@ -141,9 +141,9 @@ done
 
 | 缺口 | 证据 | 处理口径 |
 |---|---|---|
-| 当前 Solid 站没有 JSON-LD 输出 | `grep -rn 'application/ld+json' src/ scripts/` 0 命中；2026-11-02 审计落的原生 JSON-LD 属于已冻结的 Next.js 栈 | 重建时按 §3.1 只发可见事实，禁止照搬 demo 商品 schema |
+| 当前 Solid 站没有 JSON-LD 输出 | `grep -rn 'application/ld+json' src/ scripts/` 0 命中；2026-11-02 审计落的原生 JSON-LD 属于已冻结的 Next.js 栈（`public/runway/` 独立快照自带无 `Offer`/`AggregateRating` 的 `CollectionPage` + `Product` demo schema，已标注 `demoCatalog: true`） | 重建时按 §3.1 只发可见事实，禁止照搬虚假商业 schema |
 | `/` 与 `/articles/` 无 canonical | `curl -sS https://lizliz.xyz/` 只有 title/description；`scripts/prerender.ts` 只给 `/pausey/`、`/leafrest/` 注入 canonical/OG | 把 canonical/OG 注入扩展到全部预渲染路由（TODO 跟进） |
-| `/runway/` canonical 无尾斜杠 | `public/runway/index.html`：`href="https://lizliz.xyz/runway"` | 迁 Worker Route 时统一为 `/runway/`（不直接改静态快照） |
+| `/runway/` canonical 现状已带尾斜杠 | 本地 `public/runway/index.html` 与线上 `curl https://lizliz.xyz/runway/` 均为 `href="https://lizliz.xyz/runway/"` | 迁 Worker Route 时保持尾斜杠一致（不直接改静态快照） |
 | `www.lizliz.xyz` 返回 200 | 实测 HTTP 200，无 301 | Cloudflare 运营项，需 Liz 拍板 |
 | `/share/*` 是 `noindex, nofollow` | 实测响应头 `x-robots-tag: noindex, nofollow` | 改为 `noindex, follow`（或确认哪些是真正私密） |
 

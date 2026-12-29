@@ -15,7 +15,7 @@
 - [ ] **P1 产品介绍页**。核对 Leafrest 内测权限与 Pausey 安装路径。验证匿名访问首屏是否能理解产品、看到实际效果、完成一个有效操作。状态变化同步项目卡、正文、分享摘要和 llms.txt。
 - [x] **P1 项目取舍与 SEO（判级框架）**。已用 gh repo list lizliz404 查最近 30 个活跃仓库，按用户用途、公开状态与搜索需求分级，固化为 playbook §2 的 4 级矩阵 + 分类表 + 私有仓库 CTA 红线；不批量创建薄内容页。
 - [ ] **P1 28 天复盘（数据补齐）**。按 playbook §5 记 2026-12-29 基线，对比两个 28 天窗口的非品牌点击、安装或试用和维护小时；缺数据单独列出。首轮窗口 2026-12-29 → 2027-01-26。
-- [ ] **P1 SEO 技术补齐**。按 playbook §3.4：全预渲染路由补 canonical/OG、原生 JSON-LD（只发可见事实）、`/runway/` canonical 尾斜杠、`/share/*` 改 `noindex, follow`、BrainRush 卡片与 client catalog 二选一。`www → apex` 与 AI 爬虫策略属 Cloudflare 控制台，需 Liz 拍板。
+- [ ] **P1 SEO 技术补齐**。按 playbook §3.4：全预渲染路由补 canonical/OG、原生 JSON-LD（只发可见事实）、`/share/*` 改 `noindex, follow`、BrainRush 卡片与 client catalog 二选一；`agent-skills`/`design-templates` 的 GitHub `homepageUrl` 仍指向旧 `/skills`、`/templates` 可择机更新。`www → apex` 与 AI 爬虫策略属 Cloudflare 控制台，需 Liz 拍板。
 - [ ] **P1 发布边界**。保留 /runway/ 地址，在本地比较当前静态快照与独立 Worker 路由。核对深链、资源路径、缓存、404、canonical、站点地图和回滚成本。个人站负责入口与路由，商店体验与独立构建由 ~/dev/runway-commerce-ops/TODO.md 跟进。
 
 ## 可直接派工的 Prompt
