@@ -1,11 +1,13 @@
 {
   "schemaVersion": "2.0.0",
+  "demoCatalog": true,
   "hubUrl": "https://lizliz.xyz/runway/",
-  "generatedAt": "2026-12-28T23:59:12.369Z",
+  "generatedAt": "2026-12-29T08:52:25.948Z",
   "stores": [
     {
       "id": "apparel-demo",
       "slug": "apparel",
+      "demoMode": true,
       "brandName": "MAISON VERA",
       "tagline": "Fluid Silhouettes · Effortless Drape",
       "url": "https://lizliz.xyz/runway/apparel/",
@@ -114,6 +116,7 @@
               "care": "Machine wash cold on gentle cycle with mild detergent. Line dry in shade and steam while slightly damp for relaxed architectural drape.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.7,
                 "count": 18
@@ -141,6 +144,7 @@
               "care": "Machine wash cold on gentle cycle with mild detergent. Line dry in shade and steam while slightly damp for relaxed architectural drape.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 29
@@ -168,6 +172,7 @@
               "care": "Wipe clean with a soft dry cloth after wear. Condition leather lightly once a season and store in the breathable cotton dust bag away from direct heat.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 40
@@ -193,6 +198,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.7,
                 "count": 51
@@ -248,6 +254,7 @@
               "care": "Dry clean recommended, or hand wash cold with pH-neutral silk detergent. Steam lightly on reverse while damp; never wring.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 25
@@ -275,6 +282,7 @@
               "care": "Hand wash cold with gentle wool wash and reshape flat on a towel to dry. Fold rather than hang to preserve knit structure.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 36
@@ -302,6 +310,7 @@
               "care": "Cold gentle wash or professional dry clean. Steam on low heat to maintain crisp tailoring lines.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.7,
                 "count": 47
@@ -328,6 +337,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 24
@@ -383,6 +393,7 @@
               "care": "Dry clean recommended, or hand wash cold with pH-neutral silk detergent. Steam lightly on reverse while damp; never wring.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 32
@@ -410,6 +421,7 @@
               "care": "Hand wash cold with gentle wool wash and reshape flat on a towel to dry. Fold rather than hang to preserve knit structure.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.7,
                 "count": 43
@@ -435,6 +447,7 @@
               "care": "Wipe clean with a soft dry cloth after wear. Condition leather lightly once a season and store in the breathable cotton dust bag away from direct heat.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 20
@@ -464,6 +477,7 @@
               "care": "Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 31
@@ -519,6 +533,7 @@
               "care": "Hand wash cold with gentle wool wash and reshape flat on a towel to dry. Fold rather than hang to preserve knit structure.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.7,
                 "count": 39
@@ -546,6 +561,7 @@
               "care": "Hand wash cold with gentle wool wash and reshape flat on a towel to dry. Fold rather than hang to preserve knit structure.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 50
@@ -573,6 +589,7 @@
               "care": "Hand wash cold with gentle wool wash and reshape flat on a towel to dry. Fold rather than hang to preserve knit structure.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 27
@@ -600,6 +617,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.7,
                 "count": 38
@@ -655,6 +673,7 @@
               "care": "Machine wash cold on gentle cycle with mild detergent. Line dry in shade and steam while slightly damp for relaxed architectural drape.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 46
@@ -682,6 +701,7 @@
               "care": "Machine wash cold on gentle cycle with mild detergent. Line dry in shade and steam while slightly damp for relaxed architectural drape.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 23
@@ -709,6 +729,7 @@
               "care": "Wipe clean with a soft dry cloth after wear. Condition leather lightly once a season and store in the breathable cotton dust bag away from direct heat.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.7,
                 "count": 34
@@ -734,6 +755,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 45
@@ -790,6 +812,7 @@
               "care": "Hand wash cold with gentle wool wash and reshape flat on a towel to dry. Fold rather than hang to preserve knit structure.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 19
@@ -817,6 +840,7 @@
               "care": "Cold gentle wash or professional dry clean. Steam on low heat to maintain crisp tailoring lines.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.7,
                 "count": 30
@@ -844,6 +868,7 @@
               "care": "Cold gentle wash or professional dry clean. Steam on low heat to maintain crisp tailoring lines.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 41
@@ -871,6 +896,7 @@
               "care": "Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.",
               "shippingNote": "Complimentary express shipping on orders over $250 · Ships in 1–2 business days · 30-day unworn returns & free size exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 18
@@ -890,6 +916,7 @@
     {
       "id": "jewelry-demo",
       "slug": "jewelry",
+      "demoMode": true,
       "brandName": "AURELIA STACK",
       "tagline": "Sculptural Everyday Jewelry · Curated to Layer",
       "url": "https://lizliz.xyz/runway/jewelry/",
@@ -995,6 +1022,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 22
@@ -1020,6 +1048,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 35
@@ -1045,6 +1074,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 48
@@ -1070,6 +1100,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 61
@@ -1128,6 +1159,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 31
@@ -1153,6 +1185,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 44
@@ -1178,6 +1211,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 57
@@ -1203,6 +1237,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 29
@@ -1261,6 +1296,7 @@
               "care": "Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 40
@@ -1286,6 +1322,7 @@
               "care": "Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 53
@@ -1311,6 +1348,7 @@
               "care": "Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 25
@@ -1339,6 +1377,7 @@
               "care": "Wipe gently with a dry soft cloth after wear. Apply perfume and lotions before putting on pearls, and store flat in the velvet pouch away from harder metals.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 38
@@ -1395,6 +1434,7 @@
               "care": "Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 49
@@ -1420,6 +1460,7 @@
               "care": "Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 62
@@ -1445,6 +1486,7 @@
               "care": "Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 34
@@ -1473,6 +1515,7 @@
               "care": "Polish occasionally with a silver microfiber cloth. Store sealed in the anti-tarnish pouch when not worn; remove before swimming or hot springs.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 47
@@ -1529,6 +1572,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 58
@@ -1554,6 +1598,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 30
@@ -1579,6 +1624,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 43
@@ -1607,6 +1653,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 56
@@ -1664,6 +1711,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 26
@@ -1689,6 +1737,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 39
@@ -1714,6 +1763,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.9,
                 "count": 52
@@ -1742,6 +1792,7 @@
               "care": "Remove before showering, swimming, or applying fragrance. Buff lightly with the included dry polishing cloth and store individually in its suede pouch.",
               "shippingNote": "Complimentary insured express shipping over $120 · Ships in 1–2 business days in signature gift packaging · 30-day returns & exchanges.",
               "inStock": true,
+              "demoOnly": true,
               "reviewSummary": {
                 "rating": 4.8,
                 "count": 24

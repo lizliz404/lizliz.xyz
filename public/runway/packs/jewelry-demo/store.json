@@ -62,6 +62,7 @@
     }
   ],
   "aiDisclosure": "Close-up motion previews are AI-assisted to show how each stack catches light and moves. Metal tone, pearl lustre and scale are calibrated against physical studio samples. All metal pieces use nickel-safe, hypoallergenic bases compliant with EU REACH limits for nickel release, lead and cadmium.",
+  "demoMode": true,
   "support": {
     "enabled": true,
     "assistantName": "Aurelia Stack Stylist",

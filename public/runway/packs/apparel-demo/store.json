@@ -65,6 +65,7 @@
     }
   ],
   "aiDisclosure": "Runway motion previews are AI-assisted to illustrate silhouette and drape in motion. Fabric color, weave density, and garment proportions are calibrated directly against physical studio samples.",
+  "demoMode": true,
   "support": {
     "enabled": true,
     "assistantName": "Maison Vera Concierge",
