@@ -1,0 +1,487 @@
+{
+  "schemaVersion": "1.0.0",
+  "packId": "apparel-demo",
+  "updatedAt": "2026-12-29T20:42:23.964Z",
+  "assets": [
+    {
+      "id": "look-01",
+      "kind": "stacked-alpha",
+      "uri": "media/look-01-alpha.mp4",
+      "stillUri": "media/look-01-still.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/look-01.mp4",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 433152,
+        "sha256": "c60f2bed83419de978d6c9f54ad7562b26c35c6960bc6bbbbadb2a6fa23dea05"
+      }
+    },
+    {
+      "id": "look-02",
+      "kind": "stacked-alpha",
+      "uri": "media/look-02-alpha.mp4",
+      "stillUri": "media/look-02-still.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/look-02.mp4",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 373955,
+        "sha256": "40e608d9c9c3f132fb8cc3e1ea4d0d54eff05c66ecca363c79bcbcff85d0d597"
+      }
+    },
+    {
+      "id": "look-03",
+      "kind": "stacked-alpha",
+      "uri": "media/look-03-alpha.mp4",
+      "stillUri": "media/look-03-still.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/look-03.mp4",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 589690,
+        "sha256": "e7c4cacc7806dc9485477e8c7ccb6b60f78996b95fb42a10f1b7e79f37a01b7d"
+      }
+    },
+    {
+      "id": "look-04",
+      "kind": "stacked-alpha",
+      "uri": "media/look-04-alpha.mp4",
+      "stillUri": "media/look-04-still.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/look-04.mp4",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 334623,
+        "sha256": "bcffd7849a6b957d9ea0203d4056cc7e247efa7a1cbe8160cbec4b8ab62d5161"
+      }
+    },
+    {
+      "id": "look-05",
+      "kind": "stacked-alpha",
+      "uri": "media/look-05-alpha.mp4",
+      "stillUri": "media/look-05-still.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/look-05.mp4",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 814148,
+        "sha256": "37fdbd14d2a648a63294c9f1b52dd720383803987153172c7b287701adc53380"
+      }
+    },
+    {
+      "id": "look-06",
+      "kind": "stacked-alpha",
+      "uri": "media/look-06-alpha.mp4",
+      "stillUri": "media/look-06-still.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/look-06.mp4",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 661953,
+        "sha256": "4b089ca4c4c049eb103be2b0ae9351075d060b1222d34fe22021c459219a2e10"
+      }
+    },
+    {
+      "id": "piece-look-01-a",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-01-a.webp",
+      "stillUri": "media/pieces/look-01-a.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-01-a.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 38532,
+        "sha256": "dee268647653b7aa257949b050acffa6c59fdcad2d457da0935f1a35f41402a0"
+      }
+    },
+    {
+      "id": "piece-look-01-b",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-01-b.webp",
+      "stillUri": "media/pieces/look-01-b.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-01-b.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 18858,
+        "sha256": "5fe8db1025ac685b226b07fdcb18dc0021f9a51f4cc6b7d8932954e4800e0152"
+      }
+    },
+    {
+      "id": "piece-look-01-c",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-01-c.webp",
+      "stillUri": "media/pieces/look-01-c.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-01-c.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 71676,
+        "sha256": "8d3b85c636aa043b81e51b1f15372fac0ec87b65d4791c3027ce3965d540f8ce"
+      }
+    },
+    {
+      "id": "piece-look-01-d",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-01-d.webp",
+      "stillUri": "media/pieces/look-01-d.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-01-d.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 33470,
+        "sha256": "468b6e444181102cae95b4d3798e8f543622e5872f5c172611499c21b307aaf1"
+      }
+    },
+    {
+      "id": "piece-look-02-a",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-02-a.webp",
+      "stillUri": "media/pieces/look-02-a.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-02-a.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 20718,
+        "sha256": "c7077b07686d45363da43594c4209acb4a8f1a87ddf680afdf9d735bb9f30fd6"
+      }
+    },
+    {
+      "id": "piece-look-02-b",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-02-b.webp",
+      "stillUri": "media/pieces/look-02-b.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-02-b.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 15688,
+        "sha256": "1df3e8609a860dd650a2b4be4955e0b5711ac6aaaa37bb6fdb05fc44b374da6a"
+      }
+    },
+    {
+      "id": "piece-look-02-c",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-02-c.webp",
+      "stillUri": "media/pieces/look-02-c.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-02-c.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 17756,
+        "sha256": "74ce9ab6d9209db447bfe4401f7c79e232b6156d8dffd494ecf1b001d6802da9"
+      }
+    },
+    {
+      "id": "piece-look-02-d",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-02-d.webp",
+      "stillUri": "media/pieces/look-02-d.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-02-d.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 29136,
+        "sha256": "83e934cb2ab42a09ee25367572a9aa109a22a6d474d0f0325822a2c7037441ed"
+      }
+    },
+    {
+      "id": "piece-look-03-a",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-03-a.webp",
+      "stillUri": "media/pieces/look-03-a.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-03-a.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 13206,
+        "sha256": "2d375fd4d7e02c06b20e181c735a5c5e0f2fdcd563a4ee5679b364b7daf81fd4"
+      }
+    },
+    {
+      "id": "piece-look-03-b",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-03-b.webp",
+      "stillUri": "media/pieces/look-03-b.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-03-b.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 43650,
+        "sha256": "114e3bd913c6f531d6490bc3609145843cb66e91084ff04a10880594c40a4a4c"
+      }
+    },
+    {
+      "id": "piece-look-03-c",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-03-c.webp",
+      "stillUri": "media/pieces/look-03-c.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-03-c.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 27324,
+        "sha256": "a73b01b868838f2152e562729f12e52e2b48e8fb4147356164869e4a5c48de6f"
+      }
+    },
+    {
+      "id": "piece-look-03-d",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-03-d.webp",
+      "stillUri": "media/pieces/look-03-d.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-03-d.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 5286,
+        "sha256": "29a786af13beb3ea06326886715e7dcfd46b424f1a427eb79164f20df75b17cc"
+      }
+    },
+    {
+      "id": "piece-look-04-a",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-04-a.webp",
+      "stillUri": "media/pieces/look-04-a.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-04-a.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 52472,
+        "sha256": "a81ccff037748b2c252924d838cb016b5c8af8c892b527490a4e36e3c8537be4"
+      }
+    },
+    {
+      "id": "piece-look-04-b",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-04-b.webp",
+      "stillUri": "media/pieces/look-04-b.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-04-b.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 22230,
+        "sha256": "0ed0c5489b52210aeab3cbab811a25ea457ab501d9c2244a87cc23a9ff8bb634"
+      }
+    },
+    {
+      "id": "piece-look-04-c",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-04-c.webp",
+      "stillUri": "media/pieces/look-04-c.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-04-c.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 27546,
+        "sha256": "7768162b639c5dbbfca43efe89c3f6cb974a7e6085945ad340625382a2e3895c"
+      }
+    },
+    {
+      "id": "piece-look-04-d",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-04-d.webp",
+      "stillUri": "media/pieces/look-04-d.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-04-d.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 13190,
+        "sha256": "1cb2d855b24ff9f203478665fb6b01d8f88a0a5403e1b9a8c9b99d6b53c587b6"
+      }
+    },
+    {
+      "id": "piece-look-05-a",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-05-a.webp",
+      "stillUri": "media/pieces/look-05-a.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-05-a.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 36192,
+        "sha256": "844daa48168ded24ba73884a0dbdb6b32f14d1ad3eb5d29a00bdf10020baceea"
+      }
+    },
+    {
+      "id": "piece-look-05-b",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-05-b.webp",
+      "stillUri": "media/pieces/look-05-b.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-05-b.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 17850,
+        "sha256": "23e324df004d2d3711c7760b55bb1d3d345775e4bdf78e812ad51118a193b922"
+      }
+    },
+    {
+      "id": "piece-look-05-c",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-05-c.webp",
+      "stillUri": "media/pieces/look-05-c.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-05-c.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 29160,
+        "sha256": "671283fffb8d8fb831e212fd7b4e1dfe4be7ae8bc237e584a73a11c68baffe6a"
+      }
+    },
+    {
+      "id": "piece-look-05-d",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-05-d.webp",
+      "stillUri": "media/pieces/look-05-d.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-05-d.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 15208,
+        "sha256": "3fc231bd8b90166d9a7c68d6251d03eff8494896e09c52d18e9c37965902aaa9"
+      }
+    },
+    {
+      "id": "piece-look-06-a",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-06-a.webp",
+      "stillUri": "media/pieces/look-06-a.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-06-a.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 29230,
+        "sha256": "a4132764e8a2dfe530ba543f6adb72605a8fd84c4fdd6c0dd77d2ecf1ffc24ff"
+      }
+    },
+    {
+      "id": "piece-look-06-b",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-06-b.webp",
+      "stillUri": "media/pieces/look-06-b.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-06-b.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 17702,
+        "sha256": "0606e19333f51a8e9fac298ddc2f6c1b3a14f1b3232e39c94108d9defad7cb7d"
+      }
+    },
+    {
+      "id": "piece-look-06-c",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-06-c.webp",
+      "stillUri": "media/pieces/look-06-c.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-06-c.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 19156,
+        "sha256": "23ae8a6ed4d5bc89c43f77406d73ad6219761e2b3260ee2d18510a98abdd49f7"
+      }
+    },
+    {
+      "id": "piece-look-06-d",
+      "kind": "studio-photo",
+      "uri": "media/pieces/look-06-d.webp",
+      "stillUri": "media/pieces/look-06-d.webp",
+      "status": "active",
+      "provenance": {
+        "generator": "ai-diffusion",
+        "sourceFile": "raw/pieces/look-06-d.png",
+        "createdAt": "2026-12-29T20:42:23.964Z"
+      },
+      "metrics": {
+        "bytes": 24174,
+        "sha256": "47fbfec692c446e22879ddf42883649917266b17e6babe763876707f8aa75f89"
+      }
+    }
+  ]
+}

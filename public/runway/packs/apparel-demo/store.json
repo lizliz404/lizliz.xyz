@@ -69,10 +69,10 @@
   "support": {
     "enabled": true,
     "assistantName": "Maison Vera Concierge",
-    "greeting": "Welcome to Maison Vera. Ask about garment drape, Belgian linen & silk care, sizing across looks, or bundle savings—and connect with our atelier team anytime.",
+    "greeting": "Welcome to Maison Vera. Ask about garment drape, Belgian linen & silk care, sizing across looks, or complete look styling—and connect with our atelier team anytime.",
     "suggestedPrompts": [
       "How does the Belgian Linen Overshirt fit?",
-      "How much do I save buying a complete look?",
+      "How do I style this as a complete look?",
       "How do I care for mulberry silk and cashmere?",
       "Shipping speed & 30-day return policy",
       "Talk to a human stylist"

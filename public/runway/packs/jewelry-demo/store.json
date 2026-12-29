@@ -66,11 +66,11 @@
   "support": {
     "enabled": true,
     "assistantName": "Aurelia Stack Stylist",
-    "greeting": "Welcome to Aurelia Stack. Ask about 18k gold vermeil care, necklace layering lengths, ring sizing, or stack savings—our jewelry specialists are behind every conversation.",
+    "greeting": "Welcome to Aurelia Stack. Ask about 18k gold vermeil care, necklace layering lengths, ring sizing, or complete stack styling—our jewelry specialists are behind every conversation.",
     "suggestedPrompts": [
       "Is 18k gold vermeil safe for daily wear?",
       "How do I layer the Heirloom Gold chains?",
-      "How much do I save buying a complete stack?",
+      "How do I style this as a complete stack?",
       "Gift wrapping, shipping & 30-day returns",
       "Talk to a human jeweler"
     ],

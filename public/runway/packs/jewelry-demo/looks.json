@@ -15,6 +15,8 @@
     "stylistNote": "Wear the herringbone high on the collarbone and let the coin pendant drop just below it. Pairs with the Maison Vera Amalfi Linen Set.",
     "bundleDiscountPct": 15,
     "media": {
+      "kind": "glb-3d",
+      "glb": "media/stack-01.glb",
       "rawImage": "raw/stack-01.png",
       "rawVideo": "raw/stack-01.mp4",
       "stillWebp": "media/stack-01-still.webp",
