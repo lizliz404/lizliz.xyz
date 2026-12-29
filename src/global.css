@@ -32,7 +32,6 @@
     color-scheme:light;
     scroll-padding-top:140px;
   }
-  :root:has(main[data-product]){--frame:1088px}
   @media(max-width:600px){:root{--gutter:20px}}
   :root[data-theme="dark"]{
     /* Lift the charcoal base above the template’s L 0.20 starting point. */

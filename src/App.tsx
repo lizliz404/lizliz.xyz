@@ -10,8 +10,9 @@ import { Koi } from './Koi';
 import { ProjectsMarquee } from './ProjectsMarquee';
 import { HeatmapSnake } from './HeatmapSnake';
 import { HorizonFooter } from './HorizonFooter';
-import { CopyButton, GreetingCue, ScribbleLink, ThemeToggle } from './Delights';
+import { GreetingCue, ScribbleLink, ThemeToggle } from './Delights';
 import { LeafrestPage } from './LeafrestPage';
+import { PauseyPage } from './PauseyPage';
 
 function ReadingProgress() {
   let bar: HTMLDivElement | undefined;
@@ -54,7 +55,6 @@ const shortDate = (iso: string) => iso.replace(/^\d{2}(\d{2}-\d{2}-\d{2})$/, '$1
 
 export interface AppProps { path: string; article?: Article }
 const catalog = catalogData as ClientCatalog;
-const PAUSEY_CMD = 'omarchy plugin add https://github.com/lizliz404/omarchy-pausey --enable';
 
 export function App(props: AppProps) {
   const route = parseRoute(props.path);
@@ -93,6 +93,7 @@ export function App(props: AppProps) {
   createEffect(() => theme(), value => {
     if (value === 'dark') document.documentElement.dataset.theme = 'dark';
     else delete document.documentElement.dataset.theme;
+    if (isProduct) return;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     metaTheme?.setAttribute('content', value === 'dark' ? '#2c2824' : '#f9f4e9');
   });
@@ -155,7 +156,11 @@ export function App(props: AppProps) {
     </div>
   );
 
-  return <>
+  return <Show when={!isProduct} fallback={
+    route.kind === 'page' && route.view === 'pausey'
+      ? <PauseyPage isZh={isZh()} onToggleLanguage={changeLanguage}/>
+      : <LeafrestPage isZh={isZh()} onToggleLanguage={changeLanguage}/>
+  }>
     <a class="skip" href="#main">{t()['a11y.skip_to_content']}</a>
     <header {...stylex.attrs(s.header)}>
       <div {...stylex.attrs(s.shell, s.headerInner)} data-koi-block>
@@ -166,11 +171,11 @@ export function App(props: AppProps) {
           <Show when={isHome}><GreetingCue words={isZh() ? ['你好', 'Hello'] : ['Hello', '你好']}/></Show>
         </div>
         <div {...stylex.attrs(s.navGroup)}>
-          <Show when={!isProduct}><nav aria-label={t()['nav.primary']} {...stylex.attrs(s.nav)}>
+          <nav aria-label={t()['nav.primary']} {...stylex.attrs(s.nav)}>
             <a href="/articles/" {...stylex.attrs(s.navLink, active === 'articles' && s.navCurrent)} aria-current={active === 'articles' ? 'page' : undefined}>{t()['nav.writing']}</a>
             <a href="https://github.com/lizliz404/agent-skills" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.navLink)}>{t()['nav.skills']}</a>
             <a href="https://brainrush.run/" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.navLink)}>brainrush.run</a>
-          </nav></Show>
+          </nav>
           <ThemeToggle theme={theme()} onToggle={toggleTheme} label={theme() === 'light' ? 'Switch to dark theme' : 'Switch to light theme'} title={theme() === 'light' ? say('切换到夜间', 'Switch to Night') : say('切换到日光', 'Switch to Day')}/>
           <button type="button" {...stylex.attrs(s.button, s.quiet)} onClick={changeLanguage} aria-label={isZh() ? 'Switch to English' : '切换中文'}><Icon name="Translate" size="lg"/></button>
         </div>
@@ -184,7 +189,7 @@ export function App(props: AppProps) {
         </div>
       </Show>
     </header>
-    <main data-product={isProduct ? route.view : undefined} id="main" tabindex="-1" {...stylex.attrs(s.shell, s.main)}>
+    <main id="main" tabindex="-1" {...stylex.attrs(s.shell, s.main)}>
       <Show when={isHome}>
         <div class="paper-grain" aria-hidden="true"/>
         <Koi/>
@@ -221,29 +226,6 @@ export function App(props: AppProps) {
         <Show when={filtered().length} fallback={<div {...stylex.attrs(s.empty)}><h2 {...stylex.attrs(s.heading)}>{say('没有匹配的文章', 'No matching articles')}</h2><p {...stylex.attrs(s.description)}>{say('试着换个词，或清除筛选。', 'Try another word or clear your filters.')}</p></div>}>
           <ArticleRows articles={filtered()}/>
         </Show>
-      </Show>
-
-      <Show when={route.kind === 'page' && route.view === 'pausey'}>
-        <section class="product-hero">
-          <div>
-            <h1><img src="/assets/icons/pausey.svg" alt="" width="48" height="48"/>Pausey</h1>
-            <p class="product-pitch">{say('开会时，休息提醒可以等等。', 'Break reminders that wait for your meeting to end.')}</p>
-            <p>{t()['pausey.lede']}</p>
-            <div class="product-actions"><a href="#install">{say('安装插件', 'Install plugin')}</a><a href="https://github.com/lizliz404/omarchy-pausey">GitHub</a></div>
-            <small>Omarchy · Beta · {say('暂未上架插件市场', 'not in the plugin marketplace yet')}</small>
-          </div>
-          <img src="/og/pausey.png" width="1200" height="630" alt="Pausey · Omarchy beta"/>
-        </section>
-        <section id="install" class="product-install">
-          <h2>{t()['pausey.install']}</h2>
-          <p>{t()['pausey.status']}</p>
-          <pre><code>{PAUSEY_CMD}</code></pre>
-          <CopyButton value={PAUSEY_CMD} label={say('复制安装命令', 'Copy install command')} copiedLabel={say('已复制命令', 'Command copied')} text={say('复制命令', 'Copy command')}/>
-        </section>
-      </Show>
-
-      <Show when={route.kind === 'page' && route.view === 'leafrest'}>
-        <LeafrestPage isZh={isZh()}/>
       </Show>
 
       <Show when={props.article}>{article => (
@@ -295,5 +277,5 @@ export function App(props: AppProps) {
       </Show>
     </main>
     <HorizonFooter isZh={isZh()} theme={theme()}/>
-  </>;
+  </Show>;
 }

@@ -20,11 +20,16 @@ for (const route of routes) {
     title: 'Leafrest 栖页 · Linux 原生 Markdown 编辑器',
     description: '直接编辑 Obsidian 或 Git 文件夹里的 Markdown，保存前检查外部修改。预览日夜主题、选字工具和大纲，查看 Linux 内测条件。',
     image: '/images/leafrest/paper.png',
+    themeColor: '#F7F7F5',
   } : route === '/pausey/' ? {
     title: 'Pausey · Omarchy 休息提醒插件',
     description: '根据桌面活跃时间提醒你休息，使用麦克风时可以自动推迟。查看 Pausey 测试版的安装命令和源码。',
     image: '/og/pausey.png',
+    themeColor: '#0B0E11',
   } : null;
+  if (product) {
+    result = result.replace('<meta name="theme-color" content="#f9f4e9"/>', `<meta name="theme-color" content="${product.themeColor}"/>`);
+  }
   if (route === '/404/') {
     result = result.replace('<meta name="robots" content="index, follow"/>', '<meta name="robots" content="noindex, nofollow"/>');
   } else {

@@ -115,15 +115,28 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     const templatesRoot = await mount('/templates/');
     expect(templatesRoot.textContent).toContain('这页找不到。');
   });
-  it('renders the plain /pausey plugin page with GitHub source and beta status', async () => {
+  it('renders the standalone /pausey product page with no personal site chrome, interactive break preview, and beta status', async () => {
     const root = await mount('/pausey/');
+    expect(root.querySelector('[data-product-shell="pausey"]')).not.toBeNull();
+    expect(root.querySelector('.horizon-footer')).toBeNull();
+    expect(root.querySelector('[data-koi-pond]')).toBeNull();
+    expect(root.querySelector('a[href="/articles/"]')).toBeNull();
     expect(root.querySelector('h1')?.textContent).toBe('Pausey');
+    expect(root.querySelector('a[href="/"]')).not.toBeNull();
     expect(root.querySelector('a[href="https://github.com/lizliz404/omarchy-pausey"]')).not.toBeNull();
     expect(root.textContent).toContain('omarchy plugin add');
     expect(root.textContent).toContain('还没有上架插件市场');
+    clickNamed(root, '预览 5 秒休息'); await settle();
+    expect(root.querySelector('.pz-preview')?.getAttribute('data-state')).toBe('active');
+    clickNamed(root, '模拟麦克风'); await settle();
+    expect(root.querySelector('.pz-preview')?.getAttribute('data-state')).toBe('deferred');
   });
-  it('renders the /leafrest editorial landing page with screenshots, themes, build command, and alpha status', async () => {
+  it('renders the standalone /leafrest product page with no personal site chrome, 5-theme switcher, screenshots, and gated alpha build', async () => {
     const root = await mount('/leafrest/');
+    expect(root.querySelector('[data-product-shell="leafrest"]')).not.toBeNull();
+    expect(root.querySelector('.horizon-footer')).toBeNull();
+    expect(root.querySelector('[data-koi-pond]')).toBeNull();
+    expect(root.querySelector('a[href="/articles/"]')).toBeNull();
     expect(root.querySelector('h1')?.textContent).toBe('Leafrest');
     expect(root.querySelector('a[href="https://github.com/lizliz404/leafrest"]')).not.toBeNull();
     expect(root.querySelector('img[src="/assets/icons/leafrest.svg"]')).not.toBeNull();
@@ -133,6 +146,9 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     for (const theme of ['Birch', 'Dawn', 'Porcelain', 'Onyx', 'Taiga']) {
       expect(root.textContent).toContain(theme);
     }
+    clickNamed(root, 'Onyx'); await settle();
+    expect(root.querySelector('[data-product-shell="leafrest"]')?.getAttribute('data-lr-theme')).toBe('onyx');
+    expect(root.querySelector('[data-product-shell="leafrest"]')?.getAttribute('data-lr-tone')).toBe('dark');
     expect(root.textContent).toContain('git clone https://github.com/lizliz404/leafrest.git');
     expect(root.textContent).toContain('GTK4 / Vulkan');
     expect(root.querySelector('a[href="/"]')).not.toBeNull();
