@@ -10,7 +10,7 @@
 - [Agent brief](https://lizliz.xyz/agents.md): short site map for agents (not a coding rulebook)
 - [AdventureX 2026](https://lizliz.xyz/adventurex-2026/): volunteer-channel data portrait
 - [Pausey](https://lizliz.xyz/pausey/): break reminder plugin for Omarchy (beta, source on GitHub)
-- [Leafrest](https://lizliz.xyz/leafrest/): calm, native Markdown editor built with Go and MyGo (early alpha, source on GitHub)
+- [Leafrest](https://lizliz.xyz/leafrest/): calm, native Markdown editor built with Go and MyGo (private Linux alpha, public screenshot preview)
 - [Runway Commerce](https://lizliz.xyz/runway/): motion-first storefront template demo with MAISON VERA apparel and AURELIA STACK jewelry
 - [RSS](https://lizliz.xyz/rss.xml)
 - [Sitemap](https://lizliz.xyz/sitemap.xml)

@@ -1,0 +1,27 @@
+main[data-product] {color:var(--secondary);line-height:1.75;font-size:16px}
+.product-hero {display:grid;grid-template-columns: 2fr 3fr;align-items:center;gap:48px}
+.product-hero > *, .product-notes > * {min-width:0}
+.product-hero img {display:block;max-width:100%;height:auto;border-radius:12px}
+.product-hero h1 {display:flex;align-items:center;gap:12px;font:400 52px/1 var(--font-display);color:var(--ink);margin:0}
+.product-pitch {font:500 clamp(24px,2.5vw,32px)/1.4 var(--font-ui);color:var(--ink);text-wrap:balance;margin:24px 0 0}
+.product-actions {display:flex;align-items:center;gap:24px;margin:24px 0 8px;font:500 14px var(--font-ui)}
+.product-actions a {display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
+.product-actions a:first-child {background:var(--ink);color:var(--paper);padding:10px 20px;text-decoration:none;border-radius:8px}
+.product-actions a:first-child:hover {background:var(--accent-2)}
+.paper-preview img {box-shadow:0 16px 32px -18px #392b1940;border:1px solid var(--border)}
+.paper-preview [role=group] {display:flex;justify-content:center;gap:8px;margin-top:12px}
+.paper-preview button {background:transparent;border:0;border-bottom:2px solid transparent;min-height:44px;padding:0 10px;color:var(--secondary);cursor:pointer;font:500 14px var(--font-ui)}
+.paper-preview button[aria-pressed=true],.paper-preview button:hover {color:var(--ink);border-color:var(--accent)}
+.product-notes,.product-install {border-top:1px solid var(--border);margin-top:64px;padding-top:32px}
+.product-notes {display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+main[data-product] h2 {font:600 19px/1.5 var(--font-ui);color:var(--ink);margin:0}
+.product-notes p {margin:8px 0 0;font-size:15px}
+.product-install pre {padding:20px;overflow:auto;font-size:14px;color:var(--ink);border-radius:8px;background:var(--hover);margin-bottom:8px}
+.product-install summary {cursor:pointer;padding-block:12px}
+@media(max-width:880px){
+  .product-hero,.product-notes {grid-template-columns:minmax(0,1fr);gap:24px}
+  .product-notes,.product-install {margin-top:40px;padding-top:24px}
+  .product-hero h1 {font-size:44px}
+  .product-pitch,.product-actions {margin-top:16px}
+  .paper-preview button {padding:0 6px;min-width:44px}
+}

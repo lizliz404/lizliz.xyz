@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
 
 export const s = stylex.create({
-  shell: { maxWidth: 760, marginInline: 'auto', paddingInline: { default: 24, '@media (max-width: 600px)': 20 } },
+  shell: { maxWidth: 'var(--frame)', marginInline: 'auto', paddingInline: 'var(--gutter)' },
   header: { position: 'relative', zIndex: 1, paddingTop: { default: 44, '@media (max-width: 600px)': 32 } },
   headerInner: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', columnGap: 20, rowGap: 14, flexWrap: { default: 'nowrap', '@media (max-width: 640px)': 'wrap' } },
   brandHeading: { margin: 0, lineHeight: 1 },
@@ -23,7 +23,7 @@ export const s = stylex.create({
   sectionMore: { fontFamily: 'var(--font-ui)', fontSize: 13, color: 'var(--secondary)', textDecoration: 'none' },
   heading: { fontFamily: 'var(--font-ui)', fontSize: { default: 20, '@media (max-width: 600px)': 18 }, color: 'var(--ink)', fontWeight: 600, lineHeight: 1.4, margin: 0 },
   small: { fontSize: 13, color: 'var(--secondary)', lineHeight: 1.7 },
-  description: { fontSize: 14, color: 'var(--secondary)', lineHeight: { default: 1.8, '@media (max-width: 600px)': 1.85 }, marginTop: 10, marginBottom: 0, maxWidth: 570 },
+  description: { fontSize: 14, color: 'var(--secondary)', lineHeight: { default: 1.8, '@media (max-width: 600px)': 1.85 }, marginTop: 10, marginBottom: 0, maxWidth: 640 },
   list: { listStyle: 'none', padding: 0, margin: 0 },
   articleRow: { display: 'grid', gridTemplateColumns: { default: '82px minmax(0,1fr)', '@media (max-width: 600px)': 'minmax(0,1fr)' }, gap: { default: 28, '@media (max-width: 600px)': 10 }, paddingBlock: { default: 28, '@media (max-width: 600px)': 26 }, borderBottomWidth: 1, borderBottomStyle: 'solid', borderBottomColor: 'var(--border)', alignItems: 'baseline' },
   date: { fontFamily: 'var(--font-ui)', fontSize: 12, fontVariantNumeric: 'tabular-nums', color: 'var(--secondary)', display: { default: 'block', '@media (max-width: 600px)': 'none' } },
@@ -42,7 +42,7 @@ export const s = stylex.create({
   footer: { position: 'relative', zIndex: 1, paddingBlock: { default: 36, '@media (max-width: 600px)': 32 }, borderTopWidth: 1, borderTopStyle: 'solid', borderTopColor: 'var(--border)', fontSize: 12, color: 'var(--secondary)', lineHeight: 1.8 },
   codeCopyRow: { display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginTop: 10 },
   brandCluster: { display: 'flex', alignItems: 'baseline', gap: 12 },
-  reader: { maxWidth: 720, marginInline: 'auto' },
+  reader: { width: '100%' },
   readerTitle: { fontFamily: 'var(--font-reader-title)', fontSize: { default: 30, '@media (max-width: 600px)': 25 }, fontWeight: 600, lineHeight: 1.3, marginTop: 24, marginBottom: 14, overflowWrap: 'anywhere', textWrap: 'balance' },
   readerLede: { fontSize: 14, color: 'var(--secondary)', lineHeight: 1.7, opacity: 0.85, marginTop: 0, marginBottom: 0 },
   readerMeta: { display: 'flex', flexWrap: 'wrap', gap: 14, fontSize: 12, color: 'var(--secondary)', marginBottom: 16, fontFamily: 'var(--font-ui)', opacity: 0.8 },

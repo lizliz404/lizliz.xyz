@@ -36,7 +36,7 @@ type KoiState = {
   fleeY: number;
 };
 
-// Bright daylight palette (#f7faf9 sea-air paper, vivid coral-vermilion koi) + cool ocean-slate night variant.
+// Coral koi on warm paper, with a separate night palette.
 const DAY_PALETTE = {
   bg: [247, 250, 249] as Rgb,
   haloFill: [34, 121, 181] as Rgb,

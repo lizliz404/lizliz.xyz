@@ -16,8 +16,27 @@ for (const route of routes) {
   const title = article ? `${article.title} — LizLiz` : route === '/' ? 'LizLiz' : `${route === '/articles/' ? '写作' : route === '/pausey/' ? 'Pausey' : route === '/leafrest/' ? 'Leafrest / 栖页' : '404'} — LizLiz`;
   const state = `<script type="application/json" id="initial-state">${JSON.stringify(initial).replaceAll('<', '\\u003c')}</script>`;
   let result = template.replace('<!--app-->', html).replace('<!--state-->', state).replace('</head>', `${hydration}</head>`).replace('<title>LizLiz</title>', `<title>${escape(title)}</title>`);
-  if (route === '/leafrest/') {
-    result = result.replace('<meta name="description" content="Liz 的写作与项目。"/>', '<meta name="description" content="Leafrest / 栖页 — A calm, native Markdown editor built with Go and MyGo. A stronger Omawrite, not a smaller ArcMD."/><meta property="og:title" content="Leafrest / 栖页 — Calm, native Markdown editor"/><meta property="og:description" content="One quiet opaque paper card, floating Liquid Glass sidebar and outline, live inline Markdown without rewriting untouched bytes, and conflict-safe auto-save."/><meta property="og:image" content="https://lizliz.xyz/images/leafrest/paper.png"/><meta name="twitter:card" content="summary_large_image"/>');
+  const product = route === '/leafrest/' ? {
+    title: 'Leafrest 栖页 · Linux 原生 Markdown 编辑器',
+    description: '直接编辑 Obsidian 或 Git 文件夹里的 Markdown，保存前检查外部修改。预览日夜主题、选字工具和大纲，查看 Linux 内测条件。',
+    image: '/images/leafrest/paper.png',
+  } : route === '/pausey/' ? {
+    title: 'Pausey · Omarchy 休息提醒插件',
+    description: '根据桌面活跃时间提醒你休息，使用麦克风时可以自动推迟。查看 Pausey 测试版的安装命令和源码。',
+    image: '/og/pausey.png',
+  } : null;
+  if (product) {
+    const url = 'https://lizliz.xyz' + route;
+    result = result.replace(`<title>${escape(title)}</title>`, `<title>${escape(product.title)}</title>`)
+      .replace('<meta name="description" content="Liz 的写作与项目。"/>', [
+        `<link rel="canonical" href="${url}"/>`,
+        `<meta name="description" content="${escape(product.description)}"/>`,
+        `<meta property="og:title" content="${escape(product.title)}"/>`,
+        `<meta property="og:description" content="${escape(product.description)}"/>`,
+        `<meta property="og:url" content="${url}"/>`,
+        `<meta property="og:image" content="https://lizliz.xyz${product.image}"/>`,
+        '<meta name="twitter:card" content="summary_large_image"/>',
+      ].join(''));
   }
   if (route === '/404/') {
     result = result.replace('<meta name="robots" content="index, follow"/>', '<meta name="robots" content="noindex, nofollow"/>');

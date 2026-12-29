@@ -97,7 +97,15 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     clickNamed(root, 'Switch to dark theme'); await settle();
     expect(document.documentElement.dataset.theme).toBe('dark');
     expect(localStorage.getItem('liz-theme')).toBe('dark');
+    const stage = root.querySelector('.horizon-stage');
+    const swap = root.querySelector<HTMLButtonElement>('.horizon-brand button');
+    expect(stage?.getAttribute('data-scene')).toBe('city');
+    swap?.click(); await settle();
+    expect(stage?.getAttribute('data-scene')).toBe('coast');
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    swap?.click(); await settle();
     clickNamed(root, 'Switch to light theme'); await settle();
+    expect(stage?.getAttribute('data-scene')).toBe('coast');
     expect(document.documentElement.dataset.theme).toBeUndefined();
   });
   it('returns missing-page state for removed /skills/ and /templates/ routes', async () => {
