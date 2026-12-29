@@ -8,6 +8,10 @@ const fs = require("fs");
 const path = require("path");
 const { COPY } = require("./showcase-copy-registry.cjs");
 
+const PROJECT_KINDS = {
+  "https://brainrush.run/": "brand",
+};
+
 /** Live product / demo sites — order = showcase order. */
 const PROJECT_URLS = [
   "https://brainrush.run/",
@@ -208,7 +212,7 @@ async function fetchPreview(url) {
         ? fallback.title
         : scrapedTitle || fallback.title || url;
     return {
-      kind: "site",
+      kind: PROJECT_KINDS[url] || "site",
       url,
       title: decodeEntities(title),
       description: decodeEntities(scrapedDesc || fallback.description || "Project by Liz."),
@@ -218,7 +222,7 @@ async function fetchPreview(url) {
   } catch (error) {
     console.warn(`project preview fallback used for ${url}: ${error.message}`);
     return {
-      kind: "site",
+      kind: PROJECT_KINDS[url] || "site",
       url,
       title: decodeEntities(fallback.title || url),
       description: decodeEntities(fallback.description || "Project by Liz."),

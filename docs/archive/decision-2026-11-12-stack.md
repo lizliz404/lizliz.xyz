@@ -1,9 +1,9 @@
 # lizliz.xyz 技术栈选型判决 — 2026-11-12
 
 - **判决：留 Next.js `output:"export"` + CF Pages Git，不迁栈。** 形态不变；立即做减重清单（§6），设翻案信号（§5）。
-- **独立复核结论：与 `docs/audit-2026-08-16-stack.md` 和 design-templates pack 的 `site-stack-decision.md` §7 演绎同向。** 一致不是复述——本次重跑了取证，发现两处前作事实有误（§4），并补上了前作没量化的真实成本（§3）。核心判据（无写路径、迁移成本>收益、i18n 最贵）经独立核对仍然成立。
+- **独立复核结论：与 `docs/archive/audit-2026-08-16-stack.md` 和 design-templates pack 的 `site-stack-decision.md` §7 演绎同向。** 一致不是复述——本次重跑了取证，发现两处前作事实有误（§4），并补上了前作没量化的真实成本（§3）。核心判据（无写路径、迁移成本>收益、i18n 最贵）经独立核对仍然成立。
 - **口径**：agent-friendly/human-friendly 作为站点正交项已剥离（llms.txt、agents.md、.md 镜像不计入）。下文「agent 语料最厚」只作为**维护成本**输入——维护者是 Liz + agent，栈的 agent 维护性属于"维护者是谁/长期维护成本"，不是站点友好度加分。
-- **关联文档**：`docs/audit-2026-08-16-stack.md`（前次栈审计，同结论；本文补量化证据与 6 个月行动项）。
+- **关联文档**：`docs/archive/audit-2026-08-16-stack.md`（前次栈审计，同结论；本文补量化证据与 6 个月行动项）。
 
 ---
 

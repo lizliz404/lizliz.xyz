@@ -2,7 +2,7 @@
 
 > **状态：canonical 真源，2026-12-29。** 个人站的收录判级、URL/仓库边界、演示真实性护栏、GEO（AI agent / LLM 可见性）口径与复盘节奏，以本文为准。
 > 改导航 / 页面归属先改 [`IA.md`](./IA.md)；改视觉写 [`DESIGN.md`](./DESIGN.md)；改收录级别、结构化数据、canonical/sitemap/llms 规则先改本文，再动代码。
-> 历史审计只读：[`audit-2026-11-02-seo.md`](./audit-2026-11-02-seo.md)、[`audit-2026-08-16-agent-friendly.md`](./audit-2026-08-16-agent-friendly.md)。两个审计基于旧 Next.js 栈，代码结论不要直接套到现在 Solid 2 + Vite + CF Worker 上。
+> 历史审计只读：[`audit-2026-11-02-seo.md`](./archive/audit-2026-11-02-seo.md)、[`audit-2026-08-16-agent-friendly.md`](./archive/audit-2026-08-16-agent-friendly.md)。两个审计基于旧 Next.js 栈，代码结论不要直接套到现在 Solid 2 + Vite + CF Worker 上。
 
 ---
 

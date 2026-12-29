@@ -25,21 +25,31 @@ for (const route of routes) {
     description: '根据桌面活跃时间提醒你休息，使用麦克风时可以自动推迟。查看 Pausey 测试版的安装命令和源码。',
     image: '/og/pausey.png',
   } : null;
-  if (product) {
-    const url = 'https://lizliz.xyz' + route;
-    result = result.replace(`<title>${escape(title)}</title>`, `<title>${escape(product.title)}</title>`)
-      .replace('<meta name="description" content="Liz 的写作与项目。"/>', [
-        `<link rel="canonical" href="${url}"/>`,
-        `<meta name="description" content="${escape(product.description)}"/>`,
-        `<meta property="og:title" content="${escape(product.title)}"/>`,
-        `<meta property="og:description" content="${escape(product.description)}"/>`,
-        `<meta property="og:url" content="${url}"/>`,
-        `<meta property="og:image" content="https://lizliz.xyz${product.image}"/>`,
-        '<meta name="twitter:card" content="summary_large_image"/>',
-      ].join(''));
-  }
   if (route === '/404/') {
     result = result.replace('<meta name="robots" content="index, follow"/>', '<meta name="robots" content="noindex, nofollow"/>');
+  } else {
+    const meta = product ?? {
+      title,
+      description: article
+        ? article.description
+        : route === '/articles/'
+          ? 'Liz 的写作、研究笔记与随笔归档。'
+          : 'Liz 的写作与项目。',
+      image: '/og-image.png',
+    };
+    const url = 'https://lizliz.xyz' + route;
+    const ogType = article ? 'article' : 'website';
+    result = result.replace(`<title>${escape(title)}</title>`, `<title>${escape(meta.title)}</title>`)
+      .replace('<meta name="description" content="Liz 的写作与项目。"/>', [
+        `<link rel="canonical" href="${url}"/>`,
+        `<meta name="description" content="${escape(meta.description)}"/>`,
+        `<meta property="og:type" content="${ogType}"/>`,
+        `<meta property="og:title" content="${escape(meta.title)}"/>`,
+        `<meta property="og:description" content="${escape(meta.description)}"/>`,
+        `<meta property="og:url" content="${url}"/>`,
+        `<meta property="og:image" content="https://lizliz.xyz${meta.image}"/>`,
+        '<meta name="twitter:card" content="summary_large_image"/>',
+      ].join(''));
   }
   const directory = path.join('dist', route);
   await mkdir(directory, { recursive: true });

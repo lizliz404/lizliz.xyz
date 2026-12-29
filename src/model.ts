@@ -12,7 +12,7 @@ export const articleSchema = z.extend(articleMetaSchema, {
 });
 export const projectSchema = z.object({
   title: z.string(), url: z.url(), description: z.string(), iconUrl: z.string(), ogImage: z.optional(z.string()),
-  kind: z._default(z.enum(['site', 'skill', 'templates']), 'site'),
+  kind: z._default(z.enum(['site', 'skill', 'templates', 'brand']), 'site'),
 });
 export const catalogSchema = z.object({
   articles: z.array(articleMetaSchema), projects: z.array(projectSchema),

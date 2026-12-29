@@ -82,7 +82,7 @@ const catalog = catalogSchema.parse({
 await writeFile('src/generated/catalog.json', JSON.stringify(catalog));
 const clientCatalog = {
   articles: catalog.articles,
-  projects: catalog.projects.filter(project => project.kind === 'site' && project.url !== 'https://brainrush.run/'),
+  projects: catalog.projects.filter(project => project.kind === 'site'),
 };
 await writeFile('src/generated/client-catalog.json', JSON.stringify(clientCatalog));
 await writeFile(path.join(output, 'catalog.json'), JSON.stringify(catalog));

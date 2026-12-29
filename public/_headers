@@ -24,6 +24,6 @@
 /qiancheng-yusuan-workbook-2026-08-16-youll-get-how-it--works-once-youve-read-it-qianchengniubi/*
   X-Robots-Tag: noindex, nofollow
 
-# Unlisted share decks — keep out of search indexes.
+# Unlisted share decks — keep out of search indexes while allowing link discovery.
 /share/*
-  X-Robots-Tag: noindex, nofollow
+  X-Robots-Tag: noindex, follow

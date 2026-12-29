@@ -2,7 +2,7 @@
 
 Owner split: Cursor shipped source; Hermes owns commit / push / CF Pages Git per repo.
 
-Continues PASS 1 (`docs/og-seo-craft-residual-2026-08-01.md`).
+Continues PASS 1 (`docs/archive/og-seo-craft-residual-2026-08-01.md`).
 
 ## Done in source (no commit/push)
 

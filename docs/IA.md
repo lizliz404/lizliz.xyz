@@ -1,7 +1,7 @@
 # lizliz.xyz · IA 与用户旅程（v1 · 当前）
 
 > 真源。改导航 / 页面归属 / 水平菜单之前先改本文，再动代码。
-> 历史只读：[`audit-2026-08-16-homepage-ia.md`](./audit-2026-08-16-homepage-ia.md)（当时首页还在零售 writing / skills / connect）。
+> 历史只读：[`audit-2026-08-16-homepage-ia.md`](./archive/audit-2026-08-16-homepage-ia.md)（当时首页还在零售 writing / skills / connect）。
 > 本文件**不**冻进 `docs/prd/`：个人站没有拍板仪式；下一版整份替换本文即可。
 > 合同来源：`design-templates/templates/ia-user-journey.md`（2026-08-17）。用它的**闸和顺序**，不用它的 OA 名词。
 
