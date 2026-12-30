@@ -95,10 +95,12 @@ for (const route of routes) {
     if (!ogImage.startsWith(SITE_ORIGIN)) throw new Error(`Missing or invalid og:image on /${route}: ${ogImage}`);
     await access(`dist${new URL(ogImage).pathname}`);
     checkedReferences++;
+    if (!doc.querySelector('meta[name="twitter:title"]')?.getAttribute('content')?.trim()) throw new Error(`Missing twitter:title on /${route}`);
+    if (!doc.querySelector('meta[name="twitter:image"]')?.getAttribute('content')?.trim()) throw new Error(`Missing twitter:image on /${route}`);
   }
   const initial = doc.getElementById('initial-state'); if (!initial?.textContent) throw new Error(`No hydration data: /${route}`);
   JSON.parse(initial.textContent);
-  for (const element of Array.from(doc.querySelectorAll('script[src],link[rel=stylesheet],link[rel=modulepreload],img[src],source[srcset],a[download]'))) {
+  for (const element of Array.from(doc.querySelectorAll('script[src],link[rel=stylesheet],link[rel=modulepreload],link[rel=icon],link[rel=apple-touch-icon],link[rel=manifest],img[src],source[srcset],a[download]'))) {
     const reference = element.getAttribute('src') ?? element.getAttribute('href') ?? element.getAttribute('srcset');
     if (!reference || !reference.startsWith('/') || reference.startsWith('//')) continue;
     await access(`dist${reference.split('?')[0]}`); checkedReferences++;

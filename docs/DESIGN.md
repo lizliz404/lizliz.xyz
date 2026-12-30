@@ -38,13 +38,14 @@ layout:
     - activity-heatmap-snake
     - scenic-footer
 rules:
-  - Store the reading theme in localStorage[liz-theme]. The default light scene is a coast and the default dark scene is a city. Either scene can be swapped on the page.
+  - Store the reading theme in localStorage[liz-theme]. Light mode renders the sunlit coast and dark mode renders the twilight city (no river, arched stone viaduct with passing commuter train).
   - Pausey lives inside the project river marquee (`ProjectsMarquee`), never as a dangling note below `#projects`.
   - Koi canvas strictly excludes EVERY `[data-koi-block]` (masthead, connect row, writing, activity, footer) across ALL viewport widths with scroll-synced `measureContent()` and hard positional clamping/reflection.
-  - Render scenes in Canvas 2D. The city is static. Pause coastal animation offscreen and respect reduced motion.
-  - Keep the pixel wordmark solid (supersampled mask, one-cell drop shadow) and clear of the horizon. Repaint once when fonts finish loading. The night coast uses warm charcoal-to-mauve sky and deep teal sea, not cold blue; the scene toggle is a pill button.
+  - Render scenes in Canvas 2D. Pause coastal/city animation offscreen and respect reduced motion.
+  - Keep the pixel wordmark solid (hard mask threshold, one-cell drop shadow, zero sawtooth) and clear of the horizon/skyline. Repaint once when fonts finish loading.
   - Never copy `wl.do`'s full-section `filter: blur()` reveal or unoptimized raster assets.
-  - OG images use English as primary headline (Chinese optional corner sub-label), verified visually at 1200x630.
+  - Brand mark / favicon: Coastal Sun Horizon Stamp (`public/favicon.svg`, multi-size `favicon.ico` 16/32/48, `favicon-32x32.png`, full-bleed square `apple-touch-icon.png` 180, `icon-192.png`, `icon-512.png`, `site.webmanifest`). Sunset sky `#f9dc9e → #d85432`, cream sun `#fff5d9`, deep teal sea `#287274 → #14444d`.
+  - OG images use English as primary headline (Chinese optional corner sub-label), verified visually at 1200×630 and 320px chat preview. Home `og-image.png`: warm paper `#f9f4e9`, Instrument Serif `LizLiz.` + Lora lead over the Bayer-dithered coastal horizon.
 ---
 
 # LizLiz Design Contract (`2026-12-29`)
@@ -55,5 +56,5 @@ rules:
 - **Signature interactions**:
   1. `Koi.tsx` — 实时网格锦鲤，点击空白处显隐；硬碰撞反弹 + 滚动即时同步边界，绝不侵入正文、`#activity` 或页脚。
   2. `HeatmapSnake.tsx` — 真实 GitHub 贡献热力图（`scripts/update-heatmap.mjs` 更新静态 JSON，零运行时后端），自带 BFS 自动巡航 + `Play a round` 可玩穿墙贪吃蛇。
-  3. `HorizonFooter.tsx` 与 `CityScene.ts` — 暖霞海岸与城市列车可单独切换。海景保留日夜版本与点击涟漪。场景不限定未来主题。
-  4. `Delights.tsx` — 手绘 SVG 划痕下划线 + 倾斜便利贴气泡、复制图标变勾 + `role="status"` 无障碍播报、轻声问候轮播（`你好 / Hello`）。
+  3. `HorizonFooter.tsx` 与 `CityScene.ts` — 亮色海岸、暗色暮城高架列车，主题锚定场景；海岸保留点击涟漪，暮城带流星、广播塔呼吸灯与暖光点击波纹。
+  4. `Delights.tsx` — 手绘 SVG 划痕下划线 + 倾斜便利贴气泡、复制图标变勾 + `role="status"` 无障碍播报。
