@@ -6,7 +6,6 @@ export interface ArticleMeta {
   updatedDate: string;
   tags: string[];
   categories: string[];
-  minutes: number;
   words?: number;
   hasAudio?: boolean;
 }

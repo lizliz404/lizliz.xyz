@@ -5,7 +5,7 @@ const date = z.string().check(z.regex(/^\d{4}-\d{2}-\d{2}$/));
 export const articleMetaSchema = z.object({
   slug: z.string().check(z.regex(/^[a-z0-9-]+$/)), title: z.string().check(z.minLength(1)),
   description: z.string(), publishedDate: date, updatedDate: date,
-  tags: z.array(z.string()), categories: z.array(z.string()), minutes: z.number().check(z.int(), z.positive()),
+  tags: z.array(z.string()), categories: z.array(z.string()),
   words: z.optional(z.number().check(z.int(), z.nonnegative())),
   hasAudio: z.optional(z.boolean()),
 });

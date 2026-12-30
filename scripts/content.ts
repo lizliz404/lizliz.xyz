@@ -140,7 +140,7 @@ for (const filename of (await readdir(path.join(root, 'content/articles'))).filt
     slug: filename.replace(/\.md$/, ''), title: meta.title,
     description: meta.description ?? meta.title,
     publishedDate: meta.published_date ?? meta.date, updatedDate: meta.updated_date ?? meta.published_date ?? meta.date,
-    tags: meta.tags, categories: meta.categories, minutes: meta.readingTime ?? Math.max(1, Math.round(words / 350)), words, hasAudio: /\.mp3/i.test(parsed.content), html, headings,
+    tags: meta.tags, categories: meta.categories, words, hasAudio: /\.mp3/i.test(parsed.content), html, headings,
   });
   await writeFile(path.join(output, 'content', `${article.slug}.json`), JSON.stringify(article));
   await writeFile(path.join(output, 'content', filename), raw);
