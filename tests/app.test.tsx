@@ -181,7 +181,7 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(root.textContent).not.toMatch(/更早|相关文章/);
     const related = root.querySelector('#related-heading')!.parentElement!;
     expect(related.querySelector('h2')?.textContent).toBe('相关');
-    expect(related.querySelectorAll('a').length).toBe(6);
+    expect(related.querySelectorAll('a').length).toBe(3);
   });
   it('renders footnotes as numbered links with a notes list, never raw [^n]', async () => {
     const article = articleSchema.parse(JSON.parse(await readFile('.site-public/content/fitbit-air-google-health.json', 'utf8')));
@@ -190,7 +190,7 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(root.querySelector('.prose')?.textContent).not.toMatch(/\[\^\d+\]/);
     expect(root.querySelectorAll('.prose sup.fn a').length).toBeGreaterThan(10);
     expect(root.querySelectorAll('.prose .footnotes li').length).toBeGreaterThan(10);
-    expect(root.querySelectorAll('#related-heading + .related-scroller a').length).toBe(6);
+    expect(root.querySelectorAll('#related-heading + .related-scroller a').length).toBe(3);
   });
   it('renders audio articles with native players and no article-end clutter', async () => {
     const article = articleSchema.parse(JSON.parse(await readFile('.site-public/content/courage.json', 'utf8')));

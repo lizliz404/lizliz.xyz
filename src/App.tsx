@@ -321,7 +321,7 @@ export function App(props: AppProps) {
               </ul>
             </Show>
             {(() => {
-              const related = relatedArticles(catalog.articles, article(), 6);
+              const related = relatedArticles(catalog.articles, article(), 3);
               return <section {...stylex.attrs(s.related)} aria-labelledby="related-heading">
                 <h2 id="related-heading" {...stylex.attrs(s.relatedLabel)}>{t()['articles.related']}</h2>
                 <div class="related-scroller">

@@ -68,8 +68,8 @@ describe('related articles and the 其他 bucket', () => {
   });
   it('ranks shared tags first, fills up to the limit, never includes itself', () => {
     for (const article of catalog.articles) {
-      const related = relatedArticles(catalog.articles, article, 6);
-      expect(related).toHaveLength(6);
+      const related = relatedArticles(catalog.articles, article, 3);
+      expect(related).toHaveLength(3);
       expect(related.some(other => other.slug === article.slug)).toBe(false);
     }
   });
