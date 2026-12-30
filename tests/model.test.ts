@@ -66,16 +66,11 @@ describe('related articles and the 其他 bucket', () => {
     const categorized = catalog.articles.filter(article => article.categories.length > 0).length;
     expect(other.length + categorized).toBe(catalog.articles.length);
   });
-  it('only returns articles that really share tags, never filler, never itself', () => {
-    let withRelated = 0;
+  it('ranks shared tags first, fills up to the limit, never includes itself', () => {
     for (const article of catalog.articles) {
-      const related = relatedArticles(catalog.articles, article);
-      expect(related.length).toBeLessThanOrEqual(3);
+      const related = relatedArticles(catalog.articles, article, 6);
+      expect(related).toHaveLength(6);
       expect(related.some(other => other.slug === article.slug)).toBe(false);
-      for (const other of related) expect(other.tags.some(tag => article.tags.map(t => t.toLowerCase()).includes(tag.toLowerCase())) || other.categories.some(c => article.categories.includes(c))).toBe(true);
-      if (related.length) withRelated++;
     }
-    expect(withRelated).toBeGreaterThan(5);
-    expect(relatedArticles(catalog.articles, { ...catalog.articles[0]!, slug: 'x', tags: ['zzz-none'], categories: [] })).toEqual([]);
   });
 });

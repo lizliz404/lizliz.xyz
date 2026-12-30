@@ -63,15 +63,16 @@ export function filterArticles(articles: ArticleMeta[], query: string, category:
   return articles.filter(article => inCategory(article) && terms.every(term => normalize(`${article.title} ${article.description} ${article.tags.join(' ')}`).includes(term)));
 }
 
-/** Only genuinely shared tags/categories count. No overlap means no "related" at all, never a filler. */
+/** Shared tags/categories rank first; remaining slots are filled with the newest other articles so the end always has cards. */
 export function relatedArticles(articles: ArticleMeta[], current: ArticleMeta, limit = 3) {
   const tags = new Set(current.tags.map(normalize));
   const categories = new Set(current.categories);
-  return articles
-    .filter(article => article.slug !== current.slug)
+  const others = articles.filter(article => article.slug !== current.slug);
+  const ranked = others
     .map(article => ({ article, score: article.tags.filter(tag => tags.has(normalize(tag))).length * 2 + article.categories.filter(category => categories.has(category)).length }))
-    .filter(entry => entry.score > 1)
+    .filter(entry => entry.score > 0)
     .sort((a, b) => b.score - a.score || b.article.publishedDate.localeCompare(a.article.publishedDate))
-    .slice(0, limit)
     .map(entry => entry.article);
+  const rest = others.filter(article => !ranked.includes(article)).sort((a, b) => b.publishedDate.localeCompare(a.publishedDate));
+  return [...ranked, ...rest].slice(0, limit);
 }

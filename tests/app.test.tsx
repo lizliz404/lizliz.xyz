@@ -170,7 +170,7 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(root.textContent).toContain('GTK4 / Vulkan');
     expect(root.querySelector('a[href="/"]')).not.toBeNull();
   });
-  it('renders full article with a real TOC, footnotes, and no prev/next block; related shows only the word 相关', async () => {
+  it('renders full article with a real TOC, footnotes, and no prev/next block; related cards keep, heading is just 相关', async () => {
     const article = articleSchema.parse(JSON.parse(await readFile('.site-public/content/grok-bot.json', 'utf8')));
     const root = document.createElement('div'); document.body.append(root); dispose = render(() => <App path="/articles/grok-bot/" article={article}/>, root); await settle();
     expect(root.querySelectorAll('h1')).toHaveLength(1);
@@ -179,10 +179,9 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(root.querySelectorAll('nav[aria-label="文章目录"] a').length).toBeGreaterThan(2);
     expect(root.querySelector('nav[aria-label="文章导航"]')).toBeNull();
     expect(root.textContent).not.toMatch(/更早|相关文章/);
-    const related = root.querySelector('.reader-related');
-    expect(related?.querySelector('h2')?.textContent).toBe('相关');
-    expect(related?.querySelectorAll('a').length).toBeGreaterThan(0);
-    expect(related?.querySelectorAll('a').length).toBeLessThanOrEqual(3);
+    const related = root.querySelector('#related-heading')!.parentElement!;
+    expect(related.querySelector('h2')?.textContent).toBe('相关');
+    expect(related.querySelectorAll('a').length).toBe(6);
   });
   it('renders footnotes as numbered links with a notes list, never raw [^n]', async () => {
     const article = articleSchema.parse(JSON.parse(await readFile('.site-public/content/fitbit-air-google-health.json', 'utf8')));
@@ -191,7 +190,7 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(root.querySelector('.prose')?.textContent).not.toMatch(/\[\^\d+\]/);
     expect(root.querySelectorAll('.prose sup.fn a').length).toBeGreaterThan(10);
     expect(root.querySelectorAll('.prose .footnotes li').length).toBeGreaterThan(10);
-    expect(root.querySelector('.reader-related')).toBeNull();
+    expect(root.querySelectorAll('#related-heading + .related-scroller a').length).toBe(6);
   });
   it('renders audio articles with native players and no article-end clutter', async () => {
     const article = articleSchema.parse(JSON.parse(await readFile('.site-public/content/courage.json', 'utf8')));

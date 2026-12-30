@@ -321,13 +321,20 @@ export function App(props: AppProps) {
               </ul>
             </Show>
             {(() => {
-              const related = relatedArticles(catalog.articles, article());
-              return <Show when={related.length}>
-                <section class="reader-related" aria-labelledby="related-heading">
-                  <h2 id="related-heading">{t()['articles.related']}</h2>
-                  <ul><For each={related}>{item => <li><a href={`/articles/${item.slug}/`}><strong>{item.title}</strong><span>{item.description}</span></a></li>}</For></ul>
-                </section>
-              </Show>;
+              const related = relatedArticles(catalog.articles, article(), 6);
+              return <section {...stylex.attrs(s.related)} aria-labelledby="related-heading">
+                <h2 id="related-heading" {...stylex.attrs(s.relatedLabel)}>{t()['articles.related']}</h2>
+                <div class="related-scroller">
+                  <div {...stylex.attrs(s.relatedStrip)}>
+                    <For each={related}>{item => (
+                      <a href={`/articles/${item.slug}/`} {...stylex.attrs(s.relatedItem, s.relatedCard)}>
+                        <span {...stylex.attrs(s.relatedTitle)}>{item.title}</span>
+                        <span {...stylex.attrs(s.relatedDesc)}>{item.description}</span>
+                      </a>
+                    )}</For>
+                  </div>
+                </div>
+              </section>;
             })()}
             <a class="reader-top" href="#main" aria-label={say('回到顶部', 'Back to top')} title={say('回到顶部', 'Back to top')}><Icon name="ArrowUp" size="md"/></a>
           </footer>
