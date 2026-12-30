@@ -6,9 +6,9 @@ import { imageSize } from 'image-size';
 import { articleSchema, catalogSchema, type Article } from '../src/model';
 
 const SITE_ORIGIN = 'https://lizliz.xyz';
-const HOME_TITLE = 'LizLiz — 写作与项目';
-const HOME_DESCRIPTION = 'Liz（lizliz404）的个人站。写关于 AI Agent、商业、心理与系统的长文，也做浏览器游戏、桌面工具和开源 skills。';
-const DEFAULT_OG_ALT = 'LizLiz — Essays, tools, and small experiments.';
+const HOME_TITLE = 'LizLiz';
+const HOME_DESCRIPTION = 'Notes and software by Liz.';
+const DEFAULT_OG_ALT = 'LizLiz';
 const TEMPLATE_TITLE = `<title>${HOME_TITLE}</title>`;
 const TEMPLATE_DESC = `<meta name="description" content="${HOME_DESCRIPTION}"/>`;
 
@@ -64,7 +64,7 @@ for (const route of routes) {
     ? `${article.title} — LizLiz`
     : route === '/'
       ? HOME_TITLE
-      : `${route === '/articles/' ? '写作' : route === '/pausey/' ? 'Pausey' : route === '/leafrest/' ? 'Leafrest / 栖页' : '404'} — LizLiz`;
+      : `${route === '/articles/' ? 'Writing' : route === '/pausey/' ? 'Pausey' : route === '/leafrest/' ? 'Leafrest / 栖页' : '404'} — LizLiz`;
   const state = `<script type="application/json" id="initial-state">${JSON.stringify(initial).replaceAll('<', '\\u003c')}</script>`;
   let result = template.replace('<!--app-->', html).replace('<!--state-->', state).replace('</head>', `${hydration}</head>`).replace(TEMPLATE_TITLE, `<title>${escape(title)}</title>`);
   const product = route === '/leafrest/' ? {
@@ -91,7 +91,7 @@ for (const route of routes) {
       description: article
         ? article.description
         : route === '/articles/'
-          ? 'Liz 的长文与研究笔记，涵盖 AI Agent、SaaS 与出海、市场、心理学与系统思考。'
+          ? 'Essays and notes by Liz.'
           : HOME_DESCRIPTION,
       image: '/og-image.png',
       imageAlt: article ? article.title : DEFAULT_OG_ALT,

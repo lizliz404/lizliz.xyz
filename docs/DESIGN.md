@@ -45,7 +45,7 @@ rules:
   - Keep the pixel wordmark solid (hard mask threshold, one-cell drop shadow, zero sawtooth) and clear of the horizon/skyline. Repaint once when fonts finish loading.
   - Never copy `wl.do`'s full-section `filter: blur()` reveal or unoptimized raster assets.
   - Brand mark / favicon: Coastal Sun Horizon Stamp (`public/favicon.svg`, multi-size `favicon.ico` 16/32/48, `favicon-32x32.png`, full-bleed square `apple-touch-icon.png` 180, `icon-192.png`, `icon-512.png`, `site.webmanifest`). Sunset sky `#f9dc9e → #d85432`, cream sun `#fff5d9`, deep teal sea `#287274 → #14444d`.
-  - OG images use English as primary headline (Chinese optional corner sub-label), verified visually at 1200×630 and 320px chat preview. Home `og-image.png`: warm paper `#f9f4e9`, Instrument Serif `LizLiz.` + Lora lead over the Bayer-dithered coastal horizon.
+  - OG images use English (or wordmark-only poster with zero slogan/category list), verified visually at 1200×630 and 320px chat preview. Home `og-image.png`: warm paper `#f9f4e9`, Instrument Serif `LizLiz.` alone over the Bayer-dithered coastal horizon.
 ---
 
 # LizLiz Design Contract (`2026-12-29`)

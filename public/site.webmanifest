@@ -1,7 +1,7 @@
 {
   "name": "LizLiz",
   "short_name": "LizLiz",
-  "description": "Liz（lizliz404）的个人站：AI Agent、商业、心理与系统写作，以及小工具与开源项目。",
+  "description": "Notes and software by Liz.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#f9f4e9",
