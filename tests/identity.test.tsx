@@ -24,24 +24,24 @@ describe('restored typography and Iconoir identity', () => {
     expect(app).not.toMatch(/<svg\b|[↗↓◐◑×−]|<span aria-hidden="true">\+<\/span>/);
     expect(app).not.toMatch(/lucide|heroicons|iconoir-react/);
   });
-  it('uses original Instrument Serif + Lora + Poppins with explicit CJK sans fallback and bold headings', async () => {
+  it('uses Lora + Poppins with explicit CJK sans fallback and bold headings', async () => {
     const css = await readFile('src/global.css', 'utf8');
     const styles = await readFile('src/styles.ts', 'utf8');
     expect(css).toContain('--font-body:Lora,MainBodyFallback,var(--cjk-sans)');
     expect(css).toContain('--font-ui:Poppins,MainUiFallback,var(--cjk-sans)');
-    expect(css).toContain('--font-display:"Instrument Serif",MainDisplayFallback,var(--cjk-sans)');
+    expect(css).toContain('--font-display:Lora,MainBodyFallback,var(--cjk-sans)');
     expect(css).toContain('"Noto Sans CJK SC"');
     expect(css).not.toMatch(/Inter|Geist Serif/);
     expect(styles).toContain("readerTitle: { fontFamily: 'var(--font-reader-title)'");
     expect(styles).toMatch(/readerTitle:[^\n]*fontWeight: 600/);
     expect(styles).toMatch(/pageTitle:[^\n]*fontWeight: 600/);
   });
-  it('ships self-hosted Instrument Serif, Lora, and Poppins Latin woff2 files', async () => {
+  it('ships self-hosted Lora, and Poppins Latin woff2 files', async () => {
     const css = await readFile('assets/fonts/fonts.css', 'utf8');
     const files = [...css.matchAll(/url\(['"]?\/fonts\/([^'")]+)['"]?\)/g)].map(match => match[1]);
-    expect(files).toHaveLength(6);
+    expect(files).toHaveLength(5);
     for (const file of files) expect((await readFile(`assets/fonts/${file}`)).subarray(0, 4).toString()).toBe('wOF2');
-    expect(css).toContain("font-family: 'Instrument Serif'");
+    expect(css).not.toContain('Instrument Serif');
     expect(css).toContain("font-family: 'Lora'");
     expect(css).toContain("font-family: 'Poppins'");
     expect(css).not.toMatch(/fonts\.gstatic\.com|Inter|Geist/);

@@ -325,14 +325,11 @@ export function App(props: AppProps) {
               return <Show when={related.length}>
                 <section class="reader-related" aria-labelledby="related-heading">
                   <h2 id="related-heading">{t()['articles.related']}</h2>
-                  <ul><For each={related}>{item => <li><a href={`/articles/${item.slug}/`}>{item.title}</a></li>}</For></ul>
+                  <ul><For each={related}>{item => <li><a href={`/articles/${item.slug}/`}><strong>{item.title}</strong><span>{item.description}</span></a></li>}</For></ul>
                 </section>
               </Show>;
             })()}
-            <div class="reader-end-links">
-              <a href="/articles/"><Icon name="ArrowLeft" size="sm"/><span>{say('全部文章', 'All articles')}</span></a>
-              <a href="#main"><Icon name="ArrowUp" size="sm"/><span>{say('回到顶部', 'Back to top')}</span></a>
-            </div>
+            <a class="reader-top" href="#main" aria-label={say('回到顶部', 'Back to top')} title={say('回到顶部', 'Back to top')}><Icon name="ArrowUp" size="md"/></a>
           </footer>
         </article>
       )}</Show>

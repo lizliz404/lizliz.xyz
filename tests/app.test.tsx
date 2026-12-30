@@ -69,10 +69,10 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     const root = await mount('/');
     const pause = root.querySelector<HTMLButtonElement>('[data-snake-pause]')!;
     const play = root.querySelector<HTMLButtonElement>('[data-snake-play]')!;
-    expect(pause.getAttribute('aria-label')).toBe('暂停');
+    expect(pause.getAttribute('aria-label')).toBe('继续'); // snake is off by default
     expect(play.getAttribute('aria-label')).toBe('玩一局');
     pause.click(); await settle();
-    expect(pause.getAttribute('aria-label')).toBe('继续');
+    expect(pause.getAttribute('aria-label')).toBe('暂停');
     play.click(); await settle();
     expect(play.getAttribute('aria-label')).toBe('重开');
     expect(pause.getAttribute('aria-label')).toBe('回到自动');

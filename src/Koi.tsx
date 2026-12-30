@@ -271,7 +271,7 @@ export function Koi() {
       const minSide = Math.min(width, height);
       const baseLen = clamp(minSide * 0.44, 195, 330);
       const wide = width >= DESKTOP_GUTTER_MIN_W;
-      const count = wide ? 2 : 1;
+      const count = 1;
       const spawns: [number, number, number][] = wide
         ? [[0.11, 0.44, -0.35], [0.89, 0.58, 2.75]]
         : [[0.5, 0.24, 0.2]];

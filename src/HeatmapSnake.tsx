@@ -38,7 +38,7 @@ const adjacent = (a: [number, number], b: [number, number]) => Math.abs(a[0] - b
 export function HeatmapSnake(props: { isZh: boolean }) {
   let rootRef: HTMLDivElement | undefined;
   let boardRef: HTMLDivElement | undefined;
-  const [action, setAction] = createSignal<'pause' | 'resume' | 'back' | 'reduced'>('pause');
+  const [action, setAction] = createSignal<'pause' | 'resume' | 'back' | 'reduced'>('resume');
   const pauseLabel = () => ({
     pause: props.isZh ? '暂停' : 'Pause snake',
     resume: props.isZh ? '继续' : 'Resume snake',
@@ -83,7 +83,7 @@ export function HeatmapSnake(props: { isZh: boolean }) {
     let headingDeg = 0;
     let grew = false;
     let mode: 'auto' | 'game' = 'auto';
-    let paused = false;
+    let paused = true; // default: static heatmap, user opts in
     let visible = false;
     let destroyed = false;
     let raf = 0;

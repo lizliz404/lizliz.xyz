@@ -1,12 +1,5 @@
 /* Self-hosted Google Fonts Latin subsets (SIL OFL 1.1); CJK falls back to clean OS sans-serif. */
 @font-face {
-  font-family: 'Instrument Serif';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/instrument-serif-latin-400-normal.woff2') format('woff2');
-}
-@font-face {
   font-family: 'Lora';
   font-style: normal;
   font-weight: 400;
