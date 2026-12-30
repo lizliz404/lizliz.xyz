@@ -11,7 +11,6 @@ const zh: Translations = {
   "section.activity": "动态",
 
   "articles.back": "← 文章",
-  "articles.min_read": "分钟阅读",
   "articles.related": "相关",
 
   "pausey.lede": "Pausey 在 Omarchy 上记录桌面活跃时间，到点用全屏画面提醒你休息。用麦克风时可以自动推迟提醒。",

@@ -158,7 +158,7 @@ export function App(props: AppProps) {
           <div>
             <a href={`/articles/${article.slug}/`} {...stylex.attrs(s.articleTitle)}>{article.title}</a>
             <p {...stylex.attrs(s.description)}>{article.description}</p>
-            <time {...stylex.attrs(s.dateMobile)} datetime={article.publishedDate}>{shortDate(article.publishedDate)} · {article.minutes} {say('分钟', 'min')}</time>
+            <time {...stylex.attrs(s.dateMobile)} datetime={article.publishedDate}>{shortDate(article.publishedDate)}{article.words ? ` · ${formatWords(article.words, isZh())}` : ''}</time>
           </div>
         </li>
       )}</For>
@@ -193,7 +193,7 @@ export function App(props: AppProps) {
                   <p class="ix-desc">{article.description}</p>
                   <p class="ix-meta">
                     <time datetime={article.publishedDate}>{article.publishedDate.slice(5)}</time>
-                    <span>{article.minutes} {say('分钟', 'min')}</span>
+                    <Show when={article.words}>{words => <span>{formatWords(words(), isZh())}</span>}</Show>
                     <Show when={article.hasAudio}><span class="ix-audio"><Icon name="SoundHigh" size="sm"/>{say('含音频', 'Audio')}</span></Show>
                     <Show when={article.categories[0]}><span>{article.categories[0]}</span></Show>
                   </p>
@@ -303,23 +303,22 @@ export function App(props: AppProps) {
           <h1 {...stylex.attrs(s.readerTitle)}>{article().title}</h1>
           <div {...stylex.attrs(s.readerMeta)}>
             <time datetime={article().publishedDate}>{article().publishedDate}</time>
-            <span>{article().minutes} {t()['articles.min_read']}</span>
             <Show when={article().words}>{words => <span>{formatWords(words(), isZh())}</span>}</Show>
             <Show when={article().hasAudio}><span class="ix-audio"><Icon name="SoundHigh" size="sm"/>{say('含音频', 'Audio')}</span></Show>
             <Show when={article().updatedDate !== article().publishedDate}><span>{say('更新', 'Updated')} {article().updatedDate}</span></Show>
           </div>
           <p {...stylex.attrs(s.readerLede)}>{article().description}</p>
+          <Show when={article().tags.length}>
+            <ul class="reader-tags" aria-label={say('标签', 'Tags')}>
+              <For each={article().tags.slice(0, 6)}>{tag => <li><a href={`/articles/?q=${encodeURIComponent(tag)}`}>{tag}</a></li>}</For>
+            </ul>
+          </Show>
           {(() => {
             const headings = article().headings.filter(h => h.depth <= 3);
             return <Show when={headings.length > 2}><ArticleToc headings={headings} isZh={isZh()}/></Show>;
           })()}
           <div class="prose" innerHTML={article().html}/>
           <footer class="reader-end">
-            <Show when={article().tags.length}>
-              <ul class="reader-tags" aria-label={say('标签', 'Tags')}>
-                <For each={article().tags.slice(0, 6)}>{tag => <li><a href={`/articles/?q=${encodeURIComponent(tag)}`}>{tag}</a></li>}</For>
-              </ul>
-            </Show>
             {(() => {
               const related = relatedArticles(catalog.articles, article(), 3);
               return <section {...stylex.attrs(s.related)} aria-labelledby="related-heading">
