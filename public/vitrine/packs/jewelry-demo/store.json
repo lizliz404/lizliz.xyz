@@ -23,20 +23,20 @@
     "priceCents": 1800
   },
   "theme": {
-    "canvasBg": "#252A2B",
-    "ink": "#EAE0CD",
-    "mutedInk": "#A7BCC7",
-    "accent": "#EAE0CD",
-    "accentInk": "#252A2B",
-    "surface": "#2E3436",
-    "border": "#40494B",
+    "canvasBg": "#F2EBDC",
+    "ink": "#203C32",
+    "mutedInk": "#546A61",
+    "accent": "#203C32",
+    "accentInk": "#F2EBDC",
+    "surface": "#F8F4EA",
+    "border": "#DDD4C2",
     "displayFont": "\"Newsreader\", Georgia, serif",
     "bodyFont": "\"IBM Plex Sans\", -apple-system, BlinkMacSystemFont, sans-serif",
     "monoFont": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, monospace",
     "radiusCta": "4px",
     "radiusPill": "4px",
     "radiusSurface": "6px",
-    "layoutVariant": "gallery-pedestal"
+    "layoutVariant": "editorial-rail"
   },
   "filterGroups": [
     {

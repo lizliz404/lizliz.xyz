@@ -1,8 +1,72 @@
 {
   "schemaVersion": "1.0.0",
   "packId": "jewelry-demo",
-  "updatedAt": "2026-12-29T20:42:23.964Z",
+  "updatedAt": "2026-12-30T08:48:26.170Z",
   "assets": [
+    {
+      "id": "model-stack-01-d",
+      "kind": "glb-3d",
+      "uri": "media/pieces/stack-01-d.glb",
+      "status": "active",
+      "provenance": {
+        "generator": "blender-pbr",
+        "createdAt": "2026-12-29T21:37:43.931Z",
+        "sourceFile": "scripts/blender/build_piece_studies.py"
+      },
+      "metrics": {
+        "bytes": 126368,
+        "sha256": "36a4ea41c7b4a286df1a9fdf22695d430a2fcf9726abdeefdc037f1e2a9938c2"
+      },
+      "stillUri": "media/pieces/stack-01-d.webp"
+    },
+    {
+      "id": "model-stack-02-c",
+      "kind": "glb-3d",
+      "uri": "media/pieces/stack-02-c.glb",
+      "status": "active",
+      "provenance": {
+        "generator": "blender-pbr",
+        "createdAt": "2026-12-29T21:37:44.031Z",
+        "sourceFile": "scripts/blender/build_piece_studies.py"
+      },
+      "metrics": {
+        "bytes": 83412,
+        "sha256": "1ae1f667ebb95954f3f3ea4b7b837a9dedd47ad5eb4fb8c0a749c3b8251acca0"
+      },
+      "stillUri": "media/pieces/stack-02-c.webp"
+    },
+    {
+      "id": "model-stack-02-d",
+      "kind": "glb-3d",
+      "uri": "media/pieces/stack-02-d.glb",
+      "status": "active",
+      "provenance": {
+        "generator": "blender-pbr",
+        "createdAt": "2026-12-29T21:37:44.117Z",
+        "sourceFile": "scripts/blender/build_piece_studies.py"
+      },
+      "metrics": {
+        "bytes": 81756,
+        "sha256": "e2e001d006531c3cf7cd907702168a9f9f48e0e9bdc5884bc5a9a07a467c86cd"
+      },
+      "stillUri": "media/pieces/stack-02-d.webp"
+    },
+    {
+      "id": "model-stack-03-a",
+      "kind": "glb-3d",
+      "uri": "media/pieces/stack-03-a.glb",
+      "status": "active",
+      "provenance": {
+        "generator": "blender-pbr",
+        "createdAt": "2026-12-29T21:37:44.204Z",
+        "sourceFile": "scripts/blender/build_piece_studies.py"
+      },
+      "metrics": {
+        "bytes": 404224,
+        "sha256": "88675b0bd88dcc44a19cd271aaca2e265beba34675b7da95510ef417a45361d5"
+      },
+      "stillUri": "media/pieces/stack-03-a.webp"
+    },
     {
       "id": "piece-stack-01-a",
       "kind": "studio-photo",

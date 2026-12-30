@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "packId": "apparel-demo",
-  "updatedAt": "2026-12-29T20:42:23.964Z",
+  "updatedAt": "2026-12-30T08:48:25.599Z",
   "assets": [
     {
       "id": "look-01",
@@ -98,6 +98,70 @@
         "bytes": 661953,
         "sha256": "4b089ca4c4c049eb103be2b0ae9351075d060b1222d34fe22021c459219a2e10"
       }
+    },
+    {
+      "id": "model-look-01-d",
+      "kind": "glb-3d",
+      "uri": "media/pieces/look-01-d.glb",
+      "status": "active",
+      "provenance": {
+        "generator": "blender-pbr",
+        "createdAt": "2026-12-29T21:37:43.391Z",
+        "sourceFile": "scripts/blender/build_piece_studies.py"
+      },
+      "metrics": {
+        "bytes": 276528,
+        "sha256": "99884e4024fd0636064423f5bca9f7134cc6c2ae0c1438a5246b1aaff5b6032a"
+      },
+      "stillUri": "media/pieces/look-01-d.webp"
+    },
+    {
+      "id": "model-look-02-d",
+      "kind": "glb-3d",
+      "uri": "media/pieces/look-02-d.glb",
+      "status": "active",
+      "provenance": {
+        "generator": "blender-pbr",
+        "createdAt": "2026-12-29T21:37:43.535Z",
+        "sourceFile": "scripts/blender/build_piece_studies.py"
+      },
+      "metrics": {
+        "bytes": 225392,
+        "sha256": "184a266d2472f31e3cb82db550d309fb17e13dc55443dc8cfa1709b0563189fd"
+      },
+      "stillUri": "media/pieces/look-02-d.webp"
+    },
+    {
+      "id": "model-look-03-d",
+      "kind": "glb-3d",
+      "uri": "media/pieces/look-03-d.glb",
+      "status": "active",
+      "provenance": {
+        "generator": "blender-pbr",
+        "createdAt": "2026-12-29T21:37:43.664Z",
+        "sourceFile": "scripts/blender/build_piece_studies.py"
+      },
+      "metrics": {
+        "bytes": 614888,
+        "sha256": "dc2152d4e526da717eb9a205ee5a47ec4d88582c8bfd2152d71367ad8638a2aa"
+      },
+      "stillUri": "media/pieces/look-03-d.webp"
+    },
+    {
+      "id": "model-look-06-d",
+      "kind": "glb-3d",
+      "uri": "media/pieces/look-06-d.glb",
+      "status": "active",
+      "provenance": {
+        "generator": "blender-pbr",
+        "createdAt": "2026-12-29T21:37:43.770Z",
+        "sourceFile": "scripts/blender/build_piece_studies.py"
+      },
+      "metrics": {
+        "bytes": 190376,
+        "sha256": "657bb7c122b0e36bc760d50c3781a38c7b01456aa618e22ce9d7d4de84059ac4"
+      },
+      "stillUri": "media/pieces/look-06-d.webp"
     },
     {
       "id": "piece-look-01-a",
