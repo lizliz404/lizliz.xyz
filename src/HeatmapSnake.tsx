@@ -1,4 +1,5 @@
-import { createEffect, For } from 'solid-js';
+import { createEffect, createSignal, For } from 'solid-js';
+import { Icon } from './Icon';
 import heatmapData from './generated/github-heatmap.json';
 
 interface ContributionDay {
@@ -12,7 +13,6 @@ interface ContributionWeek {
 }
 interface HeatmapDataset {
   username: string;
-  updatedAt: string;
   total: number;
   weeks: ContributionWeek[];
 }
@@ -38,6 +38,16 @@ const adjacent = (a: [number, number], b: [number, number]) => Math.abs(a[0] - b
 export function HeatmapSnake(props: { isZh: boolean }) {
   let rootRef: HTMLDivElement | undefined;
   let boardRef: HTMLDivElement | undefined;
+  const [action, setAction] = createSignal<'pause' | 'resume' | 'back' | 'reduced'>('pause');
+  const pauseLabel = () => ({
+    pause: props.isZh ? '暂停' : 'Pause snake',
+    resume: props.isZh ? '继续' : 'Resume snake',
+    back: props.isZh ? '回到自动' : 'Back to animation',
+    reduced: props.isZh ? '已减弱动态' : 'Motion reduced',
+  })[action()];
+  const playLabel = () => action() === 'back'
+    ? (props.isZh ? '重开' : 'Restart round')
+    : (props.isZh ? '玩一局' : 'Play a round');
 
   createEffect(() => props.isZh, zh => {
     const root = rootRef;
@@ -48,20 +58,12 @@ export function HeatmapSnake(props: { isZh: boolean }) {
     const bodyGroup = root.querySelector<SVGGElement>('[data-snake-body]');
     const headGroup = root.querySelector<SVGGElement>('[data-snake-head]');
     const foodEl = root.querySelector<SVGCircleElement>('[data-snake-food]');
-    const pauseBtn = root.querySelector<HTMLButtonElement>('[data-snake-pause]');
-    const playBtn = root.querySelector<HTMLButtonElement>('[data-snake-play]');
     const controlsEl = root.querySelector<HTMLDivElement>('[data-snake-controls]');
     const statusEl = root.querySelector<HTMLSpanElement>('[data-snake-status]');
-    if (!bodyGroup || !headGroup || !foodEl || !pauseBtn || !playBtn || !controlsEl || !statusEl) return;
+    if (!bodyGroup || !headGroup || !foodEl || !controlsEl || !statusEl) return;
 
     const t = {
-      play: zh ? '玩一局' : 'Play a round',
-      restart: zh ? '重开' : 'Restart round',
-      pause: zh ? '暂停' : 'Pause snake',
-      resume: zh ? '继续' : 'Resume snake',
-      back: zh ? '回到自动' : 'Back to animation',
-      reduced: zh ? '已减弱动态' : 'Motion reduced',
-      hint: zh ? '用方向键或下方按钮控制，四边穿墙。' : 'Use arrow keys or the controls. Edges wrap around.',
+      hint: zh ? '四边穿墙，吃到果子会变长。' : 'Edges wrap around. Eat dots to grow.',
       score: (p: number, len: number) => zh ? `吃到 ${p} 颗 · 长度 ${len}` : `${p} collected · length ${len}`,
       over: (p: number) => zh ? `结束 · 共吃到 ${p} 颗，再来一局？` : `Round over · ${p} collected. Play another?`,
     };
@@ -205,8 +207,6 @@ export function HeatmapSnake(props: { isZh: boolean }) {
     const endGame = () => {
       paused = true;
       statusEl.textContent = t.over(score);
-      playBtn.textContent = t.restart;
-      pauseBtn.textContent = t.back;
     };
 
     const stepAuto = () => {
@@ -309,6 +309,7 @@ export function HeatmapSnake(props: { isZh: boolean }) {
     };
 
     const refreshLoop = () => {
+      setAction(mode === 'game' ? 'back' : motionMq.matches ? 'reduced' : paused ? 'resume' : 'pause');
       cancelAnimationFrame(raf);
       raf = 0;
       lastTs = 0;
@@ -317,11 +318,8 @@ export function HeatmapSnake(props: { isZh: boolean }) {
         curPts = [];
         syncBody([]);
         restoreCells();
-        pauseBtn.disabled = true;
-        pauseBtn.textContent = t.reduced;
         return;
       }
-      pauseBtn.disabled = false;
       if (paused || !visible || document.hidden || motionMq.matches) return;
       if (mode === 'auto' && !autoSnake.length) resetAuto();
       raf = requestAnimationFrame(loop);
@@ -349,8 +347,6 @@ export function HeatmapSnake(props: { isZh: boolean }) {
         gameSnake = [[3, 3], [2, 3], [1, 3]];
         placeFood();
         controlsEl.hidden = false;
-        playBtn.textContent = t.restart;
-        pauseBtn.textContent = t.back;
         statusEl.textContent = t.hint;
         setSnake(gameSnake, false, true);
         board.focus({ preventScroll: true });
@@ -361,12 +357,9 @@ export function HeatmapSnake(props: { isZh: boolean }) {
           paused = false;
           accMs = 0;
           controlsEl.hidden = true;
-          playBtn.textContent = t.play;
-          pauseBtn.textContent = t.pause;
           resetAuto();
         } else {
           paused = !paused;
-          pauseBtn.textContent = paused ? t.resume : t.pause;
         }
         refreshLoop();
       } else {
@@ -384,15 +377,11 @@ export function HeatmapSnake(props: { isZh: boolean }) {
         paused = false;
         accMs = 0;
         controlsEl.hidden = true;
-        playBtn.textContent = t.play;
-        pauseBtn.textContent = t.pause;
         resetAuto();
         refreshLoop();
       }
     };
 
-    pauseBtn.textContent = t.pause;
-    playBtn.textContent = t.play;
     statusEl.textContent = t.hint;
 
     const io = typeof IntersectionObserver !== 'undefined'
@@ -466,20 +455,44 @@ export function HeatmapSnake(props: { isZh: boolean }) {
       <div class="heatmap-meta">
         <span class="heatmap-count">
           <strong>{DATA.total.toLocaleString()}</strong>{' '}
-          {props.isZh ? `次贡献 · 更新于 ${DATA.updatedAt}` : `contributions · Updated ${DATA.updatedAt}`}
+          {props.isZh ? '次贡献' : 'contributions'}
         </span>
         <div class="heatmap-actions">
-          <button type="button" class="heatmap-btn" data-snake-pause="true">{props.isZh ? '暂停' : 'Pause snake'}</button>
-          <button type="button" class="heatmap-btn heatmap-btn-accent" data-snake-play="true">{props.isZh ? '玩一局' : 'Play a round'}</button>
+          <button type="button" class="heatmap-btn" data-snake-pause="true" disabled={action() === 'reduced'} aria-label={pauseLabel()} title={pauseLabel()}>
+            <Icon name={action() === 'back' ? 'Undo' : action() === 'resume' ? 'Play' : 'Pause'} size="md"/>
+          </button>
+          <button type="button" class="heatmap-btn heatmap-btn-accent" data-snake-play="true" aria-label={playLabel()} title={playLabel()}>
+            <Icon name={action() === 'back' ? 'Restart' : 'Gamepad'} size="md"/>
+          </button>
         </div>
       </div>
       <div class="heatmap-dpad-row" data-snake-controls="true" hidden>
-        <span class="heatmap-status" data-snake-status="true" role="status"></span>
-        <div class="heatmap-dpad">
-          <button type="button" data-snake-direction="up" aria-label="Move up">↑</button>
-          <button type="button" data-snake-direction="left" aria-label="Move left">←</button>
-          <button type="button" data-snake-direction="down" aria-label="Move down">↓</button>
-          <button type="button" data-snake-direction="right" aria-label="Move right">→</button>
+        <div class="heatmap-status-group">
+          <span class="heatmap-status-line">
+            <span class="heatmap-status-dot" aria-hidden="true"/>
+            <span class="heatmap-status" data-snake-status="true" role="status"></span>
+          </span>
+          <span class="heatmap-keys-hint" aria-hidden="true">
+            <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd>
+            <span class="heatmap-keys-sep">·</span>
+            <kbd>Esc</kbd>
+            <span>{props.isZh ? '退出' : 'exit'}</span>
+          </span>
+        </div>
+        <div class="heatmap-dpad" role="group" aria-label={props.isZh ? '方向控制' : 'Directional pad'}>
+          <button type="button" class="dpad-arm dpad-up" data-snake-direction="up" aria-label={props.isZh ? '向上' : 'Move up'}>
+            <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2.2 8.4 7.6H1.6Z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" class="dpad-arm dpad-left" data-snake-direction="left" aria-label={props.isZh ? '向左' : 'Move left'}>
+            <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 5 7.6 1.6v6.8Z" fill="currentColor"/></svg>
+          </button>
+          <span class="dpad-center" aria-hidden="true"/>
+          <button type="button" class="dpad-arm dpad-right" data-snake-direction="right" aria-label={props.isZh ? '向右' : 'Move right'}>
+            <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M7.8 5 2.4 1.6v6.8Z" fill="currentColor"/></svg>
+          </button>
+          <button type="button" class="dpad-arm dpad-down" data-snake-direction="down" aria-label={props.isZh ? '向下' : 'Move down'}>
+            <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 7.8 8.4 2.4H1.6Z" fill="currentColor"/></svg>
+          </button>
         </div>
       </div>
     </div>

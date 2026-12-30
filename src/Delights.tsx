@@ -122,30 +122,3 @@ export function ThemeToggle(props: { theme: 'light' | 'dark'; onToggle: () => vo
     </button>
   );
 }
-
-/**
- * Whisper-light rotating greeting cue (pauses when hidden or reduced-motion).
- */
-export function GreetingCue(props: { words: readonly string[] }) {
-  const [index, setIndex] = createSignal(0);
-  createEffect(() => props.words, words => {
-    if (words.length < 2) return;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let timer = 0;
-    const setup = () => {
-      window.clearInterval(timer);
-      if (mq.matches) { setIndex(0); return; }
-      timer = window.setInterval(() => {
-        if (!document.hidden) setIndex(i => (i + 1) % words.length);
-      }, 3200);
-    };
-    setup();
-    mq.addEventListener('change', setup);
-    return () => { window.clearInterval(timer); mq.removeEventListener('change', setup); };
-  });
-  return (
-    <span class="greeting-cue" aria-hidden="true">
-      <span class="greeting-word" data-key={index()}>{props.words[index() % props.words.length]}</span>
-    </span>
-  );
-}

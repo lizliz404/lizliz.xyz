@@ -20,7 +20,7 @@ export const s = stylex.create({
   homeSection: { marginTop: { default: 88, '@media (max-width: 600px)': 68 } },
   sectionHeader: { display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 18, marginBottom: { default: 20, '@media (max-width: 600px)': 18 } },
   sectionTitle: { fontFamily: 'var(--font-ui)', fontSize: 16, color: 'var(--ink)', fontWeight: 600, lineHeight: 1.4, margin: 0 },
-  sectionMore: { fontFamily: 'var(--font-ui)', fontSize: 13, color: 'var(--secondary)', textDecoration: 'none' },
+  sectionMore: { display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: 'var(--font-ui)', fontSize: 13, color: 'var(--secondary)', textDecoration: 'none' },
   heading: { fontFamily: 'var(--font-ui)', fontSize: { default: 20, '@media (max-width: 600px)': 18 }, color: 'var(--ink)', fontWeight: 600, lineHeight: 1.4, margin: 0 },
   small: { fontSize: 13, color: 'var(--secondary)', lineHeight: 1.7 },
   description: { fontSize: 14, color: 'var(--secondary)', lineHeight: { default: 1.8, '@media (max-width: 600px)': 1.85 }, marginTop: 10, marginBottom: 0, maxWidth: 640 },

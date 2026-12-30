@@ -47,7 +47,10 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(root.querySelector('footer canvas')).not.toBeNull();
     expect(root.querySelector('header nav a[href="https://github.com/lizliz404/agent-skills"]')).not.toBeNull();
     expect(root.querySelector('header nav a[href="https://brainrush.run/"]')?.textContent).toBe('brainrush.run');
-    expect(root.querySelector('header a[href="https://github.com/lizliz404"] svg')).not.toBeNull();
+    expect(root.querySelectorAll('a[href="https://github.com/lizliz404"]')).toHaveLength(1);
+    expect(root.querySelector('#activity a[href="https://github.com/lizliz404"] svg')).not.toBeNull();
+    expect(root.querySelector('.greeting-cue')).toBeNull();
+    expect(root.querySelector('.heatmap-count')?.textContent).not.toMatch(/更新于|Updated/);
     expect(root.querySelector('header a[href="https://x.com/lizliz404"] svg')).not.toBeNull();
     expect(root.querySelector('header a[href="/rss.xml"] svg')).not.toBeNull();
     expect(root.querySelector('header a[href="https://okjk.co/znTaA1"] img[src="/assets/icons/social/jike-icon.jpg"]')).not.toBeNull();
@@ -61,6 +64,24 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(root.textContent).not.toContain('在杭州');
     expect(root.textContent).not.toContain('HoloPinch');
     expect(root.textContent).not.toMatch(/已经上线|想通一件|Solid 2|StyleX|UI SDK/);
+  });
+  it('keeps snake controls icon-only and labels each action', async () => {
+    const root = await mount('/');
+    const pause = root.querySelector<HTMLButtonElement>('[data-snake-pause]')!;
+    const play = root.querySelector<HTMLButtonElement>('[data-snake-play]')!;
+    expect(pause.getAttribute('aria-label')).toBe('暂停');
+    expect(play.getAttribute('aria-label')).toBe('玩一局');
+    pause.click(); await settle();
+    expect(pause.getAttribute('aria-label')).toBe('继续');
+    play.click(); await settle();
+    expect(play.getAttribute('aria-label')).toBe('重开');
+    expect(pause.getAttribute('aria-label')).toBe('回到自动');
+    for (const button of [play, pause]) {
+      expect(button.textContent?.trim()).toBe('');
+      expect(button.querySelector('svg')).not.toBeNull();
+    }
+    pause.click(); await settle();
+    expect(play.getAttribute('aria-label')).toBe('玩一局');
   });
   it('filters real article metadata with flat category pills and updates shareable URL', async () => {
     const root = await mount('/articles/');
@@ -98,12 +119,8 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(document.documentElement.dataset.theme).toBe('dark');
     expect(localStorage.getItem('liz-theme')).toBe('dark');
     const stage = root.querySelector('.horizon-stage');
-    const swap = root.querySelector<HTMLButtonElement>('.horizon-brand button');
+    expect(root.querySelector('.horizon-brand button')).toBeNull();
     expect(stage?.getAttribute('data-scene')).toBe('city');
-    swap?.click(); await settle();
-    expect(stage?.getAttribute('data-scene')).toBe('coast');
-    expect(document.documentElement.dataset.theme).toBe('dark');
-    swap?.click(); await settle();
     clickNamed(root, 'Switch to light theme'); await settle();
     expect(stage?.getAttribute('data-scene')).toBe('coast');
     expect(document.documentElement.dataset.theme).toBeUndefined();

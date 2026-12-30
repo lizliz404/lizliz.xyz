@@ -10,7 +10,7 @@ import { Koi } from './Koi';
 import { ProjectsMarquee } from './ProjectsMarquee';
 import { HeatmapSnake } from './HeatmapSnake';
 import { HorizonFooter } from './HorizonFooter';
-import { GreetingCue, ScribbleLink, ThemeToggle } from './Delights';
+import { ScribbleLink, ThemeToggle } from './Delights';
 import { LeafrestPage } from './LeafrestPage';
 import { PauseyPage } from './PauseyPage';
 
@@ -168,7 +168,6 @@ export function App(props: AppProps) {
           <Show when={isHome} fallback={<a href="/" {...stylex.attrs(s.brand)} aria-label="LizLiz — Home">LizLiz</a>}>
             <h1 {...stylex.attrs(s.brandHeading)}><a href="/" {...stylex.attrs(s.brand)}>LizLiz</a></h1>
           </Show>
-          <Show when={isHome}><GreetingCue words={isZh() ? ['你好', 'Hello'] : ['Hello', '你好']}/></Show>
         </div>
         <div {...stylex.attrs(s.navGroup)}>
           <nav aria-label={t()['nav.primary']} {...stylex.attrs(s.nav)}>
@@ -182,7 +181,6 @@ export function App(props: AppProps) {
       </div>
       <Show when={isHome}>
         <div {...stylex.attrs(s.shell, s.connectRow)} data-koi-block>
-          <a href="https://github.com/lizliz404" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.connectLink)}><Icon name="Github" size="md"/><span>GitHub</span></a>
           <a href="https://x.com/lizliz404" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.connectLink)}><Icon name="X" size="md"/><span>X</span></a>
           <a href="https://okjk.co/znTaA1" target="_blank" rel="noopener noreferrer" {...stylex.attrs(s.connectLink)}><img src="/assets/icons/social/jike-icon.jpg" alt="" width="16" height="16" {...stylex.attrs(s.socialIcon)}/><span>{say('即刻', 'Jike')}</span></a>
           <a href="/rss.xml" {...stylex.attrs(s.connectLink)}><Icon name="RssFeed" size="md"/><span>RSS</span></a>
@@ -212,7 +210,7 @@ export function App(props: AppProps) {
           <div {...stylex.attrs(s.sectionHeader)}>
             <h2 id="activity-heading" {...stylex.attrs(s.sectionTitle)}>{t()['section.activity']}</h2>
             <ScribbleLink href="https://github.com/lizliz404" color="jade" note="@lizliz404" external>
-              <span {...stylex.attrs(s.sectionMore)}>GitHub</span>
+              <span {...stylex.attrs(s.sectionMore)}><Icon name="Github" size="sm"/><span>GitHub</span></span>
             </ScribbleLink>
           </div>
           <HeatmapSnake isZh={isZh()}/>
