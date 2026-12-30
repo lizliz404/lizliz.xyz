@@ -10,8 +10,6 @@ const en = {
 
   "articles.back": "← Articles",
   "articles.min_read": "min read",
-  "articles.nav_older": "Older",
-  "articles.nav_newer": "Newer",
   "articles.related": "Related",
 
   "pausey.lede": "Pausey tracks active desktop time on Omarchy and shows a full-screen break when it is time to rest. Reminders can be deferred automatically while the microphone is in use.",

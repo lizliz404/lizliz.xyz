@@ -32,6 +32,69 @@ const frontmatter = z.object({
 const articles = [];
 const sourceDigests: Record<string, string> = {};
 const escapeAttribute = (text: string) => text.replaceAll('&', '&amp;').replaceAll('\"', '&quot;').replaceAll('<', '&lt;');
+const isAudio = (href: string) => /\.mp3(?:[?#].*)?$/i.test(href);
+const sameTitle = (a: string, b: string) => a.replace(/[\s"'“”]/g, '').toLowerCase() === b.replace(/[\s"'“”]/g, '').toLowerCase();
+
+/**
+ * Markdown the reader actually needs but `marked` does not do: [^n] footnotes, ==highlight==,
+ * and a leading H1 that repeats the page title. Fenced code is never touched.
+ */
+function prepareMarkdown(content: string, title: string) {
+  const lines = content.replace(/\r\n/g, '\n').split('\n');
+  const first = lines.findIndex(line => line.trim() !== '');
+  const leading = first >= 0 ? /^#\s+(.+?)\s*$/.exec(lines[first] ?? '') : null;
+  if (leading && sameTitle(leading[1] ?? '', title)) lines.splice(first, 1);
+
+  type Line = { text: string; kind: 'blank' | 'text' | 'heading' | 'def' | 'code' };
+  const parsed: Line[] = [];
+  const defs = new Map<string, string>();
+  let fence = false;
+  let current: string | null = null;
+  for (const text of lines) {
+    if (/^\s*```/.test(text)) { fence = !fence; current = null; parsed.push({ text, kind: 'code' }); continue; }
+    if (fence) { parsed.push({ text, kind: 'code' }); continue; }
+    const def = /^\[\^([^\]\s]+)\]:\s*(.*)$/.exec(text);
+    if (def) { current = def[1] ?? ''; defs.set(current, def[2] ?? ''); parsed.push({ text, kind: 'def' }); continue; }
+    if (current && /^(?: {2,}|\t)\S/.test(text)) { defs.set(current, `${defs.get(current) ?? ''} ${text.trim()}`); parsed.push({ text, kind: 'def' }); continue; }
+    if (text.trim() === '') { parsed.push({ text, kind: 'blank' }); continue; }
+    current = null;
+    parsed.push({ text, kind: /^#{1,6}\s/.test(text) ? 'heading' : 'text' });
+  }
+  // A heading whose whole section was only footnote definitions would be left empty: drop it.
+  const orphans = new Set<number>();
+  parsed.forEach((line, index) => {
+    if (line.kind !== 'heading') return;
+    const depth = /^#+/.exec(line.text)?.[0].length ?? 1;
+    let hasDef = false, hasContent = false;
+    for (let next = index + 1; next < parsed.length; next++) {
+      const other = parsed[next];
+      if (!other) break;
+      if (other.kind === 'heading' && (/^#+/.exec(other.text)?.[0].length ?? 1) <= depth) break;
+      if (other.kind === 'def') hasDef = true; else if (other.kind === 'text' || other.kind === 'code') hasContent = true;
+    }
+    if (hasDef && !hasContent) orphans.add(index);
+  });
+
+  const order: string[] = [];
+  const repeats = new Map<string, number>();
+  const refs = (text: string) => text.replace(/\[\^([^\]\s]+)\](?!:)/g, (raw, id: string) => {
+    if (!defs.has(id)) return raw;
+    let number = order.indexOf(id) + 1;
+    let anchor: string;
+    if (number === 0) { order.push(id); number = order.length; repeats.set(id, 1); anchor = `fnref-${number}`; }
+    else { const count = (repeats.get(id) ?? 1) + 1; repeats.set(id, count); anchor = `fnref-${number}-${count}`; }
+    return `<sup class="fn"><a id="${anchor}" href="#fn-${number}">${number}</a></sup>`;
+  });
+  const marks = (text: string) => text.replace(/==(?=\S)([^=\n]+?)(?<=\S)==/g, '<mark>$1</mark>');
+  const body = parsed
+    .filter((line, index) => line.kind !== 'def' && !orphans.has(index))
+    .map(line => line.kind === 'code' ? line.text : marks(refs(line.text)))
+    .join('\n');
+  const footnotes = order.length
+    ? `<section class="footnotes"><h2 class="fn-title" id="footnotes">注释</h2><ol>${order.map((id, index) => `<li id="fn-${index + 1}">${marked.parseInline(defs.get(id) ?? '', { gfm: true }) as string} <a class="fn-back" href="#fnref-${index + 1}" aria-label="返回正文">↩</a></li>`).join('')}</ol></section>`
+    : '';
+  return { body, footnotes };
+}
 for (const filename of (await readdir(path.join(root, 'content/articles'))).filter(file => file.endsWith('.md')).sort()) {
   const raw = await readFile(path.join(root, 'content/articles', filename), 'utf8');
   sourceDigests[filename] = createHash('sha256').update(raw).digest('hex');
@@ -51,22 +114,33 @@ for (const filename of (await readdir(path.join(root, 'content/articles'))).filt
   };
   renderer.heading = function({ tokens, depth }) {
     const text = this.parser.parseInline(tokens);
-    const plain = sanitizeHtml(text, { allowedTags: [], allowedAttributes: {} });
+    const plain = sanitizeHtml(text, { allowedTags: [], allowedAttributes: {} }).replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&');
     const id = `section-${headings.length + 1}`;
-    headings.push({ id, text: plain, depth });
-    return `<h${depth} id="${id}">${text}</h${depth}>`;
+    // The page owns the only H1 (the article title); body H1s become sections.
+    const level = Math.max(2, depth);
+    headings.push({ id, text: plain, depth: level });
+    return `<h${level} id="${id}">${text}</h${level}>`;
   };
-  const html = sanitizeHtml(await marked.parse(parsed.content, { renderer, gfm: true }), {
+  renderer.link = function(token) {
+    const { href, tokens } = token;
+    if (!isAudio(href)) return Renderer.prototype.link.call(this, token);
+    const label = sanitizeHtml(this.parser.parseInline(tokens), { allowedTags: [], allowedAttributes: {} });
+    const text = /\.mp3$/i.test(label.trim()) || !label.trim() ? '收听音频' : label.replace(/^[▶🎧\s]+/u, '');
+    return `<span class="audio-card"><span class="audio-label">${escapeAttribute(text)}</span><audio controls preload="none" src="${escapeAttribute(href)}"></audio></span>`;
+  };
+  const prepared = prepareMarkdown(parsed.content, meta.title);
+  const html = sanitizeHtml(await marked.parse(prepared.body, { renderer, gfm: true }) + prepared.footnotes, {
     allowedTags: [...sanitizeHtml.defaults.allowedTags, 'img', 'picture', 'source', 'audio', 'video', 'mark', 'details', 'summary'],
-    allowedAttributes: { ...sanitizeHtml.defaults.allowedAttributes, '*': ['id'], img: ['src', 'alt', 'width', 'height', 'loading'], source: ['src', 'srcset', 'type'], audio: ['controls', 'src', 'preload'], video: ['controls', 'src', 'poster', 'preload'] },
+    allowedAttributes: { ...sanitizeHtml.defaults.allowedAttributes, '*': ['id', 'class'], img: ['src', 'alt', 'width', 'height', 'loading'], source: ['src', 'srcset', 'type'], audio: ['controls', 'src', 'preload'], video: ['controls', 'src', 'poster', 'preload'] },
     allowedSchemes: ['https', 'http', 'mailto'], allowProtocolRelative: false,
     transformTags: { img: sanitizeHtml.simpleTransform('img', { loading: 'lazy' }) },
   });
+  const words = (parsed.content.match(/[\u4e00-\u9fff\u3400-\u4dbf]/g) ?? []).length + (parsed.content.match(/[a-zA-Z0-9]+/g) ?? []).length;
   const article = articleSchema.parse({
     slug: filename.replace(/\.md$/, ''), title: meta.title,
     description: meta.description ?? meta.title,
     publishedDate: meta.published_date ?? meta.date, updatedDate: meta.updated_date ?? meta.published_date ?? meta.date,
-    tags: meta.tags, categories: meta.categories, minutes: meta.readingTime ?? Math.max(1, Math.round(((parsed.content.match(/[\u4e00-\u9fff\u3400-\u4dbf]/g) ?? []).length + (parsed.content.match(/[a-zA-Z0-9]+/g) ?? []).length) / 350)), html, headings,
+    tags: meta.tags, categories: meta.categories, minutes: meta.readingTime ?? Math.max(1, Math.round(words / 350)), words, hasAudio: /\.mp3/i.test(parsed.content), html, headings,
   });
   await writeFile(path.join(output, 'content', `${article.slug}.json`), JSON.stringify(article));
   await writeFile(path.join(output, 'content', filename), raw);

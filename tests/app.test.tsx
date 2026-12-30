@@ -170,13 +170,45 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(root.textContent).toContain('GTK4 / Vulkan');
     expect(root.querySelector('a[href="/"]')).not.toBeNull();
   });
-  it('renders full article and real TOC', async () => {
-    const article = articleSchema.parse(JSON.parse(await readFile('.site-public/content/agent-loop.json', 'utf8')));
-    const root = document.createElement('div'); document.body.append(root); dispose = render(() => <App path="/articles/agent-loop/" article={article}/>, root); await settle();
+  it('renders full article with a real TOC, footnotes, and no prev/next block; related shows only the word 相关', async () => {
+    const article = articleSchema.parse(JSON.parse(await readFile('.site-public/content/grok-bot.json', 'utf8')));
+    const root = document.createElement('div'); document.body.append(root); dispose = render(() => <App path="/articles/grok-bot/" article={article}/>, root); await settle();
+    expect(root.querySelectorAll('h1')).toHaveLength(1);
     expect(root.querySelector('h1')?.textContent).toBe(article.title);
     expect(root.querySelector('.prose')?.textContent?.length).toBeGreaterThan(1000);
     expect(root.querySelectorAll('nav[aria-label="文章目录"] a').length).toBeGreaterThan(2);
-    expect(root.querySelectorAll('section a[href^="/articles/"]').length).toBeGreaterThan(0);
+    expect(root.querySelector('nav[aria-label="文章导航"]')).toBeNull();
+    expect(root.textContent).not.toMatch(/更早|相关文章/);
+    const related = root.querySelector('.reader-related');
+    expect(related?.querySelector('h2')?.textContent).toBe('相关');
+    expect(related?.querySelectorAll('a').length).toBeGreaterThan(0);
+    expect(related?.querySelectorAll('a').length).toBeLessThanOrEqual(3);
+  });
+  it('renders footnotes as numbered links with a notes list, never raw [^n]', async () => {
+    const article = articleSchema.parse(JSON.parse(await readFile('.site-public/content/fitbit-air-google-health.json', 'utf8')));
+    const root = document.createElement('div'); document.body.append(root); dispose = render(() => <App path="/articles/fitbit-air-google-health/" article={article}/>, root); await settle();
+    expect(root.querySelectorAll('h1')).toHaveLength(1);
+    expect(root.querySelector('.prose')?.textContent).not.toMatch(/\[\^\d+\]/);
+    expect(root.querySelectorAll('.prose sup.fn a').length).toBeGreaterThan(10);
+    expect(root.querySelectorAll('.prose .footnotes li').length).toBeGreaterThan(10);
+    expect(root.querySelector('.reader-related')).toBeNull();
+  });
+  it('renders audio articles with native players and no article-end clutter', async () => {
+    const article = articleSchema.parse(JSON.parse(await readFile('.site-public/content/courage.json', 'utf8')));
+    const root = document.createElement('div'); document.body.append(root); dispose = render(() => <App path="/articles/courage/" article={article}/>, root); await settle();
+    expect(root.querySelector('.prose audio[controls]')?.getAttribute('src')).toBe('/audio/articles/courage/courage.mp3');
+    expect(root.querySelector('.prose .audio-card')).not.toBeNull();
+  });
+  it('groups the writing index by month, keeps the 其他 bucket, and focuses the filter with /', async () => {
+    const root = await mount('/articles/');
+    expect(root.querySelectorAll('main section.ix-group').length).toBeGreaterThan(3);
+    const pill = Array.from(root.querySelectorAll<HTMLAnchorElement>('main nav a')).find(a => a.textContent?.includes('其他'));
+    expect(pill).toBeDefined(); pill?.click(); await settle();
+    expect(new URLSearchParams(window.location.search).get('category')).toBe('其他');
+    expect(root.querySelectorAll('main ul > li').length).toBeGreaterThan(10);
+    const input = root.querySelector<HTMLInputElement>('main input[type=search]');
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: '/', bubbles: true })); await settle();
+    expect(document.activeElement).toBe(input);
   });
   it('renders an honest missing-page state', async () => {
     const root = await mount('/missing-route'); expect(root.textContent).toContain('这页找不到。');

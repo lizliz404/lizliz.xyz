@@ -6,6 +6,8 @@ export const articleMetaSchema = z.object({
   slug: z.string().check(z.regex(/^[a-z0-9-]+$/)), title: z.string().check(z.minLength(1)),
   description: z.string(), publishedDate: date, updatedDate: date,
   tags: z.array(z.string()), categories: z.array(z.string()), minutes: z.number().check(z.int(), z.positive()),
+  words: z.optional(z.number().check(z.int(), z.nonnegative())),
+  hasAudio: z.optional(z.boolean()),
 });
 export const articleSchema = z.extend(articleMetaSchema, {
   html: z.string(), headings: z.array(z.object({ id: z.string(), text: z.string(), depth: z.number() })),
@@ -18,7 +20,7 @@ export const catalogSchema = z.object({
   articles: z.array(articleMetaSchema), projects: z.array(projectSchema),
 });
 
-export { filterArticles, normalize, parseRoute } from './model-core';
+export { filterArticles, normalize, parseRoute, relatedArticles, UNCATEGORIZED } from './model-core';
 export type { Article, ArticleMeta, Catalog, ClientCatalog, Language, Project, Route, View } from './model-core';
 
 export const sourceUrl = (slug: string) => `https://lizliz.xyz/articles/${slug}/`;

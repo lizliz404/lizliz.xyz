@@ -3,7 +3,7 @@ import * as stylex from '@stylexjs/stylex';
 import catalogData from './generated/client-catalog.json';
 import en from './i18n/en';
 import zh from './i18n/zh';
-import { filterArticles, parseRoute, type Article, type ArticleMeta, type ClientCatalog, type Language } from './model-core';
+import { filterArticles, parseRoute, relatedArticles, UNCATEGORIZED, type Article, type ArticleMeta, type ClientCatalog, type Language } from './model-core';
 import { s } from './styles';
 import { Icon } from './Icon';
 import { Koi } from './Koi';
@@ -29,29 +29,48 @@ function ReadingProgress() {
   return <div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" ref={bar}/></div>;
 }
 
+/** One list, two placements: a collapsible block inside the column, or a sticky rail in the left gutter on wide screens. */
 function ArticleToc(props: { headings: { id: string; text: string; depth: number }[]; isZh: boolean }) {
   const [open, setOpen] = createSignal(true);
+  const [active, setActive] = createSignal('');
   createEffect(() => true, () => {
     if (window.matchMedia('(max-width: 700px)').matches) setOpen(false);
+    const onScroll = () => {
+      let current = '';
+      for (const heading of props.headings) {
+        const element = document.getElementById(heading.id);
+        if (!element) continue;
+        if (element.getBoundingClientRect().top <= 140) current = heading.id; else break;
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   });
-  return (
-    <nav aria-label={props.isZh ? '文章目录' : 'On this page'} {...stylex.attrs(s.toc)}>
+  const title = () => props.isZh ? '本文目录' : 'On this page';
+  const links = () => (
+    <For each={props.headings}>{heading => (
+      <li class={heading.depth > 2 ? 'toc-sub' : undefined}><a href={`#${heading.id}`} aria-current={active() === heading.id ? 'location' : undefined}>{heading.text}</a></li>
+    )}</For>
+  );
+  return <>
+    <nav class="toc-inline" aria-label={props.isZh ? '文章目录' : 'On this page'}>
       <details class="toc-details" open={open()} onToggle={event => setOpen(event.currentTarget.open)}>
-        <summary>
-          <span {...stylex.attrs(s.tocHeading)}>{props.isZh ? '本文目录' : 'On this page'}</span>
-          <span class="toc-count">{props.headings.length}</span>
-        </summary>
-        <ul {...stylex.attrs(s.tocList)}>
-          <For each={props.headings}>{heading => (
-            <li {...stylex.attrs(heading.depth > 2 && s.tocIndent)}><a href={`#${heading.id}`}>{heading.text}</a></li>
-          )}</For>
-        </ul>
+        <summary><span class="toc-title">{title()}</span><span class="toc-count">{props.headings.length}</span></summary>
+        <ul class="toc-list">{links()}</ul>
       </details>
     </nav>
-  );
+    <nav class="toc-rail" aria-label={props.isZh ? '文章目录' : 'On this page'}>
+      <div class="toc-rail-inner"><p class="toc-title">{title()}</p><ul class="toc-list">{links()}</ul></div>
+    </nav>
+  </>;
 }
 
 const shortDate = (iso: string) => iso.replace(/^\d{2}(\d{2}-\d{2}-\d{2})$/, '$1');
+const formatWords = (words: number, isZh: boolean) => isZh
+  ? (words >= 10000 ? `${(words / 10000).toFixed(1)} 万字` : `${words} 字`)
+  : `${words.toLocaleString('en')} words`;
 
 export interface AppProps { path: string; article?: Article }
 const catalog = catalogData as ClientCatalog;
@@ -69,9 +88,11 @@ export function App(props: AppProps) {
   const isProduct = route.kind === 'page' && (route.view === 'leafrest' || route.view === 'pausey');
   const isHome = route.kind === 'page' && route.view === 'home';
   const filtered = createMemo(() => filterArticles(catalog.articles, query(), category()));
-  const categories = [...new Set(catalog.articles.flatMap(article => article.categories))].sort();
-  const categoryCount = (name: string) => catalog.articles.filter(article => article.categories.includes(name)).length;
+  const named = [...new Set(catalog.articles.flatMap(article => article.categories))];
+  const categoryCount = (name: string) => name === UNCATEGORIZED ? catalog.articles.filter(article => article.categories.length === 0).length : catalog.articles.filter(article => article.categories.includes(name)).length;
+  const categories = [...named.sort((a, b) => categoryCount(b) - categoryCount(a) || a.localeCompare(b)), ...(categoryCount(UNCATEGORIZED) ? [UNCATEGORIZED] : [])];
   const homeArticles = catalog.articles.slice(0, 4);
+  const latest = catalog.articles[0]?.publishedDate ?? '';
 
   createEffect(() => true, () => {
     try {
@@ -86,8 +107,19 @@ export function App(props: AppProps) {
       setCategory(params.get('category') ?? (legacy === null ? '' : ({ psychology: '心理', tech: '技术', society: '社会', business: '商业' })[legacy] ?? legacy));
     };
     sync();
+    // `/` jumps to the article filter, Escape leaves it (never while typing, never mid-IME).
+    const onKey = (event: KeyboardEvent) => {
+      if (route.kind !== 'page' || route.view !== 'articles' || event.isComposing) return;
+      const input = document.querySelector<HTMLInputElement>('main input[type=search]');
+      if (!input) return;
+      if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]')) return;
+        event.preventDefault(); input.focus(); input.select();
+      } else if (event.key === 'Escape' && document.activeElement === input) input.blur();
+    };
     window.addEventListener('popstate', sync);
-    return () => window.removeEventListener('popstate', sync);
+    window.addEventListener('keydown', onKey);
+    return () => { window.removeEventListener('popstate', sync); window.removeEventListener('keydown', onKey); };
   });
   createEffect(() => language(), value => { document.documentElement.lang = value; });
   createEffect(() => theme(), value => {
@@ -135,6 +167,44 @@ export function App(props: AppProps) {
   const PageHeading = (p: { title: string; description?: string }) => (
     <header><h1 {...stylex.attrs(s.pageTitle)}>{p.title}</h1><Show when={p.description}><p {...stylex.attrs(s.lede)}>{p.description}</p></Show></header>
   );
+  const monthLabel = (key: string) => {
+    const [year = '', month = '1'] = key.split('-');
+    return { month: isZh() ? `${Number(month)} 月` : new Date(Date.UTC(Number(year), Number(month) - 1, 1)).toLocaleString('en', { month: 'short', timeZone: 'UTC' }), year };
+  };
+  const ArticleGroups = (p: { articles: ArticleMeta[] }) => {
+    const groups = createMemo(() => {
+      const byMonth = new Map<string, ArticleMeta[]>();
+      for (const article of p.articles) {
+        const key = article.publishedDate.slice(0, 7);
+        const list = byMonth.get(key);
+        if (list) list.push(article); else byMonth.set(key, [article]);
+      }
+      return [...byMonth.entries()];
+    });
+    return (
+      <div class="ix-groups">
+        <For each={groups()}>{group => (
+          <section class="ix-group" aria-label={`${monthLabel(group[0]).year} ${monthLabel(group[0]).month}`}>
+            <h2 class="ix-month"><span class="ix-month-name">{monthLabel(group[0]).month}</span><span class="ix-year">{monthLabel(group[0]).year}</span></h2>
+            <ul class="ix-list">
+              <For each={group[1]}>{article => (
+                <li class="ix-row">
+                  <a href={`/articles/${article.slug}/`} class="ix-title">{article.title}</a>
+                  <p class="ix-desc">{article.description}</p>
+                  <p class="ix-meta">
+                    <time datetime={article.publishedDate}>{article.publishedDate.slice(5)}</time>
+                    <span>{article.minutes} {say('分钟', 'min')}</span>
+                    <Show when={article.hasAudio}><span class="ix-audio"><Icon name="SoundHigh" size="sm"/>{say('含音频', 'Audio')}</span></Show>
+                    <Show when={article.categories[0]}><span>{article.categories[0]}</span></Show>
+                  </p>
+                </li>
+              )}</For>
+            </ul>
+          </section>
+        )}</For>
+      </div>
+    );
+  };
   const CategoryPills = () => (
     <nav aria-label={say('分类', 'Categories')} {...stylex.attrs(s.pills)}>
       <a href="/articles/" {...stylex.attrs(s.pill, !category() && s.pillActive)} aria-current={!category() ? 'page' : undefined} onClick={event => { event.preventDefault(); setFilter(query(), ''); }}>
@@ -148,12 +218,12 @@ export function App(props: AppProps) {
     </nav>
   );
   const Filters = () => (
-    <div {...stylex.attrs(s.filterBar)}>
-      <label {...stylex.attrs(s.inputWrap)}>
-        <span class="sr-only">{say('筛选文章', 'Filter articles')}</span>
-        <input {...stylex.attrs(s.input)} type="search" placeholder={say('筛选标题、摘要、标签…', 'Filter titles, summaries, tags…')} value={query()} onInput={event => { if (!event.isComposing) setFilter(event.currentTarget.value); }} onCompositionEnd={event => setFilter(event.currentTarget.value)}/>
-      </label>
-    </div>
+    <label class="ix-search">
+      <Icon name="Search" size="md"/>
+      <span class="sr-only">{say('筛选文章', 'Filter articles')}</span>
+      <input class="ix-input" type="search" autocomplete="off" enterkeyhint="search" aria-keyshortcuts="/" placeholder={say('筛选标题、摘要、标签…', 'Filter titles, summaries, tags…')} value={query()} onInput={event => { if (!event.isComposing) setFilter(event.currentTarget.value); }} onCompositionEnd={event => setFilter(event.currentTarget.value)}/>
+      <kbd aria-hidden="true">/</kbd>
+    </label>
   );
 
   return <Show when={!isProduct} fallback={
@@ -218,22 +288,24 @@ export function App(props: AppProps) {
       </Show>
 
       <Show when={route.kind === 'page' && route.view === 'articles'}>
-        <PageHeading title={t()['section.writing']}/>
+        <PageHeading title={t()['section.writing']} description={say(`共 ${catalog.articles.length} 篇，最近一篇写于 ${latest}。`, `${catalog.articles.length} articles. The latest is from ${latest}.`)}/>
         <Filters/><CategoryPills/>
-        <p aria-live="polite" {...stylex.attrs(s.small)}>{filtered().length} {say('篇文章', 'articles')}</p>
-        <Show when={filtered().length} fallback={<div {...stylex.attrs(s.empty)}><h2 {...stylex.attrs(s.heading)}>{say('没有匹配的文章', 'No matching articles')}</h2><p {...stylex.attrs(s.description)}>{say('试着换个词，或清除筛选。', 'Try another word or clear your filters.')}</p></div>}>
-          <ArticleRows articles={filtered()}/>
+        <p aria-live="polite" class="ix-total">{filtered().length === catalog.articles.length ? '' : say(`${filtered().length} / ${catalog.articles.length} 篇`, `${filtered().length} of ${catalog.articles.length} articles`)}</p>
+        <Show when={filtered().length} fallback={<div {...stylex.attrs(s.empty)}><h2 {...stylex.attrs(s.heading)}>{say('没有匹配的文章', 'No matching articles')}</h2><p {...stylex.attrs(s.description)}>{say('试着换个词，或清除筛选。', 'Try another word or clear your filters.')}</p><button type="button" class="ix-clear" {...stylex.attrs(s.button)} onClick={() => setFilter('', '')}>{say('清除筛选', 'Clear filters')}</button></div>}>
+          <ArticleGroups articles={filtered()}/>
         </Show>
       </Show>
 
       <Show when={props.article}>{article => (
-        <article {...stylex.attrs(s.reader)}>
+        <article data-reader {...stylex.attrs(s.reader)}>
           <ReadingProgress/>
-          <a href="/articles/" {...stylex.attrs(s.small)}>{t()['articles.back']}</a>
+          <a href="/articles/" class="reader-back"><Icon name="ArrowLeft" size="sm"/><span>{say('文章', 'Articles')}</span></a>
           <h1 {...stylex.attrs(s.readerTitle)}>{article().title}</h1>
           <div {...stylex.attrs(s.readerMeta)}>
             <time datetime={article().publishedDate}>{article().publishedDate}</time>
             <span>{article().minutes} {t()['articles.min_read']}</span>
+            <Show when={article().words}>{words => <span>{formatWords(words(), isZh())}</span>}</Show>
+            <Show when={article().hasAudio}><span class="ix-audio"><Icon name="SoundHigh" size="sm"/>{say('含音频', 'Audio')}</span></Show>
             <Show when={article().updatedDate !== article().publishedDate}><span>{say('更新', 'Updated')} {article().updatedDate}</span></Show>
           </div>
           <p {...stylex.attrs(s.readerLede)}>{article().description}</p>
@@ -242,36 +314,35 @@ export function App(props: AppProps) {
             return <Show when={headings.length > 2}><ArticleToc headings={headings} isZh={isZh()}/></Show>;
           })()}
           <div class="prose" innerHTML={article().html}/>
-          <nav aria-label={say('文章导航', 'Article navigation')} {...stylex.attrs(s.articleNav)}>
+          <footer class="reader-end">
+            <Show when={article().tags.length}>
+              <ul class="reader-tags" aria-label={say('标签', 'Tags')}>
+                <For each={article().tags.slice(0, 6)}>{tag => <li><a href={`/articles/?q=${encodeURIComponent(tag)}`}>{tag}</a></li>}</For>
+              </ul>
+            </Show>
             {(() => {
-              const index = catalog.articles.findIndex(other => other.slug === article().slug);
-              const newer = index > 0 ? catalog.articles[index - 1] : undefined;
-              const older = catalog.articles[index + 1];
-              return <>
-                {older ? <a href={`/articles/${older.slug}/`} {...stylex.attrs(s.articleNavCard)}><span {...stylex.attrs(s.articleNavLabel)}>{t()['articles.nav_older']}</span><span {...stylex.attrs(s.articleNavTitle)}>← {older.title}</span></a> : <div/>}
-                {newer ? <a href={`/articles/${newer.slug}/`} {...stylex.attrs(s.articleNavCard, s.articleNavRight)}><span {...stylex.attrs(s.articleNavLabel)}>{t()['articles.nav_newer']}</span><span {...stylex.attrs(s.articleNavTitle)}>{newer.title} →</span></a> : <div/>}
-              </>;
+              const related = relatedArticles(catalog.articles, article());
+              return <Show when={related.length}>
+                <section class="reader-related" aria-labelledby="related-heading">
+                  <h2 id="related-heading">{t()['articles.related']}</h2>
+                  <ul><For each={related}>{item => <li><a href={`/articles/${item.slug}/`}>{item.title}</a></li>}</For></ul>
+                </section>
+              </Show>;
             })()}
-          </nav>
-          <section {...stylex.attrs(s.related)}>
-            <h2 {...stylex.attrs(s.relatedLabel)}>{t()['articles.related']}</h2>
-            <div class="related-scroller">
-              <div {...stylex.attrs(s.relatedStrip)}>
-                <For each={catalog.articles.filter(other => other.slug !== article().slug).sort((a, b) => b.tags.filter(tag => article().tags.includes(tag)).length - a.tags.filter(tag => article().tags.includes(tag)).length).slice(0, 6)}>{related => (
-                  <a href={`/articles/${related.slug}/`} {...stylex.attrs(s.relatedItem, s.relatedCard)}>
-                    <span {...stylex.attrs(s.relatedTitle)}>{related.title}</span>
-                    <span {...stylex.attrs(s.relatedDesc)}>{related.description}</span>
-                  </a>
-                )}</For>
-              </div>
+            <div class="reader-end-links">
+              <a href="/articles/"><Icon name="ArrowLeft" size="sm"/><span>{say('全部文章', 'All articles')}</span></a>
+              <a href="#main"><Icon name="ArrowUp" size="sm"/><span>{say('回到顶部', 'Back to top')}</span></a>
             </div>
-          </section>
+          </footer>
         </article>
       )}</Show>
 
       <Show when={(route.kind === 'article' && !props.article) || (route.kind === 'page' && route.view === 'missing')}>
         <PageHeading title={t()['not_found.title']} description={t()['not_found.body']}/>
-        <a href="/" {...stylex.attrs(s.button)}>{t()['not_found.home']}</a>
+        <div class="nf-links">
+          <a href="/" {...stylex.attrs(s.button)}>{t()['not_found.home']}</a>
+          <a href="/articles/" {...stylex.attrs(s.button)}>{t()['section.writing']}</a>
+        </div>
       </Show>
     </main>
     <HorizonFooter isZh={isZh()} theme={theme()}/>

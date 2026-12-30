@@ -7,6 +7,8 @@ export interface ArticleMeta {
   tags: string[];
   categories: string[];
   minutes: number;
+  words?: number;
+  hasAudio?: boolean;
 }
 
 export interface Article extends ArticleMeta {
@@ -51,7 +53,25 @@ export function normalize(text: string) {
   return text.normalize('NFKC').toLocaleLowerCase().trim();
 }
 
+/** Articles without a category still get a real, filterable bucket instead of vanishing from the pills. */
+export const UNCATEGORIZED = '其他';
+
 export function filterArticles(articles: ArticleMeta[], query: string, category: string) {
   const terms = normalize(query).split(/\s+/).filter(Boolean);
-  return articles.filter(article => (!category || article.categories.includes(category) || article.tags.includes(category)) && terms.every(term => normalize(`${article.title} ${article.description} ${article.tags.join(' ')}`).includes(term)));
+  const inCategory = (article: ArticleMeta) => !category
+    || (category === UNCATEGORIZED ? article.categories.length === 0 : article.categories.includes(category) || article.tags.includes(category));
+  return articles.filter(article => inCategory(article) && terms.every(term => normalize(`${article.title} ${article.description} ${article.tags.join(' ')}`).includes(term)));
+}
+
+/** Only genuinely shared tags/categories count. No overlap means no "related" at all, never a filler. */
+export function relatedArticles(articles: ArticleMeta[], current: ArticleMeta, limit = 3) {
+  const tags = new Set(current.tags.map(normalize));
+  const categories = new Set(current.categories);
+  return articles
+    .filter(article => article.slug !== current.slug)
+    .map(article => ({ article, score: article.tags.filter(tag => tags.has(normalize(tag))).length * 2 + article.categories.filter(category => categories.has(category)).length }))
+    .filter(entry => entry.score > 1)
+    .sort((a, b) => b.score - a.score || b.article.publishedDate.localeCompare(a.article.publishedDate))
+    .slice(0, limit)
+    .map(entry => entry.article);
 }

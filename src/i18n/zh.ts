@@ -12,9 +12,7 @@ const zh: Translations = {
 
   "articles.back": "← 文章",
   "articles.min_read": "分钟阅读",
-  "articles.nav_older": "更早",
-  "articles.nav_newer": "更新",
-  "articles.related": "相关文章",
+  "articles.related": "相关",
 
   "pausey.lede": "Pausey 在 Omarchy 上记录桌面活跃时间，到点用全屏画面提醒你休息。用麦克风时可以自动推迟提醒。",
   "pausey.status": "目前是 beta 插件，还没有上架插件市场。从 GitHub 仓库安装。",

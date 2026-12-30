@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import fc from 'fast-check';
-import { catalogSchema, articleSchema, parseRoute, filterArticles, exportContext } from '../src/model';
+import { catalogSchema, articleSchema, parseRoute, filterArticles, relatedArticles, UNCATEGORIZED, exportContext } from '../src/model';
 import data from '../src/generated/catalog.json';
 import { readFile, readdir } from 'node:fs/promises';
 
@@ -21,7 +21,8 @@ describe('real catalog contracts', () => {
       expect(ids.has(article.slug)).toBe(true);
       expect(article.html).not.toMatch(/<script|<iframe|onerror\s*=|javascript:/i);
       expect(new Set(article.headings.map(h => h.id)).size).toBe(article.headings.length);
-      for (const heading of article.headings) expect(article.html).toContain(`id="${heading.id}"`);
+      for (const heading of article.headings) { expect(article.html).toContain(`id="${heading.id}"`); expect(heading.text).not.toMatch(/&(amp|lt|gt|quot);/); }
+      expect(article.html, article.slug).not.toMatch(/\[\^[^\]\s]+\]|<h1/);
     }
   });
   it('only valid page and article routes are accepted', () => {
@@ -54,5 +55,27 @@ describe('bounded deterministic article filtering', () => {
     const context = exportContext(catalog.articles.filter(a => a.slug === 'agent-loop'));
     expect(context).toContain('https://lizliz.xyz/articles/agent-loop/');
     expect(context).toContain('Prompt 是一句话，Loop 是一个制度');
+  });
+});
+
+describe('related articles and the 其他 bucket', () => {
+  it('buckets uncategorized articles instead of dropping them', () => {
+    const other = filterArticles(catalog.articles, '', UNCATEGORIZED);
+    expect(other.length).toBeGreaterThan(10);
+    expect(other.every(article => article.categories.length === 0)).toBe(true);
+    const categorized = catalog.articles.filter(article => article.categories.length > 0).length;
+    expect(other.length + categorized).toBe(catalog.articles.length);
+  });
+  it('only returns articles that really share tags, never filler, never itself', () => {
+    let withRelated = 0;
+    for (const article of catalog.articles) {
+      const related = relatedArticles(catalog.articles, article);
+      expect(related.length).toBeLessThanOrEqual(3);
+      expect(related.some(other => other.slug === article.slug)).toBe(false);
+      for (const other of related) expect(other.tags.some(tag => article.tags.map(t => t.toLowerCase()).includes(tag.toLowerCase())) || other.categories.some(c => article.categories.includes(c))).toBe(true);
+      if (related.length) withRelated++;
+    }
+    expect(withRelated).toBeGreaterThan(5);
+    expect(relatedArticles(catalog.articles, { ...catalog.articles[0]!, slug: 'x', tags: ['zzz-none'], categories: [] })).toEqual([]);
   });
 });
