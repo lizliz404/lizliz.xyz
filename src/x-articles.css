@@ -1,3 +1,11 @@
+@font-face{font-family:Newsreader;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/articles/newsreader-400.woff2) format('woff2')}
+@font-face{font-family:Newsreader;font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/articles/newsreader-400i.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/articles/cormorant-400.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/articles/cormorant-400i.woff2) format('woff2')}
+@font-face{font-family:Geist;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/articles/geist.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url(/fonts/articles/plex-sans.woff2) format('woff2')}
+@font-face{font-family:Lora;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/articles/lora.woff2) format('woff2')}
+@font-face{font-family:'Article CJK';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/articles/cjk-serif.woff2) format('woff2');unicode-range:U+3000-30FF,U+4E00-9FFF,U+FF00-FFEF}
 .x26{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;container-type:inline-size;isolation:isolate}
 .x26::-webkit-scrollbar{display:none}
 .x26 .sheet{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:82px;box-sizing:border-box;display:flex;flex-direction:column}
@@ -6,21 +14,37 @@
 .x26 .turn a{font:22px/44px system-ui;color:inherit;text-align:center;width:44px;height:44px;text-decoration:none;border:none;background:none}
 .x26 a:hover{text-decoration:underline}
 .x26 a:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
-.x26 .paper{box-sizing:border-box;background:var(--paper);color:var(--ink);padding:5.2cqw 7.8cqw 6.6cqw;flex:0 0 auto;font:400 clamp(16px,2.63cqw,22px)/1.88 'PingFang SC','Noto Sans CJK SC',sans-serif;letter-spacing:.01em;text-align:left;line-break:strict;overflow-wrap:break-word;text-wrap:pretty;hanging-punctuation:allow-end}
+.x26 .paper{box-sizing:border-box;background:var(--paper);color:var(--ink);padding:5.6cqw 8cqw 7cqw;flex:0 0 auto;font:400 clamp(16px,2.5cqw,20px)/1.95 'PingFang SC','Noto Sans CJK SC',sans-serif;letter-spacing:.01em;text-align:left;line-break:strict;overflow-wrap:break-word;text-wrap:pretty;hanging-punctuation:allow-end}
+.x26 .face-serif .paper{font-family:'Iowan Old Style',Palatino,'Songti SC','Noto Serif CJK SC',serif}
+.x26 .face-sans .paper{font-family:'IBM Plex Sans',Geist,'PingFang SC','Noto Sans CJK SC',sans-serif}
 .x26 .paper a{color:inherit;background:none;border:0;text-decoration:none}
 .x26 .paper a:hover{text-decoration:underline;text-underline-offset:.2em}
 .x26 .credit{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4em 1em;font:400 clamp(12px,1.88cqw,15px)/1.55 system-ui;letter-spacing:0;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--ink) 60%,var(--paper));padding-bottom:1em;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
-.x26 .paper h2{font:650 clamp(24px,4.6cqw,42px)/1.42 Baskerville,'Songti SC','Noto Serif CJK SC',serif;letter-spacing:.012em;text-wrap:balance;color:inherit;margin:.9em 0 1em;padding:0;border:none}
-.x26 .sheet:nth-child(3n+2) h2{font-family:'PingFang SC','Noto Sans CJK SC',sans-serif;font-weight:600}
-.x26 .paper p{margin:0 0 1.04em;padding:0;color:inherit;font:inherit;text-align:inherit}
+.x26 .head{display:flex;align-items:flex-start;gap:1.15em;margin:1.2em 0 1.45em}
+.x26 .titles{min-width:0;flex:1}
+.x26 .book{flex:0 0 4.5em;width:4.5em;height:6.3em;margin-top:.1em}
+.x26 .board{box-sizing:border-box;height:100%;border-radius:2px 9px 9px 2px;background:var(--ink);color:var(--paper);padding:.55em .4em .45em .72em;display:flex;flex-direction:column;justify-content:space-between;position:relative;box-shadow:inset 7px 0 0 color-mix(in srgb,var(--paper) 14%,transparent),0 14px 18px -16px color-mix(in srgb,var(--ink) 90%,transparent)}
+.x26 .board:before{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(118deg,transparent 0 3px,color-mix(in srgb,var(--paper) 9%,transparent) 3px 4px);pointer-events:none}
+.x26 .board small,.x26 .board b,.x26 .board em{position:relative;font-family:var(--face);font-style:var(--lean,normal)}
+.x26 .board small{font-size:9px;letter-spacing:.14em;opacity:.72}
+.x26 .board b{display:block;font-size:12.5px;line-height:1.22;font-weight:600}
+.x26 .board em{font-size:10px;font-style:normal;letter-spacing:.02em;opacity:.75}
+.x26 .book.pillow .board{border-radius:16px 22px 18px 14px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--paper) 22%,transparent),0 14px 18px -16px color-mix(in srgb,var(--ink) 90%,transparent)}
+.x26 .book.cloth .board{border-radius:7px 16px 13px 5px;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--paper) 16%,transparent),0 14px 18px -16px color-mix(in srgb,var(--ink) 90%,transparent)}
+.x26 .paper h2{font-family:var(--face);font-weight:500;font-style:var(--lean,normal);font-size:clamp(21px,3.35cqw,32px);line-height:1.28;letter-spacing:0;text-wrap:pretty;color:inherit;margin:0;padding:0;border:none}
+.x26 .paper p{margin:0 0 1.15em;padding:0;color:inherit;font:inherit;text-align:inherit}
+.x26 .paper p.zh{font-family:'Songti SC','Noto Serif CJK SC',serif;font-size:.92em;line-height:1.55;font-weight:500;margin:.42em 0 0;color:color-mix(in srgb,var(--ink) 74%,var(--paper))}
 .x26 .paper p:last-child{margin:0}
-.x26 .paper img{display:block;max-width:100%;width:100%;height:auto;border:none;border-radius:0;box-shadow:none;background:none;margin:1.56em auto;mix-blend-mode:normal}
-.x26 .sheet:nth-child(2) img,.x26 .sheet:nth-child(9) img{float:right;width:39%;margin:0 0 1.1em 1.4em}
-.x26 .sheet:nth-child(9) img{width:30%;float:left;margin:0 1.5em 1em 0}
+.x26 .paper img{display:block;max-width:100%;width:min(100%,560px);height:auto;border:none;border-radius:0;box-shadow:none;background:none;margin:1.9em auto;mix-blend-mode:normal}
 .x26 .turn small{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
-.x26 .paper .soft{display:none}
-@container (min-width:315px) and (max-width:490px){.x26 .paper .soft{display:block}}
-@container (max-width:490px){.x26 .paper{padding:22px 6cqw 28px;line-height:1.82}.x26 .credit{font-size:11.5px}.x26 .paper img{margin:1.35em auto}.x26 .paper h2{font-size:clamp(20px,6.15cqw,23px);text-wrap:wrap}.x26 .sheet:nth-child(2) img{width:46%}}
+@container (max-width:490px){.x26 .paper{padding:22px 6cqw 30px;line-height:1.9}.x26 .credit{font-size:11.5px}.x26 .book{flex-basis:3.7em;width:3.7em;height:5.3em}.x26 .board b{font-size:11px}.x26 .paper h2{font-size:clamp(20px,5.5cqw,24px)}}
+.x26 .face-news{--face:Newsreader,'Article CJK','Songti SC',serif}
+.x26 .face-news-i{--face:Newsreader,'Article CJK','Songti SC',serif;--lean:italic}
+.x26 .face-corm{--face:'Cormorant Garamond','Article CJK','Songti SC',serif}
+.x26 .face-corm-i{--face:'Cormorant Garamond','Article CJK','Songti SC',serif;--lean:italic}
+.x26 .face-lora{--face:Lora,'Article CJK','Songti SC',serif}
+.x26 .face-plex{--face:'IBM Plex Sans','PingFang SC','Noto Sans CJK SC',sans-serif}
+.x26 .face-geist{--face:Geist,'PingFang SC','Noto Sans CJK SC',sans-serif}
 .x26 .sheet:nth-child(1){--paper:#F6F2EA;--ink:#191714}
 .x26 .sheet:nth-child(2){--paper:#EFF2ED;--ink:#16201B}
 .x26 .sheet:nth-child(3){--paper:#F8F1E3;--ink:#211A14}

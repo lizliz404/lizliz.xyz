@@ -131,7 +131,7 @@ for (const filename of (await readdir(path.join(root, 'content/articles'))).filt
   const prepared = prepareMarkdown(parsed.content, meta.title);
   const html = sanitizeHtml(await marked.parse(prepared.body, { renderer, gfm: true }) + prepared.footnotes, {
     allowedTags: [...sanitizeHtml.defaults.allowedTags, 'img', 'picture', 'source', 'audio', 'video', 'mark', 'details', 'summary'],
-    allowedAttributes: { ...sanitizeHtml.defaults.allowedAttributes, '*': ['id', 'class'], img: ['src', 'alt', 'width', 'height', 'loading'], source: ['src', 'srcset', 'type'], audio: ['controls', 'src', 'preload'], video: ['controls', 'src', 'poster', 'preload'] },
+    allowedAttributes: { ...sanitizeHtml.defaults.allowedAttributes, '*': ['id', 'class', 'lang', 'aria-hidden'], img: ['src', 'alt', 'width', 'height', 'loading'], source: ['src', 'srcset', 'type'], audio: ['controls', 'src', 'preload'], video: ['controls', 'src', 'poster', 'preload'] },
     allowedSchemes: ['https', 'http', 'mailto'], allowProtocolRelative: false,
     transformTags: { img: sanitizeHtml.simpleTransform('img', { loading: 'lazy' }) },
   });
