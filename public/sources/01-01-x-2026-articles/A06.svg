@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 392" width="952" height="392">
+    <text x="0" y="28" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#5A6264">1962 · 阿罗信息悖论</text>
+    <text x="952" y="28" text-anchor="end" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="500" fill="#5A6264">卖方承担外泄风险</text>
+    <rect x="0" y="48" width="210" height="96" fill="none" stroke="#5A6264" stroke-width="2.5"/>
+    <text x="105" y="108" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="37" font-weight="700" fill="#161B1D">卖方</text>
+    <rect x="742" y="48" width="210" height="96" fill="none" stroke="#5A6264" stroke-width="2.5"/>
+    <text x="847" y="108" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="37" font-weight="700" fill="#161B1D">买方</text>
+    <text x="476" y="80" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="500" fill="#5A6264">先亮出诀窍才能成交</text>
+    <line x1="216" y1="96" x2="720" y2="96" stroke="#5A6264" stroke-width="3.5"/>
+    <polygon points="712,84 738,96 712,108" fill="#5A6264"/>
+    <line x1="0" y1="192" x2="952" y2="192" stroke="#161B1D" stroke-width="1.5" stroke-dasharray="10 8"/>
+    <rect x="412" y="170" width="128" height="44" fill="#F7F3EA"/>
+    <text x="476" y="202" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#161B1D">方向反转</text>
+    <text x="0" y="256" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#1C5B63">2026 · 大模型时代</text>
+    <text x="952" y="256" text-anchor="end" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#1C5B63">企业买方承担外泄风险</text>
+    <rect x="0" y="278" width="210" height="102" fill="#1C5B63"/>
+    <text x="105" y="342" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="37" font-weight="700" fill="#F7F3EA">企业</text>
+    <rect x="742" y="278" width="210" height="102" fill="#1C5B63" fill-opacity="0.1" stroke="#161B1D" stroke-width="3"/>
+    <text x="847" y="342" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="37" font-weight="700" fill="#161B1D">模型方</text>
+    <text x="476" y="302" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#1C5B63">付钱，再教它纠错</text>
+    <line x1="216" y1="320" x2="716" y2="320" stroke="#1C5B63" stroke-width="6"/>
+    <polygon points="706,306 738,320 706,334" fill="#1C5B63"/>
+    <line x1="736" y1="358" x2="232" y2="358" stroke="#5A6264" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <polygon points="240,348 216,358 240,368" fill="#5A6264"/>
+    <text x="476" y="388" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="400" fill="#5A6264">换回单次回答</text>
+  </svg>

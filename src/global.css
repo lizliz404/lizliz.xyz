@@ -1,4 +1,5 @@
 @import '../assets/fonts/fonts.css';
+@import './x-articles.css';
 @font-face{font-family:MainBodyFallback;src:local(Arial);ascent-override:95.74%;descent-override:26.08%;line-gap-override:0%;size-adjust:105.08%}
 @font-face{font-family:MainUiFallback;src:local(Arial);ascent-override:92.83%;descent-override:30.94%;line-gap-override:8.84%;size-adjust:113.11%}
 @font-face{font-family:MainDisplayFallback;src:local(Arial);ascent-override:128.92%;descent-override:40.37%;line-gap-override:0%;size-adjust:76.79%}

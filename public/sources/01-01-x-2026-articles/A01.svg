@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 292" width="952" height="292">
+      <polygon points="300,88 652,88 652,262 300,262" fill="rgba(166,52,41,0.08)" />
+      <line x1="300" y1="88" x2="652" y2="88" stroke="#A63429" stroke-width="2" stroke-dasharray="8 6" />
+      <line x1="300" y1="175" x2="652" y2="175" stroke="#A63429" stroke-width="2" stroke-dasharray="8 6" />
+      <line x1="300" y1="262" x2="652" y2="262" stroke="#A63429" stroke-width="4" />
+      <rect x="334" y="144" width="284" height="62" fill="#F6F2EA" />
+      <text x="476" y="185" text-anchor="middle" font-family="Noto Serif CJK SC, serif" font-size="28" font-weight="700" fill="#A63429">三周能改变什么？</text>
+      <text x="0" y="30" font-family="Noto Serif CJK SC, serif" font-size="28" font-weight="700" fill="#191714">2020 年 2 月</text>
+      <line x1="0" y1="48" x2="300" y2="48" stroke="#191714" stroke-width="2.5" />
+      <line x1="16" y1="76" x2="16" y2="274" stroke="#191714" stroke-width="2.5" />
+      <circle cx="16" cy="88" r="8" fill="#F6F2EA" stroke="#191714" stroke-width="3" />
+      <text x="42" y="98" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#191714">海外已有预警</text>
+      <circle cx="16" cy="175" r="8" fill="#F6F2EA" stroke="#191714" stroke-width="3" />
+      <text x="42" y="185" font-family="Noto Sans CJK SC, sans-serif" font-size="28" fill="#645C52">大众照常生活</text>
+      <circle cx="16" cy="262" r="10" fill="#A63429" />
+      <text x="42" y="272" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#A63429">三周后全变样</text>
+      <text x="652" y="30" font-family="Noto Serif CJK SC, serif" font-size="28" font-weight="700" fill="#A63429">2026 年 2 月</text>
+      <line x1="652" y1="48" x2="952" y2="48" stroke="#A63429" stroke-width="2.5" />
+      <line x1="668" y1="76" x2="668" y2="274" stroke="#A63429" stroke-width="2.5" />
+      <circle cx="668" cy="88" r="8" fill="#F6F2EA" stroke="#A63429" stroke-width="3" />
+      <text x="694" y="98" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#191714">两款模型发布</text>
+      <circle cx="668" cy="175" r="8" fill="#F6F2EA" stroke="#A63429" stroke-width="3" />
+      <text x="694" y="185" font-family="Noto Sans CJK SC, sans-serif" font-size="28" fill="#645C52">变化尚未传开</text>
+      <circle cx="668" cy="262" r="10" fill="#A63429" />
+      <text x="694" y="272" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#A63429">工作开始改变</text>
+    </svg>

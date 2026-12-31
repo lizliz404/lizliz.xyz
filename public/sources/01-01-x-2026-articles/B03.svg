@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 240" width="952" height="240">
+    <defs>
+      <pattern id="b03-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="10" stroke="#181A16" stroke-width="2.5"/>
+      </pattern>
+    </defs>
+    <line x1="256" y1="2" x2="256" y2="168" stroke="#181A16" stroke-width="2"/>
+    <line x1="556" y1="2" x2="556" y2="168" stroke="rgba(24,26,22,0.14)" stroke-width="1" stroke-dasharray="5 5"/>
+    <text x="0" y="36" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#181A16">联邦 20 年合同</text>
+    <rect x="256" y="8" width="445" height="34" fill="#1D5440"/>
+    <text x="717" y="36" font-family="Newsreader, serif" font-size="28" font-weight="700" fill="#1D5440">约 $30B</text>
+    <text x="0" y="92" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#181A16">州级公开合同</text>
+    <rect x="256" y="64" width="149" height="34" fill="#56584D"/>
+    <text x="421" y="92" font-family="Newsreader, serif" font-size="28" font-weight="700" fill="#56584D">至少 $10B</text>
+    <text x="0" y="148" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#181A16">加州失业金损失</text>
+    <rect x="256" y="120" width="460" height="34" fill="url(#b03-hatch)" stroke="#181A16" stroke-width="2"/>
+    <text x="732" y="148" font-family="Newsreader, serif" font-size="28" font-weight="700" fill="#181A16">超 $31B</text>
+    <line x1="0" y1="176" x2="952" y2="176" stroke="rgba(24,26,22,0.22)" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="0" y="224" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#181A16">加州法院系统</text>
+    <line x1="256" y1="188" x2="256" y2="236" stroke="#181A16" stroke-width="2"/>
+    <rect x="256" y="196" width="4" height="34" fill="#1D5440"/>
+    <rect x="260" y="196" width="24" height="34" fill="url(#b03-hatch)" stroke="#181A16" stroke-width="2"/>
+    <text x="304" y="224" font-family="Newsreader, serif" font-size="28" font-weight="700" fill="#181A16">$2.6亿→$19亿</text>
+  </svg>

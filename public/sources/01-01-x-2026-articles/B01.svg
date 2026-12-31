@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 296" width="310" height="296">
+        <rect x="40" y="6" width="230" height="206" fill="#F6F0E6" stroke="#1D1915" stroke-width="3"/>
+        <rect x="40" y="6" width="230" height="52" fill="#1D1915"/>
+        <circle cx="64" cy="32" r="6" fill="#F6F0E6"/>
+        <circle cx="246" cy="32" r="6" fill="#F6F0E6"/>
+        <text x="155" y="42" text-anchor="middle" font-family="Geist Mono, monospace" font-size="28" font-weight="700" fill="#F6F0E6">01 / 2026</text>
+        <text x="155" y="158" text-anchor="middle" font-family="Geist Mono, monospace" font-size="64" font-weight="900" fill="#1D1915">12</text>
+        <path d="M 96 92 C 138 72, 224 82, 228 134 C 232 182, 168 198, 114 186 C 72 176, 68 118, 106 96" fill="none" stroke="#B33A22" stroke-width="5.5" stroke-linecap="round"/>
+        <text x="155" y="256" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#B33A22">新年第二周</text>
+        <text x="155" y="290" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="28" fill="#635B50">星期一</text>
+      </svg>

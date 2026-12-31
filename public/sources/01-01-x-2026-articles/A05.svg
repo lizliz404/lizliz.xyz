@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 340" width="952" height="340">
+    <rect x="0" y="2" width="290" height="62" rx="4" fill="none" stroke="#5C695E" stroke-width="2.5" stroke-dasharray="10 7"/>
+    <text x="145" y="43" text-anchor="middle" font-family="Noto Sans Mono CJK SC, Noto Sans CJK SC, monospace" font-size="28" font-weight="600" fill="#5C695E">Claude Code</text>
+    <rect x="331" y="2" width="290" height="62" rx="4" fill="none" stroke="#5C695E" stroke-width="2.5" stroke-dasharray="10 7"/>
+    <text x="476" y="43" text-anchor="middle" font-family="Noto Sans Mono CJK SC, Noto Sans CJK SC, monospace" font-size="28" font-weight="600" fill="#5C695E">Codex</text>
+    <rect x="662" y="2" width="290" height="62" rx="4" fill="none" stroke="#5C695E" stroke-width="2.5" stroke-dasharray="10 7"/>
+    <text x="807" y="43" text-anchor="middle" font-family="Noto Sans Mono CJK SC, Noto Sans CJK SC, monospace" font-size="28" font-weight="600" fill="#5C695E">Grok Bot</text>
+    <line x1="145" y1="64" x2="145" y2="100" stroke="#245B43" stroke-width="3"/>
+    <polygon points="136,92 154,92 145,108" fill="#245B43"/>
+    <line x1="476" y1="64" x2="476" y2="100" stroke="#245B43" stroke-width="3"/>
+    <polygon points="467,92 485,92 476,108" fill="#245B43"/>
+    <line x1="807" y1="64" x2="807" y2="100" stroke="#245B43" stroke-width="3"/>
+    <polygon points="798,92 816,92 807,108" fill="#245B43"/>
+    <rect x="0" y="112" width="952" height="226" fill="#245B43" fill-opacity="0.06" stroke="#245B43" stroke-width="3"/>
+    <rect x="0" y="112" width="952" height="54" fill="#245B43"/>
+    <text x="26" y="149" font-family="Noto Sans Mono CJK SC, Noto Sans CJK SC, monospace" font-size="28" font-weight="700" fill="#F2F4EF">brain/</text>
+    <text x="150" y="149" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="500" fill="#F2F4EF">纯文本规矩库 · 换工具直接迁走</text>
+    <line x1="317" y1="166" x2="317" y2="338" stroke="#245B43" stroke-width="1.5" stroke-opacity="0.35"/>
+    <line x1="635" y1="166" x2="635" y2="338" stroke="#245B43" stroke-width="1.5" stroke-opacity="0.35"/>
+    <line x1="0" y1="252" x2="952" y2="252" stroke="#245B43" stroke-width="1.5" stroke-opacity="0.35"/>
+    <text x="26" y="206" font-family="Noto Sans Mono CJK SC, Noto Sans CJK SC, monospace" font-size="28" font-weight="700" fill="#245B43">AGENTS.md</text>
+    <text x="26" y="238" font-family="Noto Sans CJK SC, sans-serif" font-size="28" fill="#1C241E">干活规矩</text>
+    <text x="343" y="206" font-family="Noto Sans Mono CJK SC, Noto Sans CJK SC, monospace" font-size="28" font-weight="700" fill="#245B43">me.md</text>
+    <text x="343" y="238" font-family="Noto Sans CJK SC, sans-serif" font-size="28" fill="#1C241E">个人背景</text>
+    <text x="661" y="206" font-family="Noto Sans Mono CJK SC, Noto Sans CJK SC, monospace" font-size="28" font-weight="700" fill="#245B43">voice.md</text>
+    <text x="661" y="238" font-family="Noto Sans CJK SC, sans-serif" font-size="28" fill="#1C241E">说话口吻</text>
+    <text x="26" y="292" font-family="Noto Sans Mono CJK SC, Noto Sans CJK SC, monospace" font-size="28" font-weight="700" fill="#245B43">taste.md</text>
+    <text x="26" y="324" font-family="Noto Sans CJK SC, sans-serif" font-size="28" fill="#1C241E">审美偏好</text>
+    <text x="343" y="292" font-family="Noto Sans Mono CJK SC, Noto Sans CJK SC, monospace" font-size="28" font-weight="700" fill="#245B43">skills/</text>
+    <text x="343" y="324" font-family="Noto Sans CJK SC, sans-serif" font-size="28" fill="#1C241E">常用步骤</text>
+    <text x="661" y="292" font-family="Noto Sans Mono CJK SC, Noto Sans CJK SC, monospace" font-size="28" font-weight="700" fill="#245B43">evals/</text>
+    <text x="661" y="324" font-family="Noto Sans CJK SC, sans-serif" font-size="28" fill="#1C241E">检查标准</text>
+  </svg>

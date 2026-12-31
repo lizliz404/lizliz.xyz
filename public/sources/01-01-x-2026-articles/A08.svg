@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 312" width="952" height="312">
+    <line x1="0" y1="0" x2="952" y2="0" stroke="#141923" stroke-width="2.5"/>
+    <text x="0" y="54" font-family="Noto Sans Mono CJK SC, Noto Sans CJK SC, monospace" font-size="28" font-weight="700" fill="#141923">2025.03</text>
+    <text x="150" y="54" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="500" fill="#566175">补全是 Agent 的 2.5 倍</text>
+    <rect x="0" y="72" width="444" height="62" fill="#141923"/>
+    <text x="20" y="114" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#F0F2F6">补全 × 2.5</text>
+    <rect x="450" y="72" width="174" height="62" fill="#235293" fill-opacity="0.12" stroke="#235293" stroke-width="2.5"/>
+    <text x="537" y="114" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#235293">助手 × 1</text>
+    <text x="0" y="206" font-family="Noto Sans Mono CJK SC, Noto Sans CJK SC, monospace" font-size="28" font-weight="700" fill="#235293">2026.02</text>
+    <text x="150" y="206" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#235293">反转为 Agent 是补全 2 倍</text>
+    <rect x="0" y="224" width="204" height="62" fill="#566175" fill-opacity="0.12" stroke="#566175" stroke-width="2"/>
+    <text x="102" y="266" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="600" fill="#566175">补全 × 1</text>
+    <rect x="210" y="224" width="414" height="62" fill="#235293"/>
+    <text x="232" y="266" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#F0F2F6">助手 × 2</text>
+    <line x1="662" y1="30" x2="662" y2="288" stroke="#566175" stroke-width="1.5"/>
+    <text x="700" y="128" font-family="Noto Serif CJK SC, serif" font-size="62" font-weight="700" fill="#235293">35%</text>
+    <text x="700" y="186" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#141923">内部合并的改动</text>
+    <text x="700" y="228" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="500" fill="#566175">由云端 AI</text>
+    <text x="700" y="270" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="500" fill="#566175">独立完成</text>
+    <line x1="0" y1="310" x2="952" y2="310" stroke="#566175" stroke-width="1.5"/>
+  </svg>
