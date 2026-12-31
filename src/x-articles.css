@@ -14,7 +14,7 @@
 .x26 .turn a{font:22px/44px system-ui;color:inherit;text-align:center;width:44px;height:44px;text-decoration:none;border:none;background:none}
 .x26 a:hover{text-decoration:underline}
 .x26 a:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
-.x26 .paper{box-sizing:border-box;background:var(--paper);color:var(--ink);padding:5.6cqw 8cqw 7cqw;flex:0 0 auto;font:400 clamp(16px,2.5cqw,20px)/1.95 'PingFang SC','Noto Sans CJK SC',sans-serif;letter-spacing:.01em;text-align:left;line-break:strict;overflow-wrap:break-word;text-wrap:pretty;hanging-punctuation:allow-end}
+.x26 .paper{box-sizing:border-box;background:var(--paper);color:var(--ink);padding:5.6cqw 8cqw 7cqw;flex:0 0 auto;font:400 clamp(16px,2.5cqw,20px)/1.95 var(--face,'PingFang SC','Noto Sans CJK SC',sans-serif);letter-spacing:.01em;text-align:left;line-break:strict;overflow-wrap:break-word;text-wrap:pretty;hanging-punctuation:allow-end}
 .x26 .face-serif .paper{font-family:'Iowan Old Style',Palatino,'Songti SC','Noto Serif CJK SC',serif}
 .x26 .face-sans .paper{font-family:'IBM Plex Sans',Geist,'PingFang SC','Noto Sans CJK SC',sans-serif}
 .x26 .paper a{color:inherit;background:none;border:0;text-decoration:none}
@@ -22,13 +22,13 @@
 .x26 .credit{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4em 1em;font:400 clamp(12px,1.88cqw,15px)/1.55 system-ui;letter-spacing:0;font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--ink) 60%,var(--paper));padding-bottom:1em;border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
 .x26 .head{display:flex;align-items:flex-start;gap:1.15em;margin:1.2em 0 1.45em}
 .x26 .titles{min-width:0;flex:1}
-.x26 .book{flex:0 0 4.5em;width:4.5em;height:6.3em;margin-top:.1em}
-.x26 .board{box-sizing:border-box;height:100%;border-radius:2px 9px 9px 2px;background:var(--ink);color:var(--paper);padding:.55em .4em .45em .72em;display:flex;flex-direction:column;justify-content:space-between;position:relative;box-shadow:inset 7px 0 0 color-mix(in srgb,var(--paper) 14%,transparent),0 14px 18px -16px color-mix(in srgb,var(--ink) 90%,transparent)}
+.x26 .book{flex:0 0 5.6em;width:5.6em;height:7.4em;margin-top:.15em}
+.x26 .board{box-sizing:border-box;height:100%;overflow:hidden;border-radius:2px 10px 10px 2px;background:var(--ink);color:var(--paper);padding:.6em .45em .5em .78em;display:flex;flex-direction:column;justify-content:space-between;position:relative;box-shadow:inset 8px 0 0 color-mix(in srgb,var(--paper) 16%,transparent),0 14px 18px -16px color-mix(in srgb,var(--ink) 90%,transparent)}
 .x26 .board:before{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(118deg,transparent 0 3px,color-mix(in srgb,var(--paper) 9%,transparent) 3px 4px);pointer-events:none}
-.x26 .board small,.x26 .board b,.x26 .board em{position:relative;font-family:var(--face);font-style:var(--lean,normal)}
-.x26 .board small{font-size:9px;letter-spacing:.14em;opacity:.72}
-.x26 .board b{display:block;font-size:12.5px;line-height:1.22;font-weight:600}
-.x26 .board em{font-size:10px;font-style:normal;letter-spacing:.02em;opacity:.75}
+.x26 .board small,.x26 .board b,.x26 .board em{position:relative;color:var(--paper);font-family:var(--face);font-style:var(--lean,normal)}
+.x26 .board small{font-size:10px;letter-spacing:.14em;opacity:.78}
+.x26 .board b{display:block;font-size:15px;line-height:1.2;font-weight:600}
+.x26 .board em{font-size:11px;font-style:normal;letter-spacing:.02em;opacity:.8}
 .x26 .book.pillow .board{border-radius:16px 22px 18px 14px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--paper) 22%,transparent),0 14px 18px -16px color-mix(in srgb,var(--ink) 90%,transparent)}
 .x26 .book.cloth .board{border-radius:7px 16px 13px 5px;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--paper) 16%,transparent),0 14px 18px -16px color-mix(in srgb,var(--ink) 90%,transparent)}
 .x26 .paper h2{font-family:var(--face);font-weight:500;font-style:var(--lean,normal);font-size:clamp(21px,3.35cqw,32px);line-height:1.28;letter-spacing:0;text-wrap:pretty;color:inherit;margin:0;padding:0;border:none}
@@ -37,7 +37,7 @@
 .x26 .paper p:last-child{margin:0}
 .x26 .paper img{display:block;max-width:100%;width:min(100%,560px);height:auto;border:none;border-radius:0;box-shadow:none;background:none;margin:1.9em auto;mix-blend-mode:normal}
 .x26 .turn small{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
-@container (max-width:490px){.x26 .paper{padding:22px 6cqw 30px;line-height:1.9}.x26 .credit{font-size:11.5px}.x26 .book{flex-basis:3.7em;width:3.7em;height:5.3em}.x26 .board b{font-size:11px}.x26 .paper h2{font-size:clamp(20px,5.5cqw,24px)}}
+@container (max-width:490px){.x26 .paper{padding:22px 6cqw 30px;line-height:1.9}.x26 .credit{font-size:11.5px}.x26 .book{flex-basis:4.7em;width:4.7em;height:6.3em}.x26 .board b{font-size:13px}.x26 .paper h2{font-size:clamp(20px,5.5cqw,24px)}}
 .x26 .face-news{--face:Newsreader,'Article CJK','Songti SC',serif}
 .x26 .face-news-i{--face:Newsreader,'Article CJK','Songti SC',serif;--lean:italic}
 .x26 .face-corm{--face:'Cormorant Garamond','Article CJK','Songti SC',serif}
