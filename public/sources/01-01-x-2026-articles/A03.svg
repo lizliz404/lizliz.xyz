@@ -1,1 +1,27 @@
-<svg viewBox="0 0 952 310" xmlns="http://www.w3.org/2000/svg" width="952" height="310" font-size="32" fill="#211A14"><g transform="translate(0 12)"><text y="44">软件订阅</text><text y="144">足球小游戏</text><text y="244">卖源码</text><path stroke="#B4531A" stroke-width="46" d="M230 32h508"/><path stroke="#211A14" stroke-width="46" d="M230 132h194M230 232h1"/><text x="766" y="44">$315,000+</text><text x="450" y="144">$120,000+</text><text x="250" y="244">$97</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 278" width="720" height="278" role="img" aria-label="自4月21日起总收入514453.62美元的构成对比">
+  <text x="0" y="28" font-family="ui-monospace, monospace" font-size="18" letter-spacing="1" fill="#6C6052">总账 · 自 4 月 21 日起（作者自述）</text>
+  <text x="720" y="32" text-anchor="end" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#211A14">$514,453.62</text>
+  <line x1="0" y1="48" x2="720" y2="48" stroke="#211A14" stroke-width="1.5" opacity="0.35"/>
+  <!-- Grid ticks -->
+  <line x1="210" y1="64" x2="210" y2="232" stroke="#211A14" stroke-width="1.2" opacity="0.45"/>
+  <line x1="370" y1="64" x2="370" y2="232" stroke="#211A14" stroke-width="1" stroke-dasharray="4 4" opacity="0.16"/>
+  <line x1="530" y1="64" x2="530" y2="232" stroke="#211A14" stroke-width="1" stroke-dasharray="4 4" opacity="0.16"/>
+  <line x1="690" y1="64" x2="690" y2="232" stroke="#211A14" stroke-width="1" stroke-dasharray="4 4" opacity="0.16"/>
+  <!-- Row 1: SaaS -->
+  <text x="0" y="92" font-family="'Noto Sans CJK SC', sans-serif" font-size="21" font-weight="700" fill="#211A14">软件订阅</text>
+  <text x="0" y="114" font-family="'Noto Sans CJK SC', sans-serif" font-size="15.5" fill="#B4531A">用 AI 前已跑通</text>
+  <rect x="210" y="72" width="380" height="36" rx="2" fill="#B4531A"/>
+  <text x="602" y="98" font-family="ui-monospace, monospace" font-size="22" font-weight="700" fill="#B4531A">$31.5万+</text>
+  <!-- Row 2: Soccer game -->
+  <text x="0" y="152" font-family="'Noto Sans CJK SC', sans-serif" font-size="21" font-weight="700" fill="#211A14">足球小游戏</text>
+  <text x="0" y="174" font-family="'Noto Sans CJK SC', sans-serif" font-size="15.5" fill="#6C6052">5 天百万玩家</text>
+  <rect x="210" y="132" width="145" height="36" rx="2" fill="#211A14"/>
+  <text x="369" y="158" font-family="ui-monospace, monospace" font-size="22" font-weight="700" fill="#211A14">$12万+</text>
+  <!-- Row 3: Source code -->
+  <text x="0" y="212" font-family="'Noto Sans CJK SC', sans-serif" font-size="21" fill="#6C6052">卖工具源码</text>
+  <rect x="210" y="192" width="3" height="36" rx="1" fill="#6C6052"/>
+  <text x="226" y="218" font-family="ui-monospace, monospace" font-size="22" font-weight="700" fill="#6C6052">$97</text>
+  <!-- Baseline -->
+  <line x1="0" y1="242" x2="720" y2="242" stroke="#211A14" stroke-width="1" opacity="0.22"/>
+  <text x="0" y="268" font-family="'Noto Sans CJK SC', sans-serif" font-size="16" fill="#6C6052">其余为 TikTok、广告与内容矩阵 · 全文自然嵌入自家 Virlo 10 次</text>
+</svg>

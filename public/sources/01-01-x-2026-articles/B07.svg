@@ -1,8 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="952" height="192" viewBox="0 0 952 192"  fill="#1F1A17" font-size="28">
-    <defs><g id="pillow" fill="none" stroke="#1F1A17" stroke-width="3"><path d="M0 0Q45 10 90 0Q82 28 90 56Q45 47 0 56Q8 28 0 0Z"/><path d="M12 12l9 7M79 43l-9-7"/></g></defs>
-    <use href="#pillow" x="4" y="16"/><use href="#pillow" x="4" y="114"/>
-    <text x="122" y="52">失眠时</text><text x="122" y="150">调整后</text>
-    <path stroke="#1F1A17" stroke-opacity=".16" stroke-width="40" d="M250 42h455M250 140h455"/>
-    <path stroke="#A63B2C" stroke-width="40" d="M250 42h140"/><path stroke="#1E6055" stroke-width="40" d="M250 140h455"/>
-    <text x="275" y="52" fill="#F2ECE1">2 小时</text><text x="275" y="150" fill="#F2ECE1">6.5 小时</text>
-    <text x="740" y="52">03:00 – 05:00</text><text x="740" y="150">01:00 – 07:30</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 226" width="720" height="226" role="img" aria-label="睡眠时长从2小时改善至6.5小时">
+  <!-- Hour axis ticks: 00:00 (104) to 08:00 (544) -> 55px per hour -->
+  <g font-family="ui-monospace, monospace" font-size="16" fill="#6E6256">
+    <text x="104" y="24" text-anchor="middle">00:00</text>
+    <text x="214" y="24" text-anchor="middle">02:00</text>
+    <text x="324" y="24" text-anchor="middle">04:00</text>
+    <text x="434" y="24" text-anchor="middle">06:00</text>
+    <text x="544" y="24" text-anchor="middle">08:00</text>
+  </g>
+  <g stroke="#2A231D" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="3 4">
+    <line x1="104" y1="34" x2="104" y2="162"/>
+    <line x1="214" y1="34" x2="214" y2="162"/>
+    <line x1="324" y1="34" x2="324" y2="162"/>
+    <line x1="434" y1="34" x2="434" y2="162"/>
+    <line x1="544" y1="34" x2="544" y2="162"/>
+  </g>
+  <!-- Row 1: Insomnia 03:00-05:00 (x=269 w=110) -->
+  <text x="0" y="75" font-family="'Noto Sans CJK SC', sans-serif" font-size="21" font-weight="700" fill="#A63B2C">失眠时</text>
+  <rect x="104" y="48" width="440" height="40" rx="20" fill="#2A231D" fill-opacity="0.06"/>
+  <rect x="269" y="48" width="110" height="40" rx="20" fill="#A63B2C"/>
+  <text x="324" y="75" text-anchor="middle" font-family="ui-monospace, monospace" font-size="18.5" font-weight="700" fill="#FAF5EC">2.0 h</text>
+  <text x="720" y="75" text-anchor="end" font-family="ui-monospace, monospace" font-size="17" fill="#A63B2C">03:00–05:00</text>
+  <!-- Row 2: After 01:00-07:30 (x=159 w=357.5) -->
+  <text x="0" y="143" font-family="'Noto Sans CJK SC', sans-serif" font-size="21" font-weight="700" fill="#1E6055">调整后</text>
+  <rect x="104" y="116" width="440" height="40" rx="20" fill="#2A231D" fill-opacity="0.06"/>
+  <rect x="159" y="116" width="357.5" height="40" rx="20" fill="#1E6055"/>
+  <text x="338" y="143" text-anchor="middle" font-family="ui-monospace, monospace" font-size="18.5" font-weight="700" fill="#FAF5EC">6.5 h</text>
+  <text x="720" y="143" text-anchor="end" font-family="ui-monospace, monospace" font-size="17" fill="#1E6055">01:00–07:30</text>
+  <!-- Bottom comparison legend -->
+  <line x1="0" y1="178" x2="720" y2="178" stroke="#2A231D" stroke-opacity="0.18" stroke-width="1"/>
+  <text x="0" y="210" font-family="'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1E6055">✓ 留下：定时窗帘 · 耳塞 · 手环</text>
+  <text x="720" y="210" text-anchor="end" font-family="'Noto Sans CJK SC', sans-serif" font-size="18" fill="#A63B2C">× 劝退：恢复服 · 网红睡眠枕</text>
+</svg>

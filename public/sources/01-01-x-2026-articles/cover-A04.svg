@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 164" width="132" height="164" aria-hidden="true"><defs><filter id="sh-a04" x="-18%" y="-12%" width="140%" height="135%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#14120E" flood-opacity="0.22"/><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#14120E" flood-opacity="0.16"/></filter><linearGradient id="sp-a04" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.28"/><stop offset="35%" stop-color="#fff" stop-opacity="0.14"/><stop offset="70%" stop-color="#000" stop-opacity="0.10"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient><linearGradient id="pg-a04" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E8DFCE"/><stop offset="50%" stop-color="#F7F2E7"/><stop offset="100%" stop-color="#DDD2BE"/></linearGradient><pattern id="grid-a04" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10,0 H0 V10" fill="none" stroke="#fff" stroke-opacity="0.09" stroke-width="0.6"/></pattern></defs>
+    <g filter="url(#sh-a04)" transform="translate(6,8)">
+      <!-- Die-cut side tabs -->
+      <path d="M100,22 L114,22 Q118,22 118,26 L118,42 Q118,46 114,46 L100,46 Z" fill="#D6E4F2" stroke="#1F4F8C" stroke-width="0.9"/>
+      <path d="M100,52 L114,52 Q118,52 118,56 L118,72 Q118,76 114,76 L100,76 Z" fill="#BBD2EA" stroke="#1F4F8C" stroke-width="0.9"/>
+      <path d="M100,82 L114,82 Q118,82 118,86 L118,102 Q118,106 114,106 L100,106 Z" fill="#1F4F8C"/>
+      <text x="109" y="37" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.5" font-weight="700" fill="#1F4F8C">UI</text>
+      <text x="109" y="67" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.5" font-weight="700" fill="#1F4F8C">JS</text>
+      <text x="109" y="97" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6" font-weight="700" fill="#F4F8FC">GO</text>
+      <!-- Back page thickness -->
+      <rect x="10" y="9" width="93" height="126" rx="3" fill="#F4F8FC" stroke="#B7C8DC" stroke-width="0.9"/>
+      <!-- Main blueprint folder -->
+      <rect x="5" y="4" width="95" height="126" rx="3" fill="#1F4F8C"/>
+      <rect x="5" y="4" width="95" height="126" rx="3" fill="url(#grid-a04)"/>
+      <rect x="5" y="4" width="13" height="126" rx="2" fill="#163966"/>
+      <rect x="18" y="4" width="6" height="126" fill="url(#sp-a04)"/>
+      <text x="59" y="24" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.2" letter-spacing="1.4" fill="#DCE9F7" opacity="0.82">SINGLE FILE</text>
+      <rect x="30" y="36" width="58" height="44" rx="2" fill="#F4F8FC" fill-opacity="0.12" stroke="#F4F8FC" stroke-opacity="0.7" stroke-width="1.1"/>
+      <text x="59" y="64" text-anchor="middle" font-family="ui-monospace, monospace" font-size="16" font-weight="700" fill="#F4F8FC">&lt;/&gt;</text>
+      <text x="59" y="100" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1" fill="#F4F8FC">HTML</text>
+      <text x="59" y="116" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7" letter-spacing="1" fill="#DCE9F7" opacity="0.75">THARIQ</text>
+    </g></svg>

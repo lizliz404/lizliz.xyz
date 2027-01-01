@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 164" width="132" height="164" aria-hidden="true"><defs><filter id="sh-b02" x="-18%" y="-12%" width="140%" height="135%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#14120E" flood-opacity="0.22"/><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#14120E" flood-opacity="0.16"/></filter><linearGradient id="sp-b02" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.28"/><stop offset="35%" stop-color="#fff" stop-opacity="0.14"/><stop offset="70%" stop-color="#000" stop-opacity="0.10"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient><linearGradient id="pg-b02" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E8DFCE"/><stop offset="50%" stop-color="#F7F2E7"/><stop offset="100%" stop-color="#DDD2BE"/></linearGradient></defs>
+    <g filter="url(#sh-b02)" transform="translate(8,8)">
+      
+      <!-- Bottom page block -->
+      <path d="M12,129 L104,129 L112,137 Q110,141 104,142 L14,142 Q6,142 6,135 Z" fill="url(#pg-b02)" stroke="#C7BBA4" stroke-width="0.9"/>
+      <line x1="15" y1="133.5" x2="107" y2="133.5" stroke="#C7BBA4" stroke-width="0.7" opacity="0.65"/>
+      <line x1="15" y1="137.5" x2="106" y2="137.5" stroke="#C7BBA4" stroke-width="0.7" opacity="0.5"/>
+      <!-- Right fore-edge page stack -->
+      <path d="M104,6 L112,12 L112,137 L104,130 Z" fill="url(#pg-b02)" stroke="#C7BBA4" stroke-width="0.9"/>
+      <line x1="107" y1="10" x2="107" y2="133" stroke="#C7BBA4" stroke-width="0.6" opacity="0.55"/>
+      <line x1="109.5" y1="11.5" x2="109.5" y2="135" stroke="#C7BBA4" stroke-width="0.5" opacity="0.45"/>
+      <!-- Front board -->
+      <rect x="6" y="4" width="99" height="126" rx="5" fill="#222E3D" stroke="rgba(0,0,0,0.16)" stroke-width="1"/>
+      <!-- Spine band -->
+      <path d="M6,9 Q6,4 11,4 L19,4 L19,130 L11,130 Q6,130 6,125 Z" fill="#151D27"/>
+      <rect x="19" y="4" width="7" height="126" fill="url(#sp-b02)"/>
+      <line x1="19.5" y1="5" x2="19.5" y2="129" stroke="#000" stroke-opacity="0.18" stroke-width="0.8"/>
+      <line x1="21" y1="5" x2="21" y2="129" stroke="#fff" stroke-opacity="0.18" stroke-width="0.8"/>
+      <!-- Top hairline sheen -->
+      <line x1="14" y1="5.2" x2="101" y2="5.2" stroke="#fff" stroke-opacity="0.22" stroke-width="1"/>
+      <!-- Top micro index -->
+      <text x="61" y="23" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="8.5" letter-spacing="1.6" fill="#F0EDE4" opacity="0.62">7 NÍVEIS</text>
+      <!-- Center custom artwork -->
+      
+      <text x="61.5" y="54" text-anchor="middle" font-family="Georgia, serif" font-size="27" font-style="italic" fill="#D8A657">7</text>
+      <g fill="#F0EDE4">
+        <rect x="31" y="91" width="7.5" height="6" opacity="0.28"/>
+        <rect x="40" y="86" width="7.5" height="11" opacity="0.36"/>
+        <rect x="49" y="81" width="7.5" height="16" opacity="0.46"/>
+        <rect x="58" y="76" width="7.5" height="21" opacity="0.58"/>
+        <rect x="67" y="71" width="7.5" height="26" opacity="0.72"/>
+        <rect x="76" y="66" width="7.5" height="31" opacity="0.86"/>
+        <rect x="85" y="61" width="7.5" height="36" fill="#D8A657"/>
+      </g>
+      <line x1="30" y1="98" x2="94" y2="98" stroke="#F0EDE4" stroke-width="0.9" opacity="0.5"/>
+      <text x="61.5" y="116" text-anchor="middle" font-family="Georgia, serif" font-size="8" letter-spacing="0.8" fill="#C9C5B9">Fisherman</text>
+    
+    </g></svg>

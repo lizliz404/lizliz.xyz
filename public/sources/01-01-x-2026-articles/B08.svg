@@ -1,1 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="952" height="174" viewBox="0 0 952 174" fill="#1B1714" font-size="28"><path d="M30 98Q459 -35 912 98" stroke="#8F4A18" stroke-width="3" stroke-dasharray="9 9" fill="none"/><path fill="#8F4A18" transform="translate(463 36) scale(.58) rotate(4)" d="M-54 0L-70 -21L-60 -21L-37 -6L-10 -6L-33 -60L-18 -60L15 -6L56 -6Q82 0 56 7L15 7L-18 60L-33 60L-10 7L-37 7L-60 21L-70 21Z"/><text x="0" y="148">今天的一张登机牌</text><text text-anchor="end" x="950" y="148">百年后的判断</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 202" width="720" height="202" role="img" aria-label="2026与2126百年尺度对照弧线">
+  <!-- Clean editorial century timeline arc -->
+  <line x1="40" y1="138" x2="680" y2="138" stroke="#1B1714" stroke-width="1.5" opacity="0.3"/>
+  <g stroke="#1B1714" stroke-opacity="0.28" stroke-width="1.2">
+    <line x1="40" y1="130" x2="40" y2="146"/>
+    <line x1="200" y1="134" x2="200" y2="142"/>
+    <line x1="360" y1="132" x2="360" y2="144"/>
+    <line x1="520" y1="134" x2="520" y2="142"/>
+    <line x1="680" y1="130" x2="680" y2="146"/>
+  </g>
+  <!-- Arched perspective bridge -->
+  <path d="M56,124 Q360,-22 664,124" fill="none" stroke="#8F4A18" stroke-width="2.2" stroke-dasharray="6 5"/>
+  <polygon points="656,115 668,126 651,126" fill="#8F4A18"/>
+  <!-- Stub ticket icon on left (2026) -->
+  <g transform="translate(24,78)">
+    <path d="M0,4 Q0,0 4,0 L56,0 Q60,0 60,4 L60,12 A4,4 0 0 0 60,20 L60,28 Q60,32 56,32 L4,32 Q0,32 0,28 L0,20 A4,4 0 0 0 0,12 Z" fill="#EFE7DA" stroke="#8F4A18" stroke-width="1.6"/>
+    <line x1="38" y1="4" x2="38" y2="28" stroke="#8F4A18" stroke-width="1" stroke-dasharray="2 2"/>
+    <text x="19" y="21" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#1B1714">FLY</text>
+    <text x="49" y="20" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" fill="#8F4A18">CO₂</text>
+  </g>
+  <!-- Right landmark (2126) -->
+  <circle cx="678" cy="126" r="10" fill="#8F4A18"/>
+  <circle cx="678" cy="126" r="4" fill="#EFE7DA"/>
+  <!-- Center editorial callout (cleanly above arc curve or inside open arch) -->
+  <text x="360" y="92" text-anchor="middle" font-family="Georgia, 'Noto Serif CJK SC', serif" font-size="22" font-weight="700" fill="#1B1714">拨快一百年</text>
+  <text x="360" y="120" text-anchor="middle" font-family="'Noto Sans CJK SC', sans-serif" font-size="17" fill="#5C5147">零碳后人翻出今天的一张登机牌</text>
+  <!-- Axis dates -->
+  <text x="40" y="170" text-anchor="start" font-family="ui-monospace, monospace" font-size="20" font-weight="700" fill="#8F4A18">2026</text>
+  <text x="40" y="193" text-anchor="start" font-family="'Noto Sans CJK SC', sans-serif" font-size="16" fill="#5C5147">今天的行为</text>
+  <text x="680" y="170" text-anchor="end" font-family="ui-monospace, monospace" font-size="20" font-weight="700" fill="#1B1714">2126</text>
+  <text x="680" y="193" text-anchor="end" font-family="'Noto Sans CJK SC', sans-serif" font-size="16" fill="#5C5147">后人的道德标尺</text>
+</svg>

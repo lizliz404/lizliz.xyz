@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 164" width="132" height="164" aria-hidden="true"><defs><filter id="sh-b03" x="-18%" y="-12%" width="140%" height="135%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#14120E" flood-opacity="0.22"/><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#14120E" flood-opacity="0.16"/></filter><linearGradient id="sp-b03" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.28"/><stop offset="35%" stop-color="#fff" stop-opacity="0.14"/><stop offset="70%" stop-color="#000" stop-opacity="0.10"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient><linearGradient id="pg-b03" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E8DFCE"/><stop offset="50%" stop-color="#F7F2E7"/><stop offset="100%" stop-color="#DDD2BE"/></linearGradient></defs>
+    <g filter="url(#sh-b03)" transform="translate(8,8)">
+      
+      <!-- Bottom page block -->
+      <path d="M12,129 L104,129 L112,137 Q110,141 104,142 L14,142 Q6,142 6,135 Z" fill="url(#pg-b03)" stroke="#B9AE92" stroke-width="0.9"/>
+      <line x1="15" y1="133.5" x2="107" y2="133.5" stroke="#B9AE92" stroke-width="0.7" opacity="0.65"/>
+      <line x1="15" y1="137.5" x2="106" y2="137.5" stroke="#B9AE92" stroke-width="0.7" opacity="0.5"/>
+      <!-- Right fore-edge page stack -->
+      <path d="M104,6 L112,12 L112,137 L104,130 Z" fill="url(#pg-b03)" stroke="#B9AE92" stroke-width="0.9"/>
+      <line x1="107" y1="10" x2="107" y2="133" stroke="#B9AE92" stroke-width="0.6" opacity="0.55"/>
+      <line x1="109.5" y1="11.5" x2="109.5" y2="135" stroke="#B9AE92" stroke-width="0.5" opacity="0.45"/>
+      <!-- Front board -->
+      <rect x="6" y="4" width="99" height="126" rx="5" fill="#DFD6BE" stroke="rgba(0,0,0,0.16)" stroke-width="1"/>
+      <!-- Spine band -->
+      <path d="M6,9 Q6,4 11,4 L19,4 L19,130 L11,130 Q6,130 6,125 Z" fill="#1D5440"/>
+      <rect x="19" y="4" width="7" height="126" fill="url(#sp-b03)"/>
+      <line x1="19.5" y1="5" x2="19.5" y2="129" stroke="#000" stroke-opacity="0.18" stroke-width="0.8"/>
+      <line x1="21" y1="5" x2="21" y2="129" stroke="#fff" stroke-opacity="0.18" stroke-width="0.8"/>
+      <!-- Top hairline sheen -->
+      <line x1="14" y1="5.2" x2="101" y2="5.2" stroke="#fff" stroke-opacity="0.22" stroke-width="1"/>
+      <!-- Top micro index -->
+      <text x="61" y="23" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="8.5" letter-spacing="1.6" fill="#181A16" opacity="0.62">CASE · $1M</text>
+      <!-- Center custom artwork -->
+      
+      <!-- Binder holes / tabs on left spine edge -->
+      <circle cx="12.5" cy="36" r="2.2" fill="#DFD6BE"/>
+      <circle cx="12.5" cy="67" r="2.2" fill="#DFD6BE"/>
+      <circle cx="12.5" cy="98" r="2.2" fill="#DFD6BE"/>
+      <!-- Ruled ledger lines -->
+      <line x1="31" y1="40" x2="92" y2="40" stroke="#181A16" stroke-width="0.6" opacity="0.22"/>
+      <line x1="31" y1="52" x2="92" y2="52" stroke="#181A16" stroke-width="0.6" opacity="0.22"/>
+      <line x1="31" y1="64" x2="92" y2="64" stroke="#181A16" stroke-width="0.6" opacity="0.22"/>
+      <line x1="31" y1="76" x2="92" y2="76" stroke="#181A16" stroke-width="0.6" opacity="0.22"/>
+      <line x1="31" y1="88" x2="92" y2="88" stroke="#181A16" stroke-width="0.6" opacity="0.22"/>
+      <!-- Angled red audit stamp -->
+      <g transform="rotate(-11 61 68)">
+        <rect x="31" y="49" width="61" height="32" rx="2" fill="rgba(223,214,190,0.72)" stroke="#A63226" stroke-width="1.8"/>
+        <rect x="34" y="52" width="55" height="26" fill="none" stroke="#A63226" stroke-width="0.7"/>
+        <text x="61.5" y="65" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="800" fill="#A63226">1,032w</text>
+        <text x="61.5" y="75" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.4" letter-spacing="1.2" fill="#A63226">PUBLIC CSV</text>
+      </g>
+      <text x="61.5" y="114" text-anchor="middle" font-family="Georgia, serif" font-size="8.5" letter-spacing="0.6" fill="#1D5440" font-weight="700">BeaverD</text>
+    
+    </g></svg>

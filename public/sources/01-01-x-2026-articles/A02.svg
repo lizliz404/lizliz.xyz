@@ -16,6 +16,7 @@
         <line x1="342" y1="112" x2="342" y2="226" stroke="#16201B" stroke-width="3" />
         <circle cx="342" cy="112" r="5" fill="#16201B" />
         <circle cx="342" cy="226" r="5" fill="#16201B" />
-        <text x="324" y="160" text-anchor="end" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#16201B">理解与部署差</text>
+        <rect x="128" y="116" width="184" height="38" rx="4" fill="#EFF2ED" fill-opacity="0.92" />
+        <text x="302" y="144" text-anchor="end" font-family="Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" fill="#16201B">理解与部署差</text>
         <text x="424" y="334" text-anchor="end" font-family="Noto Sans CJK SC, sans-serif" font-size="28" fill="#55625B">时间推移 →</text>
       </svg>
