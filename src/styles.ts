@@ -5,7 +5,7 @@ export const s = stylex.create({
   header: { position: 'relative', zIndex: 1, paddingTop: { default: 44, '@media (max-width: 600px)': 32 } },
   headerInner: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', columnGap: 20, rowGap: 14, flexWrap: { default: 'nowrap', '@media (max-width: 640px)': 'wrap' } },
   brandHeading: { margin: 0, lineHeight: 1 },
-  brand: { fontFamily: 'var(--font-wordmark)', fontSize: { default: 38, '@media (max-width: 600px)': 33 }, fontWeight: 600, letterSpacing: '-0.015em', lineHeight: 1, textDecoration: 'none', color: 'var(--ink)' },
+  brand: { fontFamily: 'var(--font-wordmark)', fontSize: { default: 32, '@media (max-width: 600px)': 28 }, fontWeight: 600, letterSpacing: '-0.03em', lineHeight: 1, textDecoration: 'none', color: 'var(--ink)' },
   navGroup: { display: 'flex', alignItems: 'center', gap: { default: 18, '@media (max-width: 640px)': 12 }, flexWrap: 'wrap' },
   nav: { display: 'flex', alignItems: 'center', gap: { default: 24, '@media (max-width: 640px)': 16 }, fontFamily: 'var(--font-ui)', fontSize: 14 },
   navLink: { textDecoration: 'none', color: { default: 'var(--secondary)', ':hover': 'var(--ink)' }, paddingBlock: 6 },

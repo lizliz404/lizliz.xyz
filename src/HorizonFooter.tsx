@@ -60,10 +60,10 @@ function renderWordMask(w: number, h: number, text: string): Uint8Array<ArrayBuf
   off.height = h * scale;
   const c = off.getContext('2d');
   if (!c) return new Uint8Array(w * h);
-  // Fraunces 600 (soft serif, same face as the header wordmark) holds solid strokes at 3-4px cell scale.
+  // Bold geometric sans (Poppins) holds thick solid strokes at 3-4px cell scale.
   // Kept compact and above the horizon so the horizon/ridge never clip it.
   const fontSize = Math.min(h * 0.44, w * 0.185);
-  c.font = `600 ${fontSize * scale}px "Fraunces", Georgia, serif`;
+  c.font = `600 ${fontSize * scale}px "Poppins", system-ui, sans-serif`;
   c.textAlign = 'center';
   c.textBaseline = 'alphabetic';
   c.fillStyle = '#fff';
