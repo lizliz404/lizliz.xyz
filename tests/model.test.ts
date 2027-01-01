@@ -10,8 +10,8 @@ const ids = new Set(catalog.articles.map(article => article.slug));
 describe('real catalog contracts', () => {
   it('contains published original content, not filler', () => {
     expect(catalog.articles.length).toBeGreaterThanOrEqual(44);
-    expect(catalog.projects.length).toBe(9);
-    expect(catalog.projects.filter(p => p.kind === 'site').length).toBe(8);
+    expect(catalog.projects.length).toBe(7);
+    expect(catalog.projects.filter(p => p.kind === 'site').length).toBe(6);
     expect(catalog.projects.filter(p => p.kind === 'brand').length).toBe(1);
     expect(ids.size).toBe(catalog.articles.length); expect(catalog.articles.find(a => a.slug === 'agent-loop')?.title).toBe('Prompt 是一句话，Loop 是一个制度');
   });

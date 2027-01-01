@@ -44,8 +44,6 @@ const REPO_MAP = [
   { url: "https://flappybird.lizliz.xyz/", repo: "flappybird-2026", file: "index.html", kind: "html" },
   { url: "https://brainrush.run/", repo: "BrainRush", file: "index.html", kind: "html" },
   { url: "https://pep-words.brainrush.run/", repo: "pep-words", file: "index.html", kind: "html" },
-  { url: "https://shelfplan.lizliz.xyz/", repo: "retail-space-planner", file: "frontend/index.html", kind: "html" },
-  { url: "https://cutting-die.lizliz.xyz/", repo: "dieline-generator", file: "index.html", kind: "html" },
   { url: "https://bitcoin-whitepaper.lizliz.xyz/", repo: "bitcoin-whitepaper-chinese-translation-2025", file: "index.html", kind: "html" },
   { url: "https://vibe-gba.lizliz.xyz/", repo: "vibe-gba", file: "site/index.html", kind: "html" },
   { url: "https://carver.lizliz.xyz/", repo: "carver", file: "app/layout.tsx", kind: "carver" },

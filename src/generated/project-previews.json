@@ -9,22 +9,6 @@
   },
   {
     "kind": "site",
-    "url": "https://cutting-die.lizliz.xyz/",
-    "title": "Foldy — Packaging dielines in 30 seconds",
-    "description": "Pick a box style, enter dimensions, get cut and fold lines. Export SVG/DXF/PDF — factory verifies before die-making.",
-    "iconUrl": "https://cutting-die.lizliz.xyz/favicon-32x32.png",
-    "ogImage": "https://cutting-die.lizliz.xyz/og.png"
-  },
-  {
-    "kind": "site",
-    "url": "https://shelfplan.lizliz.xyz/",
-    "title": "ShelfPlan — From Empty Shell to Procurement List",
-    "description": "零售空间规划：从空房到可执行采购清单。报价引擎，不是 3D 渲染玩具。",
-    "iconUrl": "https://shelfplan.lizliz.xyz/favicon.svg",
-    "ogImage": "https://shelfplan.lizliz.xyz/og-image.png"
-  },
-  {
-    "kind": "site",
     "url": "https://pep-words.lizliz.xyz/",
     "title": "PEP 英语词汇｜小学初中单词检索、卡片与测试",
     "description": "人教版 PEP 单词工具：检索释义、收藏导出、卡片复习、快速测试。免费。",

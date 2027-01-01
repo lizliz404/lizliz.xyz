@@ -15,27 +15,11 @@ const PROJECT_KINDS = {
 /** Live product / demo sites — order = showcase order. */
 const PROJECT_URLS = [
   "https://brainrush.run/",
-  "https://cutting-die.lizliz.xyz/",
-  "https://shelfplan.lizliz.xyz/",
   "https://pep-words.lizliz.xyz/",
   "https://bitcoin-whitepaper.lizliz.xyz/",
 ];
 
 const FALLBACKS = {
-  "https://cutting-die.lizliz.xyz/": {
-    title: "Foldy — Packaging Dielines, Drafted in 30 Seconds",
-    description:
-      "For merchandisers who wait on no one. Pick a box style, enter dimensions, get cut lines and fold lines. Export SVG/DXF/PDF drafts — factory verifies before die-making.",
-    iconUrl: "https://cutting-die.lizliz.xyz/favicon-32x32.png",
-    ogImage: "https://dieline-generator.lizliz.xyz/og.png",
-  },
-  "https://shelfplan.lizliz.xyz/": {
-    title: "ShelfPlan — From Empty Shell to Procurement List",
-    description:
-      "零售空间规划工具：从空房子到可执行采购清单。报价引擎，不是3D渲染工具。",
-    iconUrl: "https://shelfplan.lizliz.xyz/favicon.svg",
-    ogImage: "https://shelfplan.lizliz.xyz/og-image.png",
-  },
   "https://brainrush.run/": {
     title: "BrainRush Arcade · Five browser games by Liz",
     description:

@@ -30,16 +30,6 @@ const COPY = {
     description:
       "Agents build pipeline, move deals, and grow accounts around the clock.",
   },
-  "https://cutting-die.lizliz.xyz/": {
-    title: "Foldy — Packaging dielines in 30 seconds",
-    description:
-      "Pick a box style, enter dimensions, get cut and fold lines. Export SVG/DXF/PDF — factory verifies before die-making.",
-  },
-  "https://shelfplan.lizliz.xyz/": {
-    title: "ShelfPlan — From Empty Shell to Procurement List",
-    description:
-      "零售空间规划：从空房到可执行采购清单。报价引擎，不是 3D 渲染玩具。",
-  },
   "https://brainrush.run/flappy/": {
     title: "Flappy FPV — First-Person Flappy Bird",
     description:
