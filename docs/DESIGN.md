@@ -39,7 +39,6 @@ layout:
     - activity-heatmap-snake
     - scenic-footer
 rules:
-  - Wordmark blacklist (do NOT use or re-propose for `LizLiz` wordmark / README banner): `Instrument Serif`, `Fraunces`, `Poppins`, and `Lora`. Use `Caveat 700` (kept pixel-rasterized inside the footer canvas & README banner).
   - Store the reading theme in localStorage[liz-theme]. Light mode renders the sunlit coast and dark mode renders the twilight city (no river, arched stone viaduct with passing commuter train).
   - Pausey lives inside the project river marquee (`ProjectsMarquee`), never as a dangling note below `#projects`.
   - Koi canvas strictly excludes EVERY `[data-koi-block]` (masthead, connect row, writing, activity, footer) across ALL viewport widths with scroll-synced `measureContent()` and hard positional clamping/reflection.
@@ -47,7 +46,7 @@ rules:
   - Keep the pixel wordmark solid (hard mask threshold, one-cell drop shadow, zero sawtooth) and clear of the horizon/skyline. Repaint once when fonts finish loading.
   - Never copy `wl.do`'s full-section `filter: blur()` reveal or unoptimized raster assets.
   - Brand mark / favicon: Coastal Sun Horizon Stamp (`public/favicon.svg`, multi-size `favicon.ico` 16/32/48, `favicon-32x32.png`, full-bleed square `apple-touch-icon.png` 180, `icon-192.png`, `icon-512.png`, `site.webmanifest`). Sunset sky `#f9dc9e → #d85432`, cream sun `#fff5d9`, deep teal sea `#287274 → #14444d`.
-  - OG images use English (or wordmark-only poster with zero slogan/category list), verified visually at 1200×630 and 320px chat preview. Home `og-image.png`: warm paper `#f9f4e9`, Caveat `LizLiz` pixel coastal horizon (ask Liz before regenerating).
+  - OG images use English (or wordmark-only poster with zero slogan/category list), verified visually at 1200×630 and 320px chat preview. Home `og-image.png`: warm paper `#f9f4e9`, Caveat `LizLiz.` over the uncropped Bayer-dithered coastal horizon.
 ---
 
 # LizLiz Design Contract (`2026-12-29`)
