@@ -1,0 +1,35 @@
+/* Reusable native CSS scroll-snap swipe gallery for any article (zero JS, peek affordance). */
+.gallery{
+  display:flex;
+  align-items:stretch;
+  gap:clamp(12px,2.2vw,18px);
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  padding:4px 2px 14px;
+  margin:0.8em 0 2.2em;
+  scrollbar-width:thin;
+  scrollbar-color:color-mix(in srgb,currentColor 26%,transparent) transparent;
+}
+.gallery > *{
+  flex:0 0 89%;
+  min-width:0;
+  scroll-snap-align:start;
+  box-sizing:border-box;
+}
+.gallery > img{
+  width:89%;
+  height:auto;
+  border-radius:4px;
+  margin:0;
+  object-fit:cover;
+}
+.gallery::-webkit-scrollbar{height:5px}
+.gallery::-webkit-scrollbar-track{background:transparent}
+.gallery::-webkit-scrollbar-thumb{background:color-mix(in srgb,currentColor 24%,transparent);border-radius:99px}
+@media(min-width:680px){
+  .gallery{padding-bottom:16px}
+  .gallery > *{flex:0 0 86%}
+  .gallery > img{width:86%}
+}

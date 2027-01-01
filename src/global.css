@@ -1,4 +1,5 @@
 @import '../assets/fonts/fonts.css';
+@import './gallery.css';
 @import './x-articles.css';
 @font-face{font-family:MainBodyFallback;src:local(Arial);ascent-override:95.74%;descent-override:26.08%;line-gap-override:0%;size-adjust:105.08%}
 @font-face{font-family:MainUiFallback;src:local(Arial);ascent-override:92.83%;descent-override:30.94%;line-gap-override:8.84%;size-adjust:113.11%}
@@ -10,6 +11,7 @@
     --font-body:Lora,MainBodyFallback,var(--cjk-sans);
     --font-ui:Poppins,MainUiFallback,var(--cjk-sans);
     --font-display:Lora,MainBodyFallback,var(--cjk-sans);
+    --font-wordmark:Fraunces,MainBodyFallback,Georgia,serif;
     --font-reader-title:var(--font-ui);
     /* Warm reading surfaces from design-color-surface-preferences, band B. */
     --paper:oklch(0.967 0.015 85);
