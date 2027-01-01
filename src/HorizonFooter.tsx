@@ -352,6 +352,12 @@ export function HorizonFooter(props: { isZh: boolean; theme: 'light' | 'dark' })
             copiedLabel={props.isZh ? '已复制' : 'Copied'}
             text={props.isZh ? '复制链接' : 'Share'}
           />
+          <CopyButton
+            value="0x674d2672FC5408EeDD1c91Ec5681AA86E4a3c58e"
+            label={props.isZh ? '复制 EVM 收款地址（ETH / BSC / ARB / POL）' : 'Copy EVM address (ETH / BSC / ARB / POL)'}
+            copiedLabel={props.isZh ? '地址已复制' : 'Address copied'}
+            text={props.isZh ? '赞赏' : 'Support'}
+          />
           <a href="https://x.com/lizliz404" target="_blank" rel="noopener noreferrer">X</a>
           <a href="https://okjk.co/znTaA1" target="_blank" rel="noopener noreferrer">{props.isZh ? '即刻' : 'Jike'}</a>
           <a href="/rss.xml">RSS</a>
