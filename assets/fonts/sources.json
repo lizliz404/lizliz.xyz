@@ -3,6 +3,7 @@
   "files": [
     { "family": "Lora", "weight": 400, "file": "lora-latin-400-normal.woff2" },
     { "family": "Lora", "weight": 500, "file": "lora-latin-500-normal.woff2" },
+    { "family": "Fraunces", "weight": 600, "file": "fraunces-latin-600-normal.woff2" },
     { "family": "Poppins", "weight": 400, "file": "poppins-latin-400-normal.woff2" },
     { "family": "Poppins", "weight": 500, "file": "poppins-latin-500-normal.woff2" },
     { "family": "Poppins", "weight": 600, "file": "poppins-latin-600-normal.woff2" }

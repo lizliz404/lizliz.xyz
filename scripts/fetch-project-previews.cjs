@@ -21,16 +21,16 @@ const PROJECT_URLS = [
 
 const FALLBACKS = {
   "https://brainrush.run/": {
-    title: "BrainRush Arcade · Five browser games by Liz",
+    title: "BrainRush Arcade · 14 browser games by Liz",
     description:
-      "Five free browser games by Liz: Afterbell, Rewire City, Brain Rush, Flappy FPV, and HoloPinch — puzzle, arcade, study, and browser AR.",
+      "14 browser games by Liz: Flappy FPV, Afterbell, Rewire City, Brain Rush, HoloPinch, Trauma, Tilt Jar, Paperbag Party, Sizzle, Lunar Logic, Highway Pig, Firsthand, Iron Load, and Diamond Pipe.",
     iconUrl: "https://brainrush.run/brain-rush-icon.svg",
     ogImage: "https://brainrush.run/brain-rush-social.png",
   },
   "https://pep-words.lizliz.xyz/": {
     title: "PEP 英语词汇｜小学初中单词检索、卡片与测试",
     description:
-      "人教版 PEP 单词工具：检索释义、收藏导出、卡片复习、快速测试。免费。",
+      "人教版 PEP 单词工具：检索释义、收藏导出、卡片复习、快速测试。",
     iconUrl: "https://pep-words.lizliz.xyz/pep-words-logo.svg",
     ogImage: "https://pep-words.lizliz.xyz/pep-words-screenshot.png",
   },

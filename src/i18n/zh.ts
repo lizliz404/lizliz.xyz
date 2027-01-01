@@ -14,7 +14,7 @@ const zh: Translations = {
   "articles.related": "相关",
 
   "pausey.lede": "Pausey 在 Omarchy 上记录桌面活跃时间，到点用全屏画面提醒你休息。用麦克风时可以自动推迟提醒。",
-  "pausey.status": "目前是 beta 插件，还没有上架插件市场。从 GitHub 仓库安装。",
+  "pausey.status": "已上架 Omarchy 插件市场，也可从 GitHub 仓库安装。",
   "pausey.install": "安装",
   "pausey.github": "GitHub 源码与安装说明",
   "pausey.back": "← 返回首页",

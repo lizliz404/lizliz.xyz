@@ -12,7 +12,7 @@ const en = {
   "articles.related": "Related",
 
   "pausey.lede": "Pausey tracks active desktop time on Omarchy and shows a full-screen break when it is time to rest. Reminders can be deferred automatically while the microphone is in use.",
-  "pausey.status": "It is a beta plugin and is not listed in a plugin marketplace. Install it from the GitHub repository.",
+  "pausey.status": "Published on the Omarchy Plugin Marketplace, or install directly from GitHub.",
   "pausey.install": "Install",
   "pausey.github": "Source and install guide on GitHub",
   "pausey.back": "← Back to home",

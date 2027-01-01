@@ -132,7 +132,7 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     const templatesRoot = await mount('/templates/');
     expect(templatesRoot.textContent).toContain('这页找不到。');
   });
-  it('renders the standalone /pausey product page with no personal site chrome, interactive break preview, and beta status', async () => {
+  it('renders the standalone /pausey product page with no personal site chrome, interactive break preview, and marketplace listing', async () => {
     const root = await mount('/pausey/');
     expect(root.querySelector('[data-product-shell="pausey"]')).not.toBeNull();
     expect(root.querySelector('.horizon-footer')).toBeNull();
@@ -141,8 +141,10 @@ describe('real Solid 2 DOM flows (jsdom, not a browser)', () => {
     expect(root.querySelector('h1')?.textContent).toBe('Pausey');
     expect(root.querySelector('a[href="/"]')).not.toBeNull();
     expect(root.querySelector('a[href="https://github.com/lizliz404/omarchy-pausey"]')).not.toBeNull();
+    expect(root.querySelector('a[href="https://omarchyplugins.com/plugin.html?id=io.github.lizliz404.pausey"]')).not.toBeNull();
     expect(root.textContent).toContain('omarchy plugin add');
-    expect(root.textContent).toContain('还没有上架插件市场');
+    expect(root.textContent).toContain('已上架 Omarchy 插件市场');
+    expect(root.textContent).not.toContain('还没有上架插件市场');
     clickNamed(root, '预览 5 秒休息'); await settle();
     expect(root.querySelector('.pz-preview')?.getAttribute('data-state')).toBe('active');
     clickNamed(root, '模拟麦克风'); await settle();

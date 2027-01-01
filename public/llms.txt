@@ -9,7 +9,7 @@
 - [Skills](https://github.com/lizliz404/agent-skills): agent skills repository on GitHub
 - [Agent brief](https://lizliz.xyz/agents.md): short site map for agents (not a coding rulebook)
 - [AdventureX 2026](https://lizliz.xyz/adventurex-2026/): volunteer-channel data portrait
-- [Pausey](https://lizliz.xyz/pausey/): break reminder plugin for Omarchy (beta, source on GitHub)
+- [Pausey](https://lizliz.xyz/pausey/): break reminder plugin for Omarchy (published on the Omarchy Plugin Marketplace)
 - [Leafrest](https://lizliz.xyz/leafrest/): calm, native Markdown editor built with Go and MyGo (private Linux alpha, public screenshot preview)
 - [Vitrine](https://lizliz.xyz/vitrine/): living storefront showcase with MAISON VERA apparel (Prouvé forest & linen) and AURELIA STACK jewelry (Aesop dark steel & linen)
 - [RSS](https://lizliz.xyz/rss.xml)
