@@ -60,14 +60,14 @@ function renderWordMask(w: number, h: number, text: string): Uint8Array<ArrayBuf
   off.height = h * scale;
   const c = off.getContext('2d');
   if (!c) return new Uint8Array(w * h);
-  // Bold geometric sans (Poppins) holds thick solid strokes at 3-4px cell scale.
+  // Caveat 700 handwritten wordmark, rasterized onto the 3-4px logical cell grid so it stays crisp pixel art.
   // Kept compact and above the horizon so the horizon/ridge never clip it.
-  const fontSize = Math.min(h * 0.44, w * 0.185);
-  c.font = `600 ${fontSize * scale}px "Poppins", system-ui, sans-serif`;
+  const fontSize = Math.min(h * 0.56, w * 0.235);
+  c.font = `700 ${fontSize * scale}px "Caveat", cursive, sans-serif`;
   c.textAlign = 'center';
   c.textBaseline = 'alphabetic';
   c.fillStyle = '#fff';
-  c.fillText(text, w * scale * 0.5, h * scale * 0.53);
+  c.fillText(text, w * scale * 0.5, h * scale * 0.54);
   const data = c.getImageData(0, 0, off.width, off.height).data;
   const mask = new Uint8Array(w * h);
   for (let y = 0; y < h; y++) {
@@ -212,8 +212,8 @@ export function HorizonFooter(props: { isZh: boolean; theme: 'light' | 'dark' })
             const shY = Math.max(0, y - 1);
             const ws = wordMask[shY * cw + shX];
             if (ny > 0.08) {
-              if (wm > 120) rgb = DAY_WORD;
-              else if (ws > 120) rgb = DAY_WORD_SHADE;
+              if (wm > 96) rgb = DAY_WORD;
+              else if (ws > 96) rgb = DAY_WORD_SHADE;
             }
           } else {
             const seaT = Math.min(1, (y - horizonY) / (ch - horizonY));
@@ -315,7 +315,7 @@ export function HorizonFooter(props: { isZh: boolean; theme: 'light' | 'dark' })
 
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
-    if (document.fonts) void document.fonts.ready.then(() => { if (!destroyed) resize(); });
+    if (document.fonts) void Promise.all([document.fonts.load('700 48px "Caveat"'), document.fonts.ready]).then(() => { if (!destroyed) resize(); });
     const io = typeof IntersectionObserver !== 'undefined'
       ? new IntersectionObserver(entries => { active = entries[0]?.isIntersecting ?? false; refresh(); })
       : null;

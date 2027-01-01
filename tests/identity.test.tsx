@@ -36,15 +36,16 @@ describe('restored typography and Iconoir identity', () => {
     expect(styles).toMatch(/readerTitle:[^\n]*fontWeight: 600/);
     expect(styles).toMatch(/pageTitle:[^\n]*fontWeight: 600/);
   });
-  it('ships self-hosted Lora and Poppins Latin woff2 files', async () => {
+  it('ships self-hosted Lora, Poppins and Caveat Latin woff2 files', async () => {
     const css = await readFile('assets/fonts/fonts.css', 'utf8');
     const files = [...css.matchAll(/url\(['"]?\/fonts\/([^'")]+)['"]?\)/g)].map(match => match[1]);
-    expect(files).toHaveLength(5);
+    expect(files).toHaveLength(6);
     for (const file of files) expect((await readFile(`assets/fonts/${file}`)).subarray(0, 4).toString()).toBe('wOF2');
     expect(css).not.toContain('Instrument Serif');
     expect(css).not.toContain('Fraunces');
     expect(css).toContain("font-family: 'Lora'");
     expect(css).toContain("font-family: 'Poppins'");
+    expect(css).toContain("font-family: 'Caveat'");
     expect(css).not.toMatch(/fonts\.gstatic\.com|Inter|Geist/);
     expect(await readFile('assets/iconoir/LICENSE', 'utf8')).toContain('MIT License');
   });

@@ -11,7 +11,7 @@
     --font-body:Lora,MainBodyFallback,var(--cjk-sans);
     --font-ui:Poppins,MainUiFallback,var(--cjk-sans);
     --font-display:Lora,MainBodyFallback,var(--cjk-sans);
-    --font-wordmark:Poppins,MainUiFallback,var(--cjk-sans);
+    --font-wordmark:Caveat,cursive,sans-serif;
     --font-reader-title:var(--font-ui);
     /* Warm reading surfaces from design-color-surface-preferences, band B. */
     --paper:oklch(0.967 0.015 85);

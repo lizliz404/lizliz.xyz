@@ -14,6 +14,13 @@
   src: url('/fonts/lora-latin-500-normal.woff2') format('woff2');
 }
 @font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/caveat-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
   font-family: 'Poppins';
   font-style: normal;
   font-weight: 400;

@@ -522,8 +522,8 @@ export function createCity(w: number, h: number, wordMask: Uint8Array<ArrayBuffe
     for (let x = 0; x < w; x++) {
       const wm = wordMask[y * w + x];
       const ws = wordMask[Math.max(0, y - 1) * w + Math.max(0, x - 1)];
-      if (wm > 120) wordPixels.push({ x, y, rgb: WORD_INK });
-      else if (ws > 120) wordPixels.push({ x, y, rgb: WORD_SHADE });
+      if (wm > 96) wordPixels.push({ x, y, rgb: WORD_INK });
+      else if (ws > 96) wordPixels.push({ x, y, rgb: WORD_SHADE });
     }
   }
 
