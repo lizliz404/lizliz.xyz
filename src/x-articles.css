@@ -1,11 +1,9 @@
-/* Self-hosted OFL 1.1 webfonts (Latin + 100%-corpus CJK/JP subsets + Geist Mono) */
+/* Self-hosted OFL 1.1 webfonts (Latin + 100%-corpus CJK/JP subsets + Geist Mono; zero Fraunces) */
 @font-face{font-family:'Card Geist';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/articles/geist.woff2) format('woff2')}
 @font-face{font-family:'Card Geist Mono';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/articles/geist-mono.woff2) format('woff2')}
 @font-face{font-family:'Card Bricolage';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/articles/bricolage-500.woff2) format('woff2')}
 @font-face{font-family:'Card Bricolage';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/articles/bricolage-600.woff2) format('woff2')}
 @font-face{font-family:'Card Bricolage';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/articles/bricolage-700.woff2) format('woff2')}
-@font-face{font-family:'Card Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/articles/fraunces-var.woff2) format('woff2')}
-@font-face{font-family:'Card Fraunces';font-style:italic;font-weight:100 900;font-display:swap;src:url(/fonts/articles/fraunces-var-i.woff2) format('woff2')}
 @font-face{font-family:'Card Newsreader';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/articles/newsreader-400.woff2) format('woff2')}
 @font-face{font-family:'Card Newsreader';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/articles/newsreader-400i.woff2) format('woff2')}
 @font-face{font-family:'Card Cormorant';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/articles/cormorant-400.woff2) format('woff2')}
@@ -21,7 +19,7 @@
 @font-face{font-family:'Card Sans SC';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/articles/noto-sans-sc-500.woff2) format('woff2')}
 @font-face{font-family:'Card Sans SC';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/articles/noto-sans-sc-700.woff2) format('woff2')}
 
-/* X 2026 article card styling inside reusable .gallery */
+/* X 2026 article cards inside reusable .gallery */
 .x26-wrap{container-type:inline-size;isolation:isolate}
 .x26 .sheet{display:flex;flex-direction:column;min-width:0}
 .x26 a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
@@ -33,12 +31,12 @@
   color:var(--ink);
   border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);
   border-radius:4px;
-  box-shadow:0 16px 38px -28px rgba(20,18,14,.30),0 2px 6px -4px rgba(20,18,14,.08);
-  padding:clamp(18px,3.6cqw,34px) clamp(16px,4.2cqw,36px) clamp(20px,3.8cqw,32px);
+  box-shadow:0 16px 38px -28px rgba(20,18,14,.28),0 2px 6px -4px rgba(20,18,14,.07);
+  padding:clamp(20px,4cqw,36px) clamp(18px,4.5cqw,38px) clamp(22px,4cqw,34px);
   flex:1 0 auto;
   display:flex;
   flex-direction:column;
-  font:400 clamp(14px,2.05cqw,15.5px)/1.68 var(--body-face);
+  font:400 clamp(14px,2.05cqw,15.5px)/1.72 var(--body-face);
   letter-spacing:.008em;
   text-align:left;
   line-break:strict;
@@ -49,18 +47,18 @@
 .x26 .paper a{color:inherit;background:none;border:0;text-decoration:none}
 .x26 .paper a:hover{text-decoration:underline;text-underline-offset:.22em;text-decoration-color:var(--accent)}
 
-/* Full clickable data & attribution row -> jumps straight to original X post */
+/* Full clickable credit & X-native metrics row */
 .x26 .paper a.credit{
   display:flex;
   align-items:center;
   justify-content:space-between;
   flex-wrap:wrap;
-  gap:3px 10px;
-  font:400 clamp(10.5px,1.58cqw,12px)/1.38 'Card Geist Mono',ui-monospace,monospace;
+  gap:4px 12px;
+  font:400 clamp(10.5px,1.56cqw,12px)/1.35 'Card Geist Mono',ui-monospace,monospace;
   letter-spacing:.01em;
   font-variant-numeric:tabular-nums;
-  color:color-mix(in srgb,var(--ink) 62%,var(--paper));
-  padding:0 0 10px;
+  color:color-mix(in srgb,var(--ink) 56%,var(--paper));
+  padding:0 0 12px;
   border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent);
   transition:color .15s,border-color .15s;
 }
@@ -72,21 +70,61 @@
   border-bottom-color:var(--accent);
   text-decoration:none;
 }
-.x26 .paper a.credit .c-stats{
-  text-decoration:underline;
-  text-decoration-color:color-mix(in srgb,var(--accent) 42%,transparent);
-  text-underline-offset:3px;
+.x26 .c-stats{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
 }
-.x26 .paper a.credit:hover .c-stats{
-  text-decoration-color:var(--accent);
+.x26 .c-stat{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+}
+/* Crisp X-native icons via CSS mask (inherits currentColor, survives sanitizeHtml) */
+.x26 .ic{
+  display:inline-block;
+  width:13px;
+  height:13px;
+  flex:0 0 13px;
+  background-color:currentColor;
+  -webkit-mask-repeat:no-repeat;
+  -webkit-mask-position:center;
+  -webkit-mask-size:contain;
+  mask-repeat:no-repeat;
+  mask-position:center;
+  mask-size:contain;
+  opacity:.82;
+}
+.x26 .ic-view{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z' fill='black' stroke='none'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4zm9.248 0v-7h2v7h-2z' fill='black'/%3E%3C/svg%3E");
+}
+.x26 .ic-like{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E");
+}
+.x26 .ic-bm{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z'/%3E%3C/svg%3E");
+}
+.x26 .ic-ext{
+  width:11px;
+  height:11px;
+  flex-basis:11px;
+  margin-left:-2px;
+  opacity:.65;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E");
 }
 
-/* Header: 3D bespoke book SVG + original title + Chinese thesis + 1-line deck */
+/* Header section: 3D minimal book SVG + original title + TWO cohesive muted gray subtitle lines */
 .x26 .head{
   display:flex;
   align-items:center;
   gap:clamp(12px,2.4cqw,20px);
-  margin:clamp(14px,2.4cqw,20px) 0 clamp(12px,2.2cqw,18px);
+  margin:clamp(18px,3.1cqw,26px) 0 0;
+  padding-bottom:clamp(18px,3.1cqw,26px);
+  border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent);
 }
 .x26 .book-right .head{flex-direction:row-reverse}
 .x26 .titles{min-width:0;flex:1}
@@ -106,10 +144,9 @@
   font-family:var(--title-face);
   font-weight:var(--title-weight,500);
   font-style:var(--title-style,normal);
-  font-size:clamp(17.5px,2.9cqw,24.5px);
+  font-size:clamp(18px,2.95cqw,25px);
   line-height:var(--title-lh,1.22);
   letter-spacing:var(--title-ls,-0.012em);
-  font-variation-settings:var(--title-var,normal);
   text-wrap:balance;
   color:var(--ink);
   margin:0;
@@ -117,24 +154,26 @@
   border:none;
 }
 .x26 .paper h3[lang="ja"]{word-break:auto-phrase}
+/* Both lines under the original title share the same calm muted gray hierarchy */
 .x26 .paper p.zh{
   font-family:var(--body-face);
-  font-size:clamp(13.5px,2cqw,15.5px);
-  line-height:1.42;
-  font-weight:600;
-  margin:.42em 0 0;
-  color:var(--ink);
+  font-size:clamp(13.2px,1.92cqw,14.8px);
+  line-height:1.48;
+  font-weight:500;
+  margin:.5em 0 0;
+  color:color-mix(in srgb,var(--ink) 64%,var(--paper));
   text-wrap:balance;
 }
 .x26 .paper p.deck{
   font-family:var(--body-face);
-  font-size:clamp(12.5px,1.78cqw,13.5px);
-  line-height:1.5;
-  margin:.32em 0 0;
-  color:color-mix(in srgb,var(--ink) 66%,var(--paper));
+  font-size:clamp(12.2px,1.72cqw,13.2px);
+  line-height:1.52;
+  font-weight:400;
+  margin:.3em 0 0;
+  color:color-mix(in srgb,var(--ink) 56%,var(--paper));
 }
 
-/* Diagram */
+/* Diagram section with generous breathing room & clean divider below */
 .x26 .paper img.diagram{
   display:block;
   max-width:100%;
@@ -144,42 +183,42 @@
   border-radius:0;
   box-shadow:none;
   background:none;
-  margin:.6em auto 1em;
+  margin:clamp(18px,3.2cqw,26px) auto;
   mix-blend-mode:normal;
 }
-.x26 .paper img.diagram-compact{width:min(100%,216px)}
+.x26 .paper img.diagram-compact{width:min(100%,220px)}
 
-/* Rich 3-point analytical breakdown (restored pre-rewrite density!) */
+/* 3 analytical points — NO dividers between items; clean whitespace + section dividers above & below */
 .x26 .paper ul.pts{
   list-style:none;
-  margin:0 0 1em;
-  padding:0;
-  border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);
+  margin:0;
+  padding:clamp(18px,3.2cqw,26px) 0 clamp(18px,3.2cqw,24px);
+  border-top:1px solid color-mix(in srgb,var(--ink) 13%,transparent);
 }
 .x26 .paper ul.pts li{
-  margin:0;
-  padding:9px 0;
-  border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent);
-  line-height:1.62;
+  margin:0 0 15px;
+  padding:0;
+  border:none;
+  line-height:1.68;
   color:color-mix(in srgb,var(--ink) 92%,var(--paper));
 }
-.x26 .paper ul.pts li:last-child{border-bottom:none;padding-bottom:2px}
+.x26 .paper ul.pts li:last-child{margin-bottom:0}
 .x26 .paper ul.pts strong{
   display:block;
   font-family:var(--body-face);
   font-weight:700;
-  font-size:clamp(13px,1.92cqw,14.5px);
-  line-height:1.38;
+  font-size:clamp(13.2px,1.94cqw,14.5px);
+  line-height:1.4;
   color:var(--ink);
-  margin-bottom:2px;
+  margin-bottom:3px;
 }
 .x26 .paper ul.pts strong::before{
   content:'';
   display:inline-block;
   width:6px;
   height:6px;
-  margin-right:7px;
-  vertical-align:0.14em;
+  margin-right:8px;
+  vertical-align:0.13em;
   background:var(--accent);
 }
 .x26 .paper code{
@@ -191,10 +230,10 @@
   color:inherit;
 }
 
-/* Verbatim original pull quote */
+/* Verbatim quote section */
 .x26 .paper blockquote.pull{
-  margin:.2em 0 0;
-  padding:10px 0 0;
+  margin:0;
+  padding:clamp(18px,3cqw,24px) 0;
   border:none;
   border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);
   background:none;
@@ -203,33 +242,34 @@
 .x26 .paper blockquote.pull .q-body{
   display:block;
   border-left:2.5px solid var(--accent);
-  padding-left:11px;
+  padding-left:12px;
   font-family:var(--quote-face);
   font-style:var(--quote-style,italic);
-  font-size:clamp(13px,1.88cqw,14.5px);
-  line-height:1.5;
+  font-size:clamp(13.2px,1.92cqw,14.8px);
+  line-height:1.56;
   letter-spacing:0;
   text-wrap:pretty;
 }
 .x26 .paper blockquote.pull .q-zh{
   display:block;
-  padding-left:13.5px;
-  margin-top:3px;
+  padding-left:14.5px;
+  margin-top:5px;
   font-family:var(--body-face);
   font-style:normal;
-  font-size:clamp(11.8px,1.68cqw,12.8px);
-  line-height:1.48;
-  color:color-mix(in srgb,var(--ink) 64%,var(--paper));
+  font-size:clamp(12px,1.7cqw,13px);
+  line-height:1.52;
+  color:color-mix(in srgb,var(--ink) 62%,var(--paper));
 }
 
-/* Closing transferable question anchored at card bottom */
+/* Closing transferable prompt section */
 .x26 .paper p.ask{
   margin:auto 0 0;
-  padding-top:12px;
+  padding:clamp(14px,2.5cqw,20px) 0 0;
+  border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);
   font-family:var(--body-face);
   font-weight:600;
-  font-size:clamp(12.5px,1.82cqw,13.5px);
-  line-height:1.48;
+  font-size:clamp(12.6px,1.84cqw,13.6px);
+  line-height:1.54;
   color:color-mix(in srgb,var(--ink) 84%,var(--paper));
 }
 .x26 .paper p.ask::before{
@@ -239,37 +279,38 @@
 }
 
 @media(max-width:520px){
-  .x26 .paper{padding:16px 14px 18px;font-size:13.8px;line-height:1.62}
-  .x26 .head{gap:10px;align-items:flex-start}
+  .x26 .paper{padding:18px 15px 20px;font-size:13.8px;line-height:1.68}
+  .x26 .head{gap:11px;align-items:flex-start;margin:16px 0 0;padding-bottom:16px}
   .x26 .cover{flex-basis:64px;width:64px}
-  .x26 .paper h3{font-size:17px;line-height:1.24}
-  .x26 .paper p.zh{font-size:13.4px}
-  .x26 .paper p.deck{font-size:12.2px}
-  .x26 .paper a.credit{font-size:10.5px}
-  .x26 .paper img.diagram-compact{width:min(100%,180px)}
+  .x26 .paper h3{font-size:17.2px;line-height:1.25}
+  .x26 .paper p.zh{font-size:13px}
+  .x26 .paper p.deck{font-size:12px}
+  .x26 .paper a.credit{font-size:10.4px;gap:4px 8px}
+  .x26 .c-stats{gap:8px}
+  .x26 .paper img.diagram-compact{width:min(100%,188px)}
 }
 
-/* Gallery section headings inside the Article */
+/* Clean gallery section headings (zero tutorial "左右滑动" label) */
 .x26-wrap > h2{
   display:flex;
   align-items:baseline;
   justify-content:space-between;
   gap:10px;
-  margin:2em 0 .25em;
-  padding-bottom:.35em;
+  margin:2.2em 0 .35em;
+  padding-bottom:.38em;
   border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent);
   font-size:clamp(16px,2.4cqw,19px);
   line-height:1.3;
   letter-spacing:0;
 }
-.x26-wrap > h2:first-child{margin-top:.8em}
+.x26-wrap > h2:first-child{margin-top:.9em}
 .x26-wrap > h2 span{
   font:400 12px/1 'Card Geist Mono',ui-monospace,monospace;
-  opacity:.56;
-  letter-spacing:.03em;
+  opacity:.52;
+  letter-spacing:.04em;
 }
 
-/* Curated editorial voices — Latin + 100%-subsetted CJK/JP + Geist Mono */
+/* Curated editorial voices — zero Fraunces, distinct headlines inside every 4-card gallery */
 .x26 .v-news-serif{
   --title-face:'Card Newsreader','Card Serif SC',serif;
   --title-weight:400;
@@ -301,6 +342,15 @@
   --quote-style:italic;
   --body-face:'Card Plex','Card Sans SC',sans-serif;
 }
+.x26 .v-corm-i-geist{
+  --title-face:'Card Cormorant','Card Serif SC',serif;
+  --title-weight:400;
+  --title-style:italic;
+  --title-lh:1.14;
+  --quote-face:'Card Cormorant','Card Serif SC',serif;
+  --quote-style:italic;
+  --body-face:'Card Geist','Card Sans SC',sans-serif;
+}
 .x26 .v-corm-serif{
   --title-face:'Card Cormorant','Card Serif SC',serif;
   --title-weight:400;
@@ -309,22 +359,13 @@
   --quote-style:italic;
   --body-face:'Card Literata','Card Serif SC',serif;
 }
-.x26 .v-fraunces-sans{
-  --title-face:'Card Fraunces','Card Serif SC',serif;
-  --title-weight:600;
-  --title-var:"SOFT" 80,"WONK" 0;
-  --title-lh:1.18;
-  --quote-face:'Card Literata','Card Serif SC',serif;
-  --quote-style:italic;
-  --body-face:'Card Geist','Card Sans SC',sans-serif;
-}
-.x26 .v-literata-sans{
+.x26 .v-literata-geist{
   --title-face:'Card Literata','Card Serif SC',serif;
-  --title-weight:600;
+  --title-weight:400;
   --title-lh:1.22;
   --quote-face:'Card Literata','Card Serif SC',serif;
   --quote-style:italic;
-  --body-face:'Card Plex','Card Sans SC',sans-serif;
+  --body-face:'Card Geist','Card Sans SC',sans-serif;
 }
 .x26 .v-bricolage{
   --title-face:'Card Bricolage','Card Sans SC',sans-serif;
@@ -332,6 +373,15 @@
   --title-ls:-0.02em;
   --title-lh:1.18;
   --quote-face:'Card Newsreader','Card Serif SC',serif;
+  --quote-style:italic;
+  --body-face:'Card Plex','Card Sans SC',sans-serif;
+}
+.x26 .v-bricolage-plex{
+  --title-face:'Card Bricolage','Card Sans SC',sans-serif;
+  --title-weight:600;
+  --title-ls:-0.02em;
+  --title-lh:1.18;
+  --quote-face:'Card Literata','Card Serif SC',serif;
   --quote-style:italic;
   --body-face:'Card Plex','Card Sans SC',sans-serif;
 }
@@ -344,21 +394,20 @@
   --quote-style:italic;
   --body-face:'Card Literata','Card Serif SC',serif;
 }
-.x26 .v-geist{
-  --title-face:'Card Geist','Card Sans SC',sans-serif;
+.x26 .v-mono-geist{
+  --title-face:'Card Geist Mono','Card Sans SC',monospace;
   --title-weight:600;
-  --title-ls:-0.025em;
-  --title-lh:1.18;
+  --title-ls:-0.03em;
+  --title-lh:1.24;
   --quote-face:'Card Geist','Card Sans SC',sans-serif;
   --quote-style:normal;
   --body-face:'Card Geist','Card Sans SC',sans-serif;
 }
 .x26 .v-wenkai{
-  --title-face:'Card Fraunces','Card WenKai',serif;
-  --title-weight:600;
-  --title-var:"SOFT" 100,"WONK" 1;
-  --title-lh:1.16;
-  --quote-face:'Card Fraunces','Card WenKai',serif;
+  --title-face:'Card Literata','Card WenKai',serif;
+  --title-weight:400;
+  --title-lh:1.2;
+  --quote-face:'Card Literata','Card WenKai',serif;
   --quote-style:italic;
   --body-face:'Card WenKai','Card Serif SC',serif;
 }
@@ -415,15 +464,17 @@
   border-bottom-color:rgba(237,234,226,.18);
 }
 .x26 .sheet-B04 .paper a.credit:hover{color:#EDEAE2;border-bottom-color:#5FB3B3}
-.x26 .sheet-B04 .paper p.deck{color:rgba(237,234,226,.66)}
+.x26 .sheet-B04 .head{border-bottom-color:rgba(237,234,226,.14)}
+.x26 .sheet-B04 .paper p.zh{color:rgba(237,234,226,.68)}
+.x26 .sheet-B04 .paper p.deck{color:rgba(237,234,226,.54)}
 .x26 .sheet-B04 .paper ul.pts{border-top-color:rgba(237,234,226,.16)}
-.x26 .sheet-B04 .paper ul.pts li{border-bottom-color:rgba(237,234,226,.10);color:rgba(237,234,226,.9)}
+.x26 .sheet-B04 .paper ul.pts li{color:rgba(237,234,226,.9)}
 .x26 .sheet-B04 .paper code{background:rgba(255,255,255,.09)}
 .x26 .sheet-B04 .paper blockquote.pull{
   border-top-color:rgba(237,234,226,.16);
   background:rgba(255,255,255,.035);
-  padding:11px 12px;
+  padding:16px 14px;
   border-radius:2px;
 }
 .x26 .sheet-B04 .paper blockquote.pull .q-body{color:#EDEAE2;border-left-color:#5FB3B3}
-.x26 .sheet-B04 .paper p.ask{color:rgba(237,234,226,.82)}
+.x26 .sheet-B04 .paper p.ask{border-top-color:rgba(237,234,226,.14);color:rgba(237,234,226,.82)}

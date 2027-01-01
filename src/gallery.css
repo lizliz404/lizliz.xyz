@@ -1,4 +1,8 @@
-/* Reusable native CSS scroll-snap swipe gallery for any article (zero JS, peek affordance). */
+/* Reusable native CSS scroll-snap swipe gallery for any article (peek affordance + subtle outer chevrons). */
+.gallery-frame{
+  position:relative;
+  margin:0.8em 0 2.3em;
+}
 .gallery{
   display:flex;
   align-items:stretch;
@@ -8,10 +12,11 @@
   overscroll-behavior-x:contain;
   -webkit-overflow-scrolling:touch;
   padding:4px 2px 14px;
-  margin:0.8em 0 2.2em;
+  margin:0.8em 0 2.3em;
   scrollbar-width:thin;
-  scrollbar-color:color-mix(in srgb,currentColor 26%,transparent) transparent;
+  scrollbar-color:color-mix(in srgb,currentColor 20%,transparent) transparent;
 }
+.gallery-frame > .gallery{margin:0}
 .gallery > *{
   flex:0 0 89%;
   min-width:0;
@@ -25,11 +30,50 @@
   margin:0;
   object-fit:cover;
 }
-.gallery::-webkit-scrollbar{height:5px}
+.gallery::-webkit-scrollbar{height:4px}
 .gallery::-webkit-scrollbar-track{background:transparent}
-.gallery::-webkit-scrollbar-thumb{background:color-mix(in srgb,currentColor 24%,transparent);border-radius:99px}
+.gallery::-webkit-scrollbar-thumb{background:color-mix(in srgb,currentColor 18%,transparent);border-radius:99px}
+
+/* Subtle pale-gray outer midpoint chevron arrows (added progressively by gallery.ts) */
+.gallery-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:28px;
+  height:56px;
+  padding:0;
+  border:none;
+  background:transparent;
+  color:color-mix(in srgb,var(--ink,currentColor) 32%,transparent);
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  transition:color .16s,opacity .16s;
+  z-index:2;
+}
+.gallery-btn::before{
+  content:'';
+  width:9px;
+  height:9px;
+  border-top:1.75px solid currentColor;
+  border-right:1.75px solid currentColor;
+}
+.gallery-prev{left:-34px}
+.gallery-prev::before{transform:translateX(2px) rotate(-135deg)}
+.gallery-next{right:-34px}
+.gallery-next::before{transform:translateX(-2px) rotate(45deg)}
+.gallery-btn:hover{color:color-mix(in srgb,var(--ink,currentColor) 68%,transparent)}
+.gallery-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
+.gallery-btn[data-edge="true"]{opacity:0;pointer-events:none}
+
 @media(min-width:680px){
   .gallery{padding-bottom:16px}
   .gallery > *{flex:0 0 86%}
   .gallery > img{width:86%}
+}
+@media(max-width:740px){
+  .gallery-prev{left:-16px}
+  .gallery-next{right:-16px}
+  .gallery-btn{width:22px;height:48px}
+  .gallery-btn::before{width:7px;height:7px}
 }

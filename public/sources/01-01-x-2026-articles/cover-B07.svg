@@ -1,27 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 164" width="132" height="164" aria-hidden="true"><defs><filter id="sh-b07" x="-18%" y="-12%" width="140%" height="135%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#14120E" flood-opacity="0.22"/><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#14120E" flood-opacity="0.16"/></filter><linearGradient id="sp-b07" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.28"/><stop offset="35%" stop-color="#fff" stop-opacity="0.14"/><stop offset="70%" stop-color="#000" stop-opacity="0.10"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient><linearGradient id="pg-b07" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E8DFCE"/><stop offset="50%" stop-color="#F7F2E7"/><stop offset="100%" stop-color="#DDD2BE"/></linearGradient><radialGradient id="pil-b07" cx="44%" cy="34%" r="68%"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="58%" stop-color="#F1EADF"/><stop offset="100%" stop-color="#DDD1BE"/></radialGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 164" width="132" height="164" aria-hidden="true"><defs><filter id="sh-b07" x="-18%" y="-12%" width="140%" height="135%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#14120E" flood-opacity="0.22"/><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#14120E" flood-opacity="0.16"/></filter><linearGradient id="sp-b07" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.28"/><stop offset="35%" stop-color="#fff" stop-opacity="0.16"/><stop offset="70%" stop-color="#000" stop-opacity="0.10"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient><linearGradient id="pg-b07" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E8DFCE"/><stop offset="52%" stop-color="#F8F3E8"/><stop offset="100%" stop-color="#DDD2BE"/></linearGradient><radialGradient id="pil-b07" cx="44%" cy="34%" r="68%"><stop offset="0%" stop-color="#FFFDF8"/><stop offset="58%" stop-color="#F1EADF"/><stop offset="100%" stop-color="#DDD1BE"/></radialGradient></defs>
     <g filter="url(#sh-b07)" transform="translate(5,10)">
-      <!-- Soft plump pillow silhouette (pinched curved sides, puffy corners) -->
       <path d="M18,12 Q61,4 104,12 Q114,14 114,26 Q109,68 114,110 Q114,122 104,124 Q61,132 18,124 Q8,122 8,110 Q13,68 8,26 Q8,14 18,12 Z"
             fill="url(#pil-b07)" stroke="#7F998E" stroke-width="2.2"/>
-      <!-- Soft inner stitched quilt border -->
       <path d="M24,20 Q61,13 98,20 Q105,22 105,31 Q101,68 105,105 Q105,114 98,116 Q61,123 24,116 Q17,114 17,105 Q21,68 17,31 Q17,22 24,20 Z"
             fill="none" stroke="#6E8A7F" stroke-width="0.95" stroke-dasharray="3.2 2.8" opacity="0.72"/>
-      <!-- Subtle plush highlight arc -->
+      <!-- Soft diagonal quilt stitch lines -->
+      <g stroke="#B8AC98" stroke-width="0.65" opacity="0.34">
+        <line x1="30" y1="32" x2="92" y2="102"/>
+        <line x1="92" y1="32" x2="30" y2="102"/>
+      </g>
       <path d="M26,28 Q61,21 94,28" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.68"/>
       <path d="M28,108 Q61,115 92,108" fill="none" stroke="#B7A994" stroke-width="1.8" stroke-linecap="round" opacity="0.35"/>
-      <!-- Subtle quilted corner tufts / dimples -->
-      <g stroke="#8E7F6B" stroke-width="1.1" stroke-linecap="round" opacity="0.48">
-        <path d="M27,31 L32,36 M32,31 L27,36"/>
-        <path d="M90,31 L95,36 M95,31 L90,36"/>
-        <path d="M27,101 L32,106 M32,101 L27,106"/>
-        <path d="M90,101 L95,106 M95,101 L90,106"/>
+      <!-- Corner tuft stitches -->
+      <g stroke="#8E7F6B" stroke-width="1.15" stroke-linecap="round" opacity="0.52">
+        <path d="M28,32 L33,37 M33,32 L28,37"/>
+        <path d="M89,32 L94,37 M94,32 L89,37"/>
+        <path d="M28,99 L33,104 M33,99 L28,104"/>
+        <path d="M89,99 L94,104 M94,99 L89,104"/>
       </g>
-      <!-- Cozy woven cream ribbon tag on right edge -->
-      <rect x="108" y="45" width="11" height="22" rx="1.5" fill="#1E6055"/>
-      <text x="113.5" y="59" text-anchor="middle" font-family="ui-monospace, monospace" font-size="5.5" fill="#F6F1E6" transform="rotate(90 113.5 56)">zzz</text>
-      <!-- Soft embroidered serif text -->
-      <text x="61" y="55" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" letter-spacing="1.4" fill="#1E6055" opacity="0.82">01:00–07:30</text>
-      <text x="61" y="76" text-anchor="middle" font-family="'Noto Serif CJK JP', 'Hiragino Mincho ProN', serif" font-size="18.5" font-weight="600" letter-spacing="2" fill="#2A231D">睡眠</text>
-      <line x1="42" y1="86" x2="80" y2="86" stroke="#A63B2C" stroke-width="1.2" opacity="0.55"/>
-      <text x="61" y="99" text-anchor="middle" font-family="'Noto Sans CJK JP', sans-serif" font-size="7.5" letter-spacing="1.2" fill="#5D5146">ヨッピー · 6.5h</text>
+      <!-- Center soft button tuft -->
+      <circle cx="61" cy="67" r="3.4" fill="#EFE7DA" stroke="#7F998E" stroke-width="1"/>
+      <circle cx="61" cy="67" r="1" fill="#7F998E"/>
+      <!-- Blank cozy woven cloth tag -->
+      <rect x="108" y="47" width="9" height="19" rx="1.5" fill="#1E6055"/>
     </g></svg>

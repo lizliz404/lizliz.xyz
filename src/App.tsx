@@ -6,6 +6,7 @@ import zh from './i18n/zh';
 import { filterArticles, parseRoute, relatedArticles, UNCATEGORIZED, type Article, type ArticleMeta, type ClientCatalog, type Language } from './model-core';
 import { s } from './styles';
 import { Icon } from './Icon';
+import { enhanceGalleries } from './gallery';
 import { Koi } from './Koi';
 import { ProjectsMarquee } from './ProjectsMarquee';
 import { HeatmapSnake } from './HeatmapSnake';
@@ -120,6 +121,11 @@ export function App(props: AppProps) {
     window.addEventListener('popstate', sync);
     window.addEventListener('keydown', onKey);
     return () => { window.removeEventListener('popstate', sync); window.removeEventListener('keydown', onKey); };
+  });
+  createEffect(() => props.article?.slug, () => {
+    const prose = document.querySelector<HTMLElement>('article[data-reader] .prose');
+    if (!prose) return;
+    return enhanceGalleries(prose);
   });
   createEffect(() => language(), value => { document.documentElement.lang = value; });
   createEffect(() => theme(), value => {

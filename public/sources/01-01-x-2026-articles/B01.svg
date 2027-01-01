@@ -1,11 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 296" width="310" height="296">
-        <rect x="40" y="6" width="230" height="206" fill="#F6F0E6" stroke="#1D1915" stroke-width="3"/>
-        <rect x="40" y="6" width="230" height="52" fill="#1D1915"/>
-        <circle cx="64" cy="32" r="6" fill="#F6F0E6"/>
-        <circle cx="246" cy="32" r="6" fill="#F6F0E6"/>
-        <text x="155" y="42" text-anchor="middle" font-family="Geist Mono, monospace" font-size="28" font-weight="700" fill="#F6F0E6">01 / 2026</text>
-        <text x="155" y="158" text-anchor="middle" font-family="Geist Mono, monospace" font-size="64" font-weight="900" fill="#1D1915">12</text>
-        <path d="M 96 92 C 138 72, 224 82, 228 134 C 232 182, 168 198, 114 186 C 72 176, 68 118, 106 96" fill="none" stroke="#B33A22" stroke-width="5.5" stroke-linecap="round"/>
-        <text x="155" y="256" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="28" font-weight="700" fill="#B33A22">新年第二周</text>
-        <text x="155" y="290" text-anchor="middle" font-family="Noto Sans CJK SC, sans-serif" font-size="28" fill="#635B50">星期一</text>
-      </svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 248" width="720" height="248" role="img" aria-label="三层重启漏斗与5.8倍浏览断层对比">
+  <!-- Left: 3-tier inverted funnel -->
+  <text x="0" y="24" font-family="'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#B33A22">01.12 新年第二周 · 一日重启三层漏斗</text>
+  <polygon points="0,42 420,42 384,96 36,96" fill="#1D1915" fill-opacity="0.06" stroke="#1D1915" stroke-width="1.8"/>
+  <text x="210" y="68" text-anchor="middle" font-family="'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#1D1915">换身份（一阶）</text>
+  <text x="210" y="88" text-anchor="middle" font-family="'Noto Sans CJK SC', sans-serif" font-size="13.5" fill="#635B50">先拒当旧脚本里的人</text>
+  <polygon points="44,108 376,108 340,162 80,162" fill="#B33A22" fill-opacity="0.10" stroke="#B33A22" stroke-width="1.8"/>
+  <text x="210" y="134" text-anchor="middle" font-family="'Noto Sans CJK SC', sans-serif" font-size="18" font-weight="700" fill="#B33A22">反愿景</text>
+  <text x="210" y="154" text-anchor="middle" font-family="'Noto Sans CJK SC', sans-serif" font-size="13.5" fill="#635B50">五年后最不想过的星期二</text>
+  <polygon points="88,174 332,174 298,228 122,228" fill="#1D1915" stroke="#1D1915" stroke-width="1.8"/>
+  <text x="210" y="200" text-anchor="middle" font-family="'Noto Sans CJK SC', sans-serif" font-size="17" font-weight="700" fill="#F6F0E6">最小动作</text>
+  <text x="210" y="219" text-anchor="middle" font-family="'Noto Sans CJK SC', sans-serif" font-size="13" fill="#DDD2C2">1 年 → 1 月 → 明天几点</text>
+
+  <!-- Divider -->
+  <line x1="454" y1="30" x2="454" y2="232" stroke="#1D1915" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <!-- Right: 5.8x proportional reach gap -->
+  <text x="484" y="24" font-family="'Noto Sans CJK SC', sans-serif" font-size="16" font-weight="700" fill="#1D1915">年度浏览断层</text>
+  <rect x="484" y="54" width="68" height="148" rx="2" fill="#B33A22"/>
+  <text x="518" y="47" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#B33A22">5.43亿</text>
+  <text x="518" y="224" text-anchor="middle" font-family="'Noto Sans CJK SC', sans-serif" font-size="13.5" fill="#1D1915">#01 本文</text>
+
+  <rect x="614" y="176" width="68" height="26" rx="2" fill="#1D1915" fill-opacity="0.28"/>
+  <text x="648" y="168" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#635B50">9,389万</text>
+  <text x="648" y="224" text-anchor="middle" font-family="'Noto Sans CJK SC', sans-serif" font-size="13.5" fill="#635B50">#02 次席</text>
+
+  <!-- 5.8x callout badge -->
+  <rect x="564" y="96" width="66" height="30" rx="3" fill="#F6F0E6" stroke="#B33A22" stroke-width="1.5"/>
+  <text x="597" y="117" text-anchor="middle" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="#B33A22">5.8×</text>
+  <line x1="556" y1="111" x2="564" y2="111" stroke="#B33A22" stroke-width="1.2"/>
+  <line x1="630" y1="111" x2="648" y2="111" stroke="#B33A22" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="648" y1="111" x2="648" y2="152" stroke="#B33A22" stroke-width="1.2" stroke-dasharray="3 3"/>
+</svg>
